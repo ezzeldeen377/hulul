@@ -178,4 +178,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get updateAccount => 'تحديث الحساب';
+
+  @override
+  String get good => 'جيد';
+
+  @override
+  String get bad => 'سيء';
 }

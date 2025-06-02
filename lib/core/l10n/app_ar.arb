@@ -53,5 +53,7 @@
     "mobileNumberHint": "أدخل رقم الجوال",
     "email": "البريد الإلكتروني",
     "emailHint": "أدخل بريدك الإلكتروني",
-    "updateAccount": "تحديث الحساب"
+    "updateAccount": "تحديث الحساب",
+    "bad": "سيء",
+    "good": "جيد"
 }

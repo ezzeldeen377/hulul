@@ -427,6 +427,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Update Your Account'**
   String get updateAccount;
+
+  /// No description provided for @good.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get good;
+
+  /// No description provided for @bad.
+  ///
+  /// In en, this message translates to:
+  /// **'Bad'**
+  String get bad;
 }
 
 class _AppLocalizationsDelegate

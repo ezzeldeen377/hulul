@@ -53,5 +53,7 @@
     "mobileNumberHint": "Enter your mobile number",
     "email": "Email",
     "emailHint": "Enter your email",
-    "updateAccount": "Update Your Account"
+    "updateAccount": "Update Your Account",
+    "good": "Good",
+    "bad": "Bad"
 }

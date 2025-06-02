@@ -78,4 +78,6 @@ class AppStrings {
   String get onboardingSubtitle2 => _l10n.onboardingSubtitle2;
   String get onboardingTitle3 => _l10n.onboardingTitle3;
   String get onboardingSubtitle3 => _l10n.onboardingSubtitle3;
+  String get good => _l10n.good;
+  String get bad => _l10n.bad;
 }

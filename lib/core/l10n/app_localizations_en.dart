@@ -178,4 +178,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateAccount => 'Update Your Account';
+
+  @override
+  String get good => 'Good';
+
+  @override
+  String get bad => 'Bad';
 }

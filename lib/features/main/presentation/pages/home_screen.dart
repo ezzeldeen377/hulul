@@ -7,11 +7,20 @@ import 'package:hulul/core/constants/app_images.dart';
 import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
 import 'package:hulul/core/widgets/custom_text_field.dart';
+import 'package:hulul/features/main/presentation/widgets/feature_service_item.dart';
 import 'package:hulul/features/main/presentation/widgets/feature_slider.dart';
 import 'package:hulul/features/main/presentation/widgets/feature_slider_item.dart';
+import 'package:hulul/features/main/presentation/widgets/star_rating.dart';
 
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+class HomeScreen extends StatefulWidget {
+   HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  List<int?> serviceRatings = [null, null]; // For 2 services
 
   @override
   Widget build(BuildContext context) {
@@ -110,29 +119,61 @@ class HomeScreen extends StatelessWidget {
               SizedBox(height: 8.h),
 
               // Services Grid
-           Column(
-             children: [
-               Row(
-                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                 children: [
-                   _buildServiceItem('نظافة', AppIcons.clean, AppColors.cleanColor),
-                   _buildServiceItem('دهانات', AppIcons.paint, AppColors.paintColor),
-                   _buildServiceItem('اصلاحات', AppIcons.repair, AppColors.repairColor),
-                   _buildServiceItem('غسيل', AppIcons.wash, AppColors.cleanColor),
-                 ],
-               ),
-               SizedBox(height: 16.h),
-               Row(
-                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                 children: [
-                   _buildServiceItem('سباكة', AppIcons.plumbing, AppColors.plumbingColor),
-                   _buildServiceItem('تنفلات', AppIcons.transport, AppColors.transparentColor),
-                   _buildServiceItem('اصلاحات', AppIcons.vacuum, AppColors.vacuumColor),
-                   _buildServiceItem('المزيد', AppIcons.more, AppColors.moreColor),
-                 ],
-               ),
-             ],
-           ),
+              Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      _buildServiceItem(
+                        'نظافة',
+                        AppIcons.clean,
+                        AppColors.cleanColor,
+                      ),
+                      _buildServiceItem(
+                        'دهانات',
+                        AppIcons.paint,
+                        AppColors.paintColor,
+                      ),
+                      _buildServiceItem(
+                        'اصلاحات',
+                        AppIcons.repair,
+                        AppColors.repairColor,
+                      ),
+                      _buildServiceItem(
+                        'غسيل',
+                        AppIcons.wash,
+                        AppColors.cleanColor,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 16.h),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      _buildServiceItem(
+                        'سباكة',
+                        AppIcons.plumbing,
+                        AppColors.plumbingColor,
+                      ),
+                      _buildServiceItem(
+                        'تنفلات',
+                        AppIcons.transport,
+                        AppColors.transparentColor,
+                      ),
+                      _buildServiceItem(
+                        'اصلاحات',
+                        AppIcons.vacuum,
+                        AppColors.vacuumColor,
+                      ),
+                      _buildServiceItem(
+                        'المزيد',
+                        AppIcons.more,
+                        AppColors.moreColor,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
 
               // Featured Section
               Row(
@@ -153,9 +194,19 @@ class HomeScreen extends StatelessWidget {
                 shrinkWrap: true,
                 physics: NeverScrollableScrollPhysics(),
                 itemCount: 2,
-                itemBuilder: (context, index) {
-                  return _buildFeaturedItem();
-                },
+               itemBuilder: (context, index) {
+  return FeaturedServiceItem(
+    title: 'نظافة المنزل',
+    price: '50 ريال/الساعة',
+    rating:         serviceRatings[index],
+    onRate: (newRating) {
+      setState(() {
+        serviceRatings[index] = newRating;
+      });
+    },
+  );
+}
+
               ),
             ],
           ),
@@ -164,132 +215,47 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
- Widget _buildServiceItem(String title, String iconPath, Color color) {
-  return SizedBox(
-    width: 75.w,
-    height: 114.h, // Set your fixed height here
-    child: Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12.r),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            offset: Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            padding: EdgeInsets.all(9.w),
-            decoration: BoxDecoration(
-              color: color,
-              borderRadius: BorderRadius.circular(8.r),
+  Widget _buildServiceItem(String title, String iconPath, Color color) {
+    return SizedBox(
+      width: 75.w,
+      height: 114.h, // Set your fixed height here
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12.r),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 10,
+              offset: Offset(0, 2),
             ),
-            child: SvgPicture.asset(
-              iconPath,
-              width: 28.w,
-              height: 28.w,
-            ),
-          ),
-          SizedBox(height: 14.h),
-          Text(
-            title,
-            style: AppTextStyles.fontCairo12GreyMedium,
-            textAlign: TextAlign.center,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ],
-      ),
-    ),
-  );
-}
-
-
-  Widget _buildFeaturedItem() {
-    return Container(
-      margin: EdgeInsets.only(bottom: 16.h),
-      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
-      decoration: BoxDecoration(
-        color: AppColors.navBackground,
-        borderRadius: BorderRadius.circular(12.r),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            offset: Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 80.w,
-            height: 80.w,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8.r),
-              image: DecorationImage(
-                image: AssetImage(AppImages.serviceImage),
-                fit: BoxFit.cover,
+          ],
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              padding: EdgeInsets.all(9.w),
+              decoration: BoxDecoration(
+                color: color,
+                borderRadius: BorderRadius.circular(8.r),
               ),
+              child: SvgPicture.asset(iconPath, width: 28.w, height: 28.w),
             ),
-          ),
-          SizedBox(width: 16.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'نظافة المنزل',
-                      style: TextStyle(
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Text(
-                      'خصم 20%',
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        color: AppColors.primaryOrange,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 4.h),
-                Text(
-                  '50 ريال/الساعة',
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    color: AppColors.deepGrey,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-                Row(
-                  children: [
-                    Icon(Icons.star, color: Colors.amber, size: 16.sp),
-                    SizedBox(width: 4.w),
-                    Text(
-                      '4.8',
-                      style: TextStyle(
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+            SizedBox(height: 14.h),
+            Text(
+              title,
+              style: AppTextStyles.fontCairo12GreyMedium,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
+
+
 }
+
