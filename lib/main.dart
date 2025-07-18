@@ -1,0 +1,67 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:hulul/app_launcher.dart';
+import 'package:hulul/core/config/app_bloc_observer.dart';
+import 'package:hulul/core/config/global_cubit/general_cubit.dart';
+import 'package:hulul/core/config/global_cubit/general_state.dart';
+import 'package:hulul/core/constants/app_strings.dart';
+import 'package:hulul/core/di/di.dart';
+import 'package:hulul/core/l10n/app_localizations.dart';
+import 'package:hulul/custom_sphlash.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:overlay_support/overlay_support.dart';
+import 'core/routes/route_generator.dart';
+import 'core/routes/app_routes.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await initializeDateFormatting();
+
+  await ScreenUtil.ensureScreenSize();
+  configureDependencies();
+  Bloc.observer = AppBlocObserver(); // Register BlocObserver
+
+  runApp(
+    BlocProvider(
+      create: (context) => getIt<GeneralCubit>(),
+      child: OverlaySupport.global(child: const MyApp()),
+    ),
+  );
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ScreenUtilInit(
+      designSize: const Size(375, 812),
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: (context, child) {
+        return BlocBuilder<GeneralCubit, GeneralState>(
+          builder: (context, state) {
+            return MaterialApp(
+              title: 'Hulul',
+              debugShowCheckedModeBanner: false,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              locale: context.read<GeneralCubit>().currentLocale,
+              theme: ThemeData(
+                colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+                useMaterial3: true,
+              ),
+              builder: (context, child) {
+                AppStrings.init(context);
+                return child!;
+              },
+              home: AppLauncher(),
+              onGenerateRoute: RouteGenerator.generateRoute,
+            );
+          },
+        );
+      },
+    );
+  }
+}
