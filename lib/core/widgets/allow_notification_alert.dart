@@ -93,9 +93,9 @@ class _AllowNotificationAlertState extends State<AllowNotificationAlert> {
                 ),
               ),
             ),
-            
+
             SizedBox(height: 16.h),
-            
+
             // Horizontal Row Layout
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -110,9 +110,9 @@ class _AllowNotificationAlertState extends State<AllowNotificationAlert> {
                     repeat: true,
                   ),
                 ),
-                
+
                 SizedBox(width: 16.w),
-                
+
                 // Text Content
                 Expanded(
                   child: Column(
@@ -125,15 +125,16 @@ class _AllowNotificationAlertState extends State<AllowNotificationAlert> {
                         textAlign: TextAlign.right,
                         textDirection: TextDirection.rtl,
                       ),
-                      
+
                       SizedBox(height: 8.h),
-                      
+
                       // Description in Arabic
                       Text(
                         widget.description ?? 'ونوصلك كل عروضنا',
-                        style: AppTextStyles.fontNotoSans14LightBlueBold.copyWith(
-                          color: AppColors.grey,
-                        ),
+                        style: AppTextStyles.fontNotoSans14LightBlueBold
+                            .copyWith(
+                              color: AppColors.grey,
+                            ),
                         textAlign: TextAlign.right,
                         textDirection: TextDirection.rtl,
                       ),
@@ -142,9 +143,9 @@ class _AllowNotificationAlertState extends State<AllowNotificationAlert> {
                 ),
               ],
             ),
-            
+
             SizedBox(height: 24.h),
-            
+
             // Toggle Switch Row
             Container(
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
@@ -168,11 +169,13 @@ class _AllowNotificationAlertState extends State<AllowNotificationAlert> {
                       setState(() {
                         isNotificationEnabled = value;
                       });
-                      
+
                       if (value) {
-                        // Call the onAllow callback to request notification permission
-                        widget.onAllow?.call();
-                        // Close the dialog after allowing
+                        Future.delayed(const Duration(seconds: 1), () {
+                          widget.onAllow?.call();
+
+                          // Call the onAllow callback to request notification permission
+                        }); // Close the dialog after allowing
                         Navigator.of(context).pop();
                       } else {
                         widget.onDeny?.call();

@@ -36,10 +36,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get areYouSureDeleteAccount => 'هل أنت متأكد أنك تريد حذف حسابك؟';
 
   @override
+  String get areYouSureLogout => 'هل أنت متأكد أنك تريد تسجيل الخروج؟';
+
+  @override
   String get arrivalTime => 'وقت الوصول :';
 
   @override
   String get bad => 'سيء';
+
+  @override
+  String get dueDate => 'تاريخ الاستحقاق';
+
+  @override
+  String get overdue => '(متأخر!)';
 
   @override
   String get browse => 'تصفح';
@@ -61,6 +70,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chooseOrderLocation => 'اختر موقع الخدمة';
+
+  @override
+  String get cleaningServices => 'خدمات التنظيف';
 
   @override
   String get complete => 'طلبات تمت';
@@ -217,6 +229,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get maintanceOffers => 'عرض الصيانة المجانية';
 
   @override
+  String get maintenanceServices => 'خدمات الصيانة';
+
+  @override
   String get min => 'دقيقة';
 
   @override
@@ -250,6 +265,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noEmployee => 'لا يوجد موظفين';
 
   @override
+  String get noNotifications => 'ليس لديك إشعارات حالياً';
+
+  @override
   String get noOrdersTillNow => 'لا توجد طلبات حتى الآن';
 
   @override
@@ -260,6 +278,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationNotActivate => 'لم يتم تفعيل الإشعارات';
+
+  @override
+  String get notifications => 'الإشعارات';
+
+  @override
+  String get notSetYet => 'لم يتم التحديد بعد';
 
   @override
   String get noUndertakingsAvailable => 'لا يوجد تعهدات متاحة';
@@ -389,6 +413,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get privacyPolicy => 'سياسة الخصوصية';
 
   @override
+  String get rateNow => 'قيم الان';
+
+  @override
   String get rateService => 'قيم الخدمة';
 
   @override
@@ -479,7 +506,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get task_onHold => 'في الانتظار';
+  String get task_onHold => 'معلق';
 
   @override
   String get task_onTheWay => 'في الطريق';
@@ -511,6 +538,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get termsOfUse => 'شروط الاستخدام';
+
+  @override
+  String get thereIsNoPaymentsHistory => 'لا يوجد سجل مدفوعات';
 
   @override
   String get to => 'الي';

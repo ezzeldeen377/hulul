@@ -28,7 +28,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<EditProfileCubit>();
-        final generalCubit=context.read<GeneralCubit>();
+    final generalCubit = context.read<GeneralCubit>();
 
     return BlocListener<EditProfileCubit, EditProfileState>(
       listener: (context, state) {
@@ -80,16 +80,38 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                 height: 100.w,
                                 decoration: BoxDecoration(
                                   image:
-                                      state.selectedImage == null
-                                          ? null
-                                          : DecorationImage(
+                                      state.selectedImage != null
+                                          ? DecorationImage(
                                             image: FileImage(
                                               File(state.selectedImage!.path),
                                             ),
-                                          ),
+                                            fit: BoxFit.cover,
+                                          )
+                                          : state.user?.profilePhoto != null
+                                          ? DecorationImage(
+                                            image: NetworkImage(
+                                              state.user!.profilePhoto!,
+                                            ),
+                                            fit: BoxFit.cover,
+                                          )
+                                          : null,
                                   shape: BoxShape.circle,
                                   color: AppColors.lightOrange.withAlpha(112),
                                 ),
+                                child:
+                                    (state.selectedImage == null &&
+                                            state.user?.profilePhoto == null)
+                                        ? Padding(
+                                          padding: EdgeInsets.all(20.w),
+                                          child: SvgPicture.asset(
+                                            AppIcons.user,
+                                            colorFilter: const ColorFilter.mode(
+                                              AppColors.orange,
+                                              BlendMode.srcIn,
+                                            ),
+                                          ),
+                                        )
+                                        : null,
                               );
                             },
                           ),
@@ -223,7 +245,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       text: AppStrings.instance.updateAccount,
                       gradientColors: AppColors.orangeGradient,
                       onPressed: () {
-                        cubit.updateProfile(generalCubit.currentLocale.languageCode);
+                        cubit.updateProfile(
+                          generalCubit.currentLocale.languageCode,
+                        );
                       },
                     ),
                   ],

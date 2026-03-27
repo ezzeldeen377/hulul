@@ -25,25 +25,19 @@ class ChangePasswordScreen extends StatelessWidget {
     final generalCubit = context.read<GeneralCubit>();
     final cubit = context.read<ChangePasswordCubit>();
     return BlocListener<ChangePasswordCubit, ChangePasswordState>(
+      listenWhen: (previous, current) => previous.status != current.status,
       listener: (context, state) {
-         if (state.isLoading) {
-            showDialog(
-              context: context,
-              barrierDismissible: false,
-              builder:
-                  (context) => const Center(
-                    child: CircularProgressIndicator(
-                      color: AppColors.primaryOrange,
-                    ),
-                  ),
-            );
-          }
-        if (state.isPasswordUpdated) {
-          CustomToast.showSuccess(state.message!);
-          context.popToFirst(); // Navigate to the next screen
+        if (state.isLoading) {
+          context.showLoading();
+        } else {
+          context.hideLoading();
         }
-        if (state.isFailure) {
-          CustomToast.showFailure(state.message!);
+
+        if (state.isPasswordUpdated) {
+          CustomToast.showSuccess(state.message ?? "");
+          context.popToFirst();
+        } else if (state.isFailure) {
+          CustomToast.showFailure(state.message ?? "An error occurred");
         }
       },
       child: Scaffold(

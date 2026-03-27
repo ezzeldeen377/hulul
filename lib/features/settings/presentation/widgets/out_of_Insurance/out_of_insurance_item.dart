@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hulul/core/config/global_cubit/general_cubit.dart';
 import 'package:hulul/core/constants/app_icons.dart';
+import 'package:hulul/core/constants/app_images.dart';
 import 'package:hulul/core/constants/app_strings.dart';
 import 'package:hulul/core/helper/navigator.dart';
 import 'package:hulul/core/routes/app_routes.dart';
@@ -54,7 +55,8 @@ class OutOfInsuranceItem extends StatelessWidget {
                         borderRadius: BorderRadius.circular(4.r),
                         image: DecorationImage(
                           image:
-                              taskItem.attachmentsBefore[index].base64Content != null
+                              taskItem.attachmentsBefore[index].base64Content !=
+                                      null
                                   ? MemoryImage(
                                     base64Decode(
                                       taskItem
@@ -63,7 +65,7 @@ class OutOfInsuranceItem extends StatelessWidget {
                                     ),
                                   )
                                   : const AssetImage(
-                                        'assets/images/placeholder.png',
+                                        AppImages.placeholder,
                                       )
                                       as ImageProvider,
                           fit: BoxFit.cover,
@@ -110,7 +112,7 @@ class OutOfInsuranceItem extends StatelessWidget {
                       ),
                       SizedBox(width: 10.w),
                       Text(
-                        "${DateFormat.jm(context.read<GeneralCubit>().currentLocale.languageCode).format(DateFormat('h:mm a').parse(taskItem.startTime))} ${AppStrings.instance.to} ${DateFormat.jm(context.read<GeneralCubit>().currentLocale.languageCode).format(DateFormat('h:mm a').parse(taskItem.endTime))}",
+                        "${DateFormat.jm(context.read<GeneralCubit>().currentLocale.languageCode).format(DateFormat('HH:mm:ss').tryParse(taskItem.startTime) ?? DateTime.now())} ${AppStrings.instance.to} ${DateFormat.jm(context.read<GeneralCubit>().currentLocale.languageCode).format(DateFormat('HH:mm:ss').tryParse(taskItem.endTime) ?? DateTime.now())}",
                         style: AppTextStyles.fontCairo10DarkBlueMedium,
                       ),
                     ],
@@ -145,7 +147,10 @@ class OutOfInsuranceItem extends StatelessWidget {
                       backgroundColor: AppColors.orange2,
                     ),
                     onPressed: () {},
-                    child: Text(AppStrings.instance.callCenter,style: AppTextStyles.fontCairo12WhiteRegular,),
+                    child: Text(
+                      AppStrings.instance.callCenter,
+                      style: AppTextStyles.fontCairo12WhiteRegular,
+                    ),
                   ),
                 ),
               ],

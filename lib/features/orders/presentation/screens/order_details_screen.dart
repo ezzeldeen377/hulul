@@ -1,10 +1,12 @@
 import 'dart:convert';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hulul/core/constants/app_icons.dart';
+import 'package:hulul/core/constants/app_images.dart';
 import 'package:hulul/core/constants/app_strings.dart';
 import 'package:hulul/core/helper/navigator.dart';
 import 'package:hulul/core/theme/app_colors.dart';
@@ -128,70 +130,76 @@ class OrderDetailsScreen extends StatelessWidget {
                       ],
                     ),
                     SizedBox(height: 10.h),
-                    Row(
-                      children: [
-                        SvgPicture.asset(AppIcons.imageIcon),
-                        SizedBox(width: 10.w),
-                        Text(
-                          AppStrings.instance.imageBefore,
-                          style: AppTextStyles.fontCairo14DarkBlueMedium,
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 14.h),
-                    SizedBox(
-                      height: 80.h,
-                      child: ListView.separated(
-                        scrollDirection: Axis.horizontal,
-                        itemCount: taskItem.attachmentsBefore.length,
-                        separatorBuilder:
-                            (context, index) => SizedBox(width: 10.w),
-                        itemBuilder:
-                            (context, index) => GestureDetector(
-                              onTap: () {
-                                context.push(
-                                  ViewFullImage(
-                                    imageUrl:
-                                        taskItem
-                                            .attachmentsBefore[index]
-                                            .base64Content!,
-                                    tag: "image$index",
-                                  ),
-                                );
-                              },
-                              child: Hero(
-                                tag: "image$index",
-                                child: Container(
-                                  width: 60.w,
-                                  height: 75.h,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(10.r),
-                                    image: DecorationImage(
-                                      image:
-                                          taskItem
-                                                      .attachmentsBefore[index]
-                                                      .base64Content !=
-                                                  null
-                                              ? MemoryImage(
-                                                base64Decode(
-                                                  taskItem
-                                                      .attachmentsBefore[index]
-                                                      .base64Content!,
-                                                ),
-                                              )
-                                              : const AssetImage(
-                                                    'assets/images/placeholder.png',
-                                                  )
-                                                  as ImageProvider,
-                                      fit: BoxFit.cover,
+                    if (taskItem.attachmentsBefore.isNotEmpty)
+                      Column(
+                        children: [
+                          Row(
+                            children: [
+                              SvgPicture.asset(AppIcons.imageIcon),
+                              SizedBox(width: 10.w),
+                              Text(
+                                AppStrings.instance.imageBefore,
+                                style: AppTextStyles.fontCairo14DarkBlueMedium,
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 14.h),
+                          SizedBox(
+                            height: 80.h,
+                            child: ListView.separated(
+                              scrollDirection: Axis.horizontal,
+                              itemCount: taskItem.attachmentsBefore.length,
+                              separatorBuilder:
+                                  (context, index) => SizedBox(width: 10.w),
+                              itemBuilder:
+                                  (context, index) => GestureDetector(
+                                    onTap: () {
+                                      context.push(
+                                        ViewFullImage(
+                                          imageUrl:
+                                              taskItem
+                                                  .attachmentsBefore[index]
+                                                  .fileUrl!,
+                                          tag: "image$index",
+                                        ),
+                                      );
+                                    },
+                                    child: Hero(
+                                      tag: "image$index",
+                                      child: Container(
+                                        width: 60.w,
+                                        height: 75.h,
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(
+                                            10.r,
+                                          ),
+                                          image: DecorationImage(
+                                            image:
+                                                taskItem
+                                                            .attachmentsBefore[index]
+                                                            .fileUrl !=
+                                                        null
+                                                    ? CachedNetworkImageProvider(
+                                                      taskItem
+                                                          .attachmentsBefore[index]
+                                                          .fileUrl!,
+                                                    )
+                                                    : const AssetImage(
+                                                          AppImages.placeholder,
+                                                        )
+                                                        as ImageProvider,
+                                            fit: BoxFit.cover,
+                                          ),
+                                        ),
+                                      ),
                                     ),
                                   ),
-                                ),
-                              ),
                             ),
+                          ),
+                        ],
                       ),
-                    ),
-                    if (isFinish!)
+
+                    if (isFinish! && taskItem.attachmentsAfter.isNotEmpty)
                       Column(
                         children: [
                           SizedBox(height: 10.h),
@@ -222,7 +230,7 @@ class OrderDetailsScreen extends StatelessWidget {
                                           imageUrl:
                                               taskItem
                                                   .attachmentsAfter[index]
-                                                  .base64Content!,
+                                                  .fileUrl!,
                                           tag: "imageAfter$index",
                                         ),
                                       );
@@ -240,17 +248,15 @@ class OrderDetailsScreen extends StatelessWidget {
                                             image:
                                                 taskItem
                                                             .attachmentsAfter[index]
-                                                            .base64Content !=
+                                                            .fileUrl !=
                                                         null
-                                                    ? MemoryImage(
-                                                      base64Decode(
-                                                        taskItem
-                                                            .attachmentsAfter[index]
-                                                            .base64Content!,
-                                                      ),
+                                                    ? CachedNetworkImageProvider(
+                                                      taskItem
+                                                          .attachmentsAfter[index]
+                                                          .fileUrl!,
                                                     )
                                                     : const AssetImage(
-                                                          'assets/images/placeholder.png',
+                                                          AppImages.placeholder,
                                                         )
                                                         as ImageProvider,
                                             fit: BoxFit.cover,
@@ -272,24 +278,25 @@ class OrderDetailsScreen extends StatelessWidget {
                       style: AppTextStyles.fontCairo14DarkBlueMedium,
                     ),
                     SizedBox(height: 14.h),
-taskItem.undertakings.isEmpty || taskItem.undertakings.first == null
-    ? Center(
-        child: Text(
-          AppStrings.instance.noUndertakingsAvailable,
-          style: AppTextStyles.fontCairo14DarkBlueMedium,
-        ),
-      )
-    : ListView.builder(
-        shrinkWrap: true,
-        physics: NeverScrollableScrollPhysics(),
-        itemCount: taskItem.undertakings.length,
-        itemBuilder: (context, index) {
-          return ResourcesContractItem(
-            contract: taskItem.undertakings[index],
-            isSelected: false,
-          );
-        },
-      ),
+                    taskItem.undertakings.isEmpty ||
+                            taskItem.undertakings.first == null
+                        ? Center(
+                          child: Text(
+                            AppStrings.instance.noUndertakingsAvailable,
+                            style: AppTextStyles.fontCairo14DarkBlueMedium,
+                          ),
+                        )
+                        : ListView.builder(
+                          shrinkWrap: true,
+                          physics: NeverScrollableScrollPhysics(),
+                          itemCount: taskItem.undertakings.length,
+                          itemBuilder: (context, index) {
+                            return ResourcesContractItem(
+                              contract: taskItem.undertakings[index],
+                              isSelected: false,
+                            );
+                          },
+                        ),
                     SizedBox(height: 14.h),
                     if (isFinish!)
                       Column(
@@ -300,7 +307,12 @@ taskItem.undertakings.isEmpty || taskItem.undertakings.first == null
                             style: AppTextStyles.fontCairo14DarkBlueMedium,
                           ),
                           SizedBox(height: 14.h),
-                          Center(child: StarRatingShow(rating: taskItem.rating, size: 36.r)),
+                          Center(
+                            child: StarRatingShow(
+                              rating: taskItem.rating,
+                              size: 36.r,
+                            ),
+                          ),
                         ],
                       ),
                     SizedBox(height: 14.h),

@@ -48,6 +48,15 @@ abstract class AuthRemoteDataSource {
     String langCode,
     XFile? image,
   );
+  Future<Map<String, dynamic>> updateFcmToken(
+    String token,
+    String fcmToken,
+    String langCode,
+  );
+  Future<Map<String, dynamic>> deactivateAccount(
+    String token,
+    String langCode,
+  );
 }
 
 @Injectable(as: AuthRemoteDataSource)
@@ -176,20 +185,16 @@ class AuthRemoteDataSourceImpl extends AuthRemoteDataSource {
     XFile? image,
   ) {
     return executeTryCatchData(() async {
-      final uri = Uri.parse(
-        ApiConstants.baseUrl + ApiConstants.updateProfileEndpoint,
-      );
-      final request =
-          MultipartRequest('POST', uri)
-            ..headers.addAll({'lang': langCode, 'token': token})
-            ..fields.addAll(
-              user.toJson().map(
-                (key, value) => MapEntry(key, value.toString()),
-              ),
-            );
+      final fields = {
+        'name': user.name,
+        'email': user.email ?? '',
+        'phone': user.phone,
+        'phone2': user.phone2 ?? '',
+      };
 
+      final files = <MultipartFile>[];
       if (image != null) {
-        request.files.add(
+        files.add(
           await MultipartFile.fromPath(
             'profile_photo',
             image.path,
@@ -198,10 +203,15 @@ class AuthRemoteDataSourceImpl extends AuthRemoteDataSource {
         );
       }
 
-      final streamedResponse = await request.send();
-      final response = await Response.fromStream(streamedResponse);
+      final streamedResponse = await networkServices.postMultipart(
+        ApiConstants.updateProfileEndpoint,
+        fields: fields,
+        files: files,
+        headers: {'lang': langCode, 'token': token},
+      );
 
-      return jsonDecode(response.body) as Map<String, dynamic>;
+      final responseString = await streamedResponse.stream.bytesToString();
+      return jsonDecode(responseString) as Map<String, dynamic>;
     });
   }
 
@@ -240,6 +250,38 @@ class AuthRemoteDataSourceImpl extends AuthRemoteDataSource {
         headers: {"token": token},
       );
 
+      return jsonDecode(response.body) as Map<String, dynamic>;
+    });
+  }
+
+  @override
+  Future<Map<String, dynamic>> updateFcmToken(
+    String token,
+    String fcmToken,
+    String langCode,
+  ) {
+    return executeTryCatchData(() async {
+      final response = await networkServices.post(
+        ApiConstants.updateFcmTokenEndpoint,
+        {"fcm_token": fcmToken},
+        headers: {"lang": langCode, "token": token},
+      );
+
+      return jsonDecode(response.body) as Map<String, dynamic>;
+    });
+  }
+
+  @override
+  Future<Map<String, dynamic>> deactivateAccount(
+    String token,
+    String langCode,
+  ) {
+    return executeTryCatchData(() async {
+      final response = await networkServices.post(
+        ApiConstants.deactivateAccountEndpoint,
+        {},
+        headers: {"lang": langCode, "token": token},
+      );
       return jsonDecode(response.body) as Map<String, dynamic>;
     });
   }

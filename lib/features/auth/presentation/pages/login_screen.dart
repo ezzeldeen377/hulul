@@ -25,33 +25,23 @@ class LoginScreen extends StatelessWidget {
     final cubit = context.read<LoginCubit>();
     final generalCubit = context.read<GeneralCubit>();
     return BlocListener<LoginCubit, LoginState>(
+      listenWhen: (previous, current) => previous.status != current.status,
       listener: (context, state) async {
         if (state.isLoading) {
-          showDialog(
-            context: context,
-            barrierDismissible: false,
-            builder:
-                (context) => const Center(
-                  child: CircularProgressIndicator(
-                    color: AppColors.primaryOrange,
-                  ),
-                ),
-          );
+          context.showLoading();
         }
 
         if (state.isSuccess || state.isError) {
-          if (Navigator.canPop(context)) {
-            Navigator.of(context, rootNavigator: true).pop(); // close dialog
+          context.hideLoading();
+
+          if (state.isSuccess) {
+            await generalCubit.saveLoginToken(state.token!);
+            context.pushNamedAndRemoveAll(AppRoutes.main);
           }
-        }
 
-        if (state.isSuccess) {
-          await generalCubit.saveLoginToken(state.token!);
-          context.pushNamed(AppRoutes.main);
-        }
-
-        if (state.isError) {
-          CustomToast.showFailure(state.message!);
+          if (state.isError) {
+            CustomToast.showFailure(state.message!);
+          }
         }
       },
       child: ColoredBox(

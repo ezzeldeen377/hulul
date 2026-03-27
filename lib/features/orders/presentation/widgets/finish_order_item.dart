@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,6 +8,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hulul/core/config/global_cubit/general_cubit.dart';
 import 'package:hulul/core/constants/app_icons.dart';
+import 'package:hulul/core/constants/app_images.dart';
 import 'package:hulul/core/constants/app_strings.dart';
 import 'package:hulul/core/di/di.dart';
 import 'package:hulul/core/helper/navigator.dart';
@@ -22,6 +24,8 @@ import 'package:hulul/features/orders/presentation/cubits/orders/orders_cubit.da
 import 'package:hulul/features/orders/presentation/cubits/orders/orders_state.dart';
 import 'package:hulul/features/orders/presentation/widgets/rate_bottom_sheet.dart';
 import 'package:intl/intl.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+
 class FinishOrderItem extends StatefulWidget {
   final TaskItem taskItem;
 
@@ -51,10 +55,11 @@ class _FinishOrderItemState extends State<FinishOrderItem> {
     final cubit = context.read<GeneralCubit>();
 
     return GestureDetector(
-      onTap: () => context.pushNamed(
-        AppRoutes.orderDetails,
-        arguments: {"data": taskItem, "isfinish": true},
-      ),
+      onTap:
+          () => context.pushNamed(
+            AppRoutes.orderDetails,
+            arguments: {"data": taskItem, "isfinish": true},
+          ),
       child: Stack(
         children: [
           Column(
@@ -86,42 +91,58 @@ class _FinishOrderItemState extends State<FinishOrderItem> {
                             children: [
                               Row(
                                 children: [
-                                  SvgPicture.asset(
-                                    AppIcons.person,
-                                    width: 16.w,
-                                    height: 16.h,
+                                  Skeleton.ignore(
+                                    child: SvgPicture.asset(
+                                      AppIcons.person,
+                                      width: 16.w,
+                                      height: 16.h,
+                                    ),
                                   ),
                                   SizedBox(width: 10.w),
                                   Text(
                                     "${AppStrings.instance.employee} :${taskItem.users.firstOrNull?.name ?? ''}",
-                                    style: AppTextStyles.fontCairo10DarkBlueMedium,
+                                    style:
+                                        AppTextStyles.fontCairo10DarkBlueMedium,
                                   ),
                                 ],
                               ),
                               SizedBox(height: 14.h),
                               Row(
                                 children: [
-                                  SvgPicture.asset(
-                                    AppIcons.phoneColored,
-                                    width: 16.w,
-                                    height: 16.h,
+                                  Skeleton.ignore(
+                                    child: SvgPicture.asset(
+                                      AppIcons.phoneColored,
+                                      width: 16.w,
+                                      height: 16.h,
+                                    ),
                                   ),
                                   SizedBox(width: 10.w),
                                   Text(
                                     "${AppStrings.instance.phoneNumber} : ${taskItem.users.firstOrNull?.phone ?? ''} ",
-                                    style: AppTextStyles.fontCairo10DarkBlueMedium,
+                                    style:
+                                        AppTextStyles.fontCairo10DarkBlueMedium,
                                   ),
                                   SizedBox(width: 5.w),
                                   GestureDetector(
                                     onTap: () {
                                       Clipboard.setData(
                                         ClipboardData(
-                                          text: taskItem.users.firstOrNull?.phone ?? "",
+                                          text:
+                                              taskItem
+                                                  .users
+                                                  .firstOrNull
+                                                  ?.phone ??
+                                              "",
                                         ),
                                       );
-                                      CustomToast.showSuccess(AppStrings.instance.numberCopied);
+                                      CustomToast.showSuccess(
+                                        AppStrings.instance.numberCopied,
+                                      );
                                     },
-                                    child: const Icon(Icons.copy, color: AppColors.lightBlue),
+                                    child: const Icon(
+                                      Icons.copy,
+                                      color: AppColors.lightBlue,
+                                    ),
                                   ),
                                 ],
                               ),
@@ -138,25 +159,35 @@ class _FinishOrderItemState extends State<FinishOrderItem> {
                               child: ListView.separated(
                                 scrollDirection: Axis.horizontal,
                                 itemCount: taskItem.attachmentsBefore.length,
-                                separatorBuilder: (context, index) => SizedBox(width: 6.w),
-                                itemBuilder: (context, index) => Container(
-                                  width: 32.w,
-                                  height: 24.h,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(4.r),
-                                    image: DecorationImage(
-                                      image: taskItem.attachmentsBefore[index].base64Content != null
-                                          ? MemoryImage(
-                                              base64Decode(
-                                                taskItem.attachmentsBefore[index].base64Content!,
-                                              ),
-                                            )
-                                          : const AssetImage('assets/images/placeholder.png')
-                                              as ImageProvider,
-                                      fit: BoxFit.cover,
+                                separatorBuilder:
+                                    (context, index) => SizedBox(width: 6.w),
+                                itemBuilder:
+                                    (context, index) => Container(
+                                      width: 32.w,
+                                      height: 24.h,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(
+                                          4.r,
+                                        ),
+                                        image: DecorationImage(
+                                          image:
+                                              taskItem
+                                                          .attachmentsBefore[index]
+                                                          .fileUrl !=
+                                                      null
+                                                  ? CachedNetworkImageProvider(
+                                                    taskItem
+                                                        .attachmentsBefore[index]
+                                                        .fileUrl!,
+                                                  )
+                                                  : const AssetImage(
+                                                        AppImages.placeholder,
+                                                      )
+                                                      as ImageProvider,
+                                          fit: BoxFit.cover,
+                                        ),
+                                      ),
                                     ),
-                                  ),
-                                ),
                               ),
                             ),
                             SizedBox(height: 10.h),
@@ -166,10 +197,14 @@ class _FinishOrderItemState extends State<FinishOrderItem> {
                                   final result = await showModalBottomSheet(
                                     backgroundColor: AppColors.white,
                                     context: context,
-                                    builder: (context) => BlocProvider(
-                                      create: (context) => getIt<OrdersCubit>()..selectTask(taskItem),
-                                      child: const RateBottomSheet(),
-                                    ),
+                                    builder:
+                                        (context) => BlocProvider(
+                                          create:
+                                              (context) =>
+                                                  getIt<OrdersCubit>()
+                                                    ..selectTask(taskItem),
+                                          child: const RateBottomSheet(),
+                                        ),
                                   );
 
                                   if (result is TaskItem) {
@@ -204,10 +239,12 @@ class _FinishOrderItemState extends State<FinishOrderItem> {
               ),
               child: Row(
                 children: [
-                  SvgPicture.asset(
-                    AppIcons.calendarColored,
-                    width: 16.w,
-                    height: 16.h,
+                  Skeleton.ignore(
+                    child: SvgPicture.asset(
+                      AppIcons.calendarColored,
+                      width: 16.w,
+                      height: 16.h,
+                    ),
                   ),
                   SizedBox(width: 6.w),
                   Text(

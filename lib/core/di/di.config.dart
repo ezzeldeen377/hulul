@@ -40,12 +40,22 @@ import '../../features/calender/domain/usecase/get_waiting_orders_usecase.dart'
     as _i1031;
 import '../../features/calender/presentation/cubit/calender_cubit.dart'
     as _i359;
+import '../../features/calender/presentation/cubit/tracking/tracking_cubit.dart'
+    as _i969;
 import '../../features/main/data/datasources/main_data_source.dart' as _i594;
 import '../../features/main/data/repositories/main_repository.dart' as _i1027;
+import '../../features/main/data/repositories/offer_repository.dart' as _i421;
 import '../../features/main/presentation/bloc/home/home_cubit.dart' as _i248;
 import '../../features/main/presentation/bloc/main/main_cubit.dart' as _i847;
+import '../../features/main/presentation/bloc/offer/offer_cubit.dart' as _i817;
 import '../../features/main/presentation/bloc/request_service/request_service_cubit.dart'
     as _i290;
+import '../../features/notifications/data/datasources/notifications_remote_data_source.dart'
+    as _i951;
+import '../../features/notifications/data/repository/notifications_repository.dart'
+    as _i393;
+import '../../features/notifications/presentation/cubit/notifications_cubit.dart'
+    as _i405;
 import '../../features/orders/data/data_source/orders_remote_data_source.dart'
     as _i1027;
 import '../../features/orders/data/repository/orders_repository.dart' as _i1043;
@@ -120,12 +130,22 @@ extension GetItInjectableX on _i174.GetIt {
         ordersRepository: gh<_i693.CalenderRepository>(),
       ),
     );
+    gh.factory<_i951.NotificationsRemoteDataSource>(
+      () => _i951.NotificationsRemoteDataSourceImpl(
+        networkServices: gh<_i642.NetworkServices>(),
+      ),
+    );
     gh.factory<_i87.SettingsRepository>(
       () => _i87.SettingsRepositoryImpl(gh<_i393.SettingsDataSource>()),
     );
     gh.factory<_i1027.MainRepository>(
       () =>
           _i1027.MainRepositoryImpl(mainDataSource: gh<_i594.MainDataSource>()),
+    );
+    gh.factory<_i421.OfferRepository>(
+      () => _i421.OfferRepositoryImpl(
+        networkServices: gh<_i642.NetworkServices>(),
+      ),
     );
     gh.factory<_i573.AuthRepository>(
       () => _i573.AuthRepositoryImpl(
@@ -159,11 +179,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i847.MainCubit>(
       () => _i847.MainCubit(gh<_i1027.MainRepository>()),
     );
-    gh.factory<_i60.ContractsCubit>(
-      () => _i60.ContractsCubit(gh<_i87.SettingsRepository>()),
-    );
     gh.factory<_i1030.PaymentsCubit>(
       () => _i1030.PaymentsCubit(gh<_i87.SettingsRepository>()),
+    );
+    gh.factory<_i60.ContractsCubit>(
+      () => _i60.ContractsCubit(gh<_i87.SettingsRepository>()),
     );
     gh.factory<_i359.CalenderCubit>(
       () => _i359.CalenderCubit(
@@ -182,6 +202,20 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1043.OrdersRepository>(),
         gh<_i1027.MainRepository>(),
       ),
+    );
+    gh.factory<_i817.OfferCubit>(
+      () => _i817.OfferCubit(offerRepository: gh<_i421.OfferRepository>()),
+    );
+    gh.factory<_i969.TrackingCubit>(
+      () => _i969.TrackingCubit(gh<_i1043.OrdersRepository>()),
+    );
+    gh.factory<_i393.NotificationsRepository>(
+      () => _i393.NotificationsRepositoryImpl(
+        remoteDataSource: gh<_i951.NotificationsRemoteDataSource>(),
+      ),
+    );
+    gh.factory<_i405.NotificationsCubit>(
+      () => _i405.NotificationsCubit(gh<_i393.NotificationsRepository>()),
     );
     gh.factory<_i290.RequestServiceCubit>(
       () => _i290.RequestServiceCubit(gh<_i1043.OrdersRepository>()),

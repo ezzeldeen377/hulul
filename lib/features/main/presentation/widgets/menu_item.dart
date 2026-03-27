@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -22,6 +23,7 @@ class MenuItem extends StatelessWidget {
     return InkWell(
       borderRadius: BorderRadius.circular(16.r),
       onTap: () {
+        context.pop();
         context.pushNamed(
           AppRoutes.requestServices,
           arguments: {
@@ -46,17 +48,34 @@ class MenuItem extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 5.h),
         decoration: BoxDecoration(
-          color: service.id == 13 ? null : service.color,
+          color: service.color,
           borderRadius: BorderRadius.circular(20.r),
-          border:
-              service.id == 13
-                  ? Border.all(color: AppColors.greenSuccess)
-                  : null,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SvgPicture.asset(service.icon),
+            service.image != null && service.image!.isNotEmpty
+                ? (service.image!.endsWith('.svg')
+                    ? SvgPicture.network(
+                      service.image!,
+                      width: 55.w,
+                      height: 55.h,
+                      placeholderBuilder: (_) => SvgPicture.asset(service.icon),
+                    )
+                    : CachedNetworkImage(
+                      imageUrl: service.image!,
+                      width: 55.w,
+                      height: 55.h,
+                      fit: BoxFit.contain,
+                      errorWidget:
+                          (context, error, stackTrace) =>
+                              SvgPicture.asset(service.icon),
+                    ))
+                : SvgPicture.asset(
+                  service.icon,
+                  width: 55.w,
+                  height: 55.h,
+                ),
             SizedBox(height: 10.h),
             Text(
               service.name,

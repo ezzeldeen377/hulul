@@ -50,15 +50,15 @@ class CalenderTaskItem extends StatelessWidget {
                       height: 16.h,
                     ),
                     SizedBox(width: 6.w),
-                    // Text(
-                    //   DateFormat(
-                    //     'EEEE d/M/y',
-                    //     cubit.currentLocale.languageCode,
-                    //   ).format(taskItem.startDate),
-                    //   style: AppTextStyles.fontCairo10DarkBlueMedium.copyWith(
-                    //     fontSize: 11.h,
-                    //   ),
-                    // ),
+                    Text(
+                      DateFormat(
+                        'EEEE d/M/y',
+                        cubit.currentLocale.languageCode,
+                      ).format(taskItem.startDate),
+                      style: AppTextStyles.fontCairo10DarkBlueMedium.copyWith(
+                        fontSize: 11.h,
+                      ),
+                    ),
                   ],
                 ),
                 SizedBox(height: 10.h),
@@ -89,7 +89,7 @@ class CalenderTaskItem extends StatelessWidget {
                           ),
                           SizedBox(width: 10.w),
                           Text(
-                            "${DateFormat.jm(context.read<GeneralCubit>().currentLocale.languageCode).format(DateFormat('h:mm a').parse(taskItem.startTime!))} ${AppStrings.instance.to} ${DateFormat.jm(context.read<GeneralCubit>().currentLocale.languageCode).format(DateFormat('h:mm a').tryParse(taskItem.endTime!)??DateTime.now())}",
+                            "${DateFormat.jm(context.read<GeneralCubit>().currentLocale.languageCode).format(DateFormat('HH:mm:ss').tryParse(taskItem.startTime) ?? DateTime.now())} ${AppStrings.instance.to} ${DateFormat.jm(context.read<GeneralCubit>().currentLocale.languageCode).format(DateFormat('HH:mm:ss').tryParse(taskItem.endTime) ?? DateTime.now())}",
                             style: AppTextStyles.fontCairo10DarkBlueMedium,
                           ),
                         ],
@@ -98,54 +98,58 @@ class CalenderTaskItem extends StatelessWidget {
                   ],
                 ),
                 SizedBox(height: 16.h),
-                if (taskItem.isWaiting)
-                RichText(
-                  textAlign: TextAlign.center,
-                  text: TextSpan(
-                    text: AppStrings.instance.employeeComing,
-                    style: AppTextStyles.fontCairo13DarkOrangeRegular,
-                    children: [
-                      TextSpan(
-                        text: " ${AppStrings.instance.trackOrder}",
-                        style: AppTextStyles.fontCairo13DarkOrangeRegular
-                            .copyWith(
-                              decoration: TextDecoration.underline,
-                              decorationColor: AppColors.gradientOrangeDark,
-                            ),
-                        recognizer:
-                            TapGestureRecognizer()
-                              ..onTap = () {
-                                context.pushNamed(
-                                  AppRoutes.trackTask,
-                                  arguments: taskItem,
-                                );
-                              },
-                      ),
-                    ],
+                if (taskItem.isWaiting ||
+                    taskItem.isPending ||
+                    taskItem.isInProgress ||
+                    taskItem.isArrived ||
+                    taskItem.isOnTheWay)
+                  RichText(
+                    textAlign: TextAlign.center,
+                    text: TextSpan(
+                      text: AppStrings.instance.employeeComing,
+                      style: AppTextStyles.fontCairo13DarkOrangeRegular,
+                      children: [
+                        TextSpan(
+                          text: " ${AppStrings.instance.trackOrder}",
+                          style: AppTextStyles.fontCairo13DarkOrangeRegular
+                              .copyWith(
+                                decoration: TextDecoration.underline,
+                                decorationColor: AppColors.gradientOrangeDark,
+                              ),
+                          recognizer:
+                              TapGestureRecognizer()
+                                ..onTap = () {
+                                  context.pushNamed(
+                                    AppRoutes.trackTask,
+                                    arguments: taskItem,
+                                  );
+                                },
+                        ),
+                      ],
+                    ),
                   ),
-                ),
               ],
             ),
           ),
-            PositionedDirectional(
-              top: 0,
-              end: 0,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: taskItem.status!.color,
-                  borderRadius: BorderRadiusDirectional.only(
-                    topEnd: Radius.circular(10.r),
-                    bottomStart: Radius.circular(10.r),
-                  ),
-                ),
-                padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 10.w),
-                child: Text(
-                  taskItem.status!.text,
-                     
-                  style: AppTextStyles.fontCairo14WhiteRegular,
+          PositionedDirectional(
+            top: 0,
+            end: 0,
+            child: Container(
+              decoration: BoxDecoration(
+                color: taskItem.status.color,
+                borderRadius: BorderRadiusDirectional.only(
+                  topEnd: Radius.circular(10.r),
+                  bottomStart: Radius.circular(10.r),
                 ),
               ),
+              padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 10.w),
+              child: Text(
+                taskItem.status.text,
+
+                style: AppTextStyles.fontCairo14WhiteRegular,
+              ),
             ),
+          ),
         ],
       ),
     );

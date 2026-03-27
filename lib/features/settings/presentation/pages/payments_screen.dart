@@ -18,7 +18,7 @@ class PaymentsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit=context.read<PaymentsCubit>();
+    final cubit = context.read<PaymentsCubit>();
     final generalCubit = context.read<GeneralCubit>();
     return Scaffold(
       backgroundColor: AppColors.white,
@@ -30,46 +30,40 @@ class PaymentsScreen extends StatelessWidget {
           style: AppTextStyles.fontCairo22BlackMedium,
         ),
         centerTitle: true,
-        leading: IconButton(
-          onPressed: () {
-            context.pop();
-          },
-          icon: Icon(Icons.arrow_back_ios_new),
-        ),
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 10.w),
         child: BlocBuilder<PaymentsCubit, PaymentsState>(
           builder: (context, state) {
-              if (state.isLoading) {
-          return Center(
-            child: CircularProgressIndicator(
-              color: AppColors.gradientOrangeDark,
-              backgroundColor: AppColors.grey,
-              strokeWidth: 5.r,
-            ),
-          );
-        }
-        if (state.isError) {
-          return Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(state.errorMessage!),
-                const SizedBox(height: 16),
-                TextButton(
-                  onPressed: () {
-                    cubit.getPayments(
-                      generalCubit.state.token!,
-                      generalCubit.currentLocale.languageCode,
-                    );
-                  },
-                  child:  Text(AppStrings.instance.tryAgain),
+            if (state.isLoading) {
+              return Center(
+                child: CircularProgressIndicator(
+                  color: AppColors.gradientOrangeDark,
+                  backgroundColor: AppColors.grey,
+                  strokeWidth: 5.r,
                 ),
-              ],
-            ),
-          );
-        }
+              );
+            }
+            if (state.isError) {
+              return Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(state.errorMessage!),
+                    const SizedBox(height: 16),
+                    TextButton(
+                      onPressed: () {
+                        cubit.getPayments(
+                          generalCubit.state.token!,
+                          generalCubit.currentLocale.languageCode,
+                        );
+                      },
+                      child: Text(AppStrings.instance.tryAgain),
+                    ),
+                  ],
+                ),
+              );
+            }
 
             return Column(
               children: [
@@ -100,7 +94,10 @@ class PaymentsScreen extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                            ((state.payments?.data.totalPaid ?? 0) + (state.payments?.data.remainingAmount ?? 0)).toStringAsFixed(1),
+                              ((state.payments?.data.totalPaid ?? 0) +
+                                      (state.payments?.data.remainingAmount ??
+                                          0))
+                                  .toStringAsFixed(1),
                               style: AppTextStyles.fontUbuntu22LightTealMedium,
                             ),
                             SizedBox(width: 5.w),
@@ -120,7 +117,8 @@ class PaymentsScreen extends StatelessWidget {
                               ),
                               SizedBox(width: 10.w),
                               Text(
-                               (state.payments?.data.totalPaid ?? 0).toStringAsFixed(1),
+                                (state.payments?.data.totalPaid ?? 0)
+                                    .toStringAsFixed(1),
                                 style: AppTextStyles.fontCairo14DarkBlueBold,
                               ),
                               SizedBox(width: 4.w),
@@ -139,7 +137,8 @@ class PaymentsScreen extends StatelessWidget {
                               ),
                               SizedBox(width: 10.w),
                               Text(
-                                (state.payments?.data.remainingAmount ?? 0).toStringAsFixed(1),
+                                (state.payments?.data.remainingAmount ?? 0)
+                                    .toStringAsFixed(1),
                                 style: AppTextStyles.fontCairo14DarkBlueBold,
                               ),
                               SizedBox(width: 4.w),
@@ -156,61 +155,75 @@ class PaymentsScreen extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: 10.h),
-                Container(
-                  decoration: BoxDecoration(
-                    color: AppColors.background,
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 10.w,
-                    vertical: 16.h,
-                  ),
-                  child: Column(
-                    children: [
-                      DefaultTabController(
-                        length: 1,
-                        child: Column(
-                          children: [
-                            TabBar(
-                              tabAlignment: TabAlignment.start,
-                              isScrollable: true,
-                              indicatorColor: AppColors.gradientOrangeDark,
-                              labelColor: AppColors.lightTeal,
-                              unselectedLabelColor: AppColors.grey,
-                              labelStyle:
-                                  AppTextStyles.fontCairo18LightTealSemiBold,
-                              unselectedLabelStyle:
-                                  AppTextStyles.fontCairo16DeepBlueGreyRegular,
-                              tabs: [Tab(text: AppStrings.instance.payments)],
-                            ),
-                            SizedBox(height: 16.h),
-                            SizedBox(
-                              height: MediaQuery.of(context).size.height * 0.5,
-                              child: TabBarView(
-                                children: [
-                                  if (state.payments?.data.paymentHistory.isNotEmpty ?? false)
+                Expanded(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: AppColors.background,
+                      borderRadius: BorderRadius.circular(12.r),
+                    ),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 10.w,
+                      vertical: 16.h,
+                    ),
+                    child: DefaultTabController(
+                      length: 1,
+                      child: Column(
+                        children: [
+                          TabBar(
+                            tabAlignment: TabAlignment.start,
+                            isScrollable: true,
+                            indicatorColor: AppColors.gradientOrangeDark,
+                            labelColor: AppColors.lightTeal,
+                            unselectedLabelColor: AppColors.grey,
+                            labelStyle:
+                                AppTextStyles.fontCairo18LightTealSemiBold,
+                            unselectedLabelStyle:
+                                AppTextStyles.fontCairo16DeepBlueGreyRegular,
+                            tabs: [Tab(text: AppStrings.instance.payments)],
+                          ),
+                          SizedBox(height: 16.h),
+                          Expanded(
+                            child: TabBarView(
+                              children: [
+                                if (state
+                                        .payments
+                                        ?.data
+                                        .paymentHistory
+                                        .isNotEmpty ??
+                                    false)
                                   ListView.builder(
                                     itemCount:
-                                       state.payments?.data.paymentHistory.length,
+                                        state
+                                            .payments
+                                            ?.data
+                                            .paymentHistory
+                                            .length,
                                     itemBuilder: (context, index) {
                                       return PaymentItem(
-                                        payment: state.payments!.data.paymentHistory[index] ,
+                                        payment:
+                                            state
+                                                .payments!
+                                                .data
+                                                .paymentHistory[index],
                                       );
                                     },
                                   )
-                                  else
-                                  Text("There is no payments history")
+                                else
+                                  Center(
+                                    child: Text(
+                                      AppStrings
+                                          .instance
+                                          .thereIsNoPaymentsHistory,
+                                    ),
+                                  ),
 
-                                  
-
-                                  // Payment Methods Tab
-                                ],
-                              ),
+                                // Payment Methods Tab
+                              ],
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ],

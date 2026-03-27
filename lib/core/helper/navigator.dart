@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:hulul/core/theme/app_colors.dart';
+
+final GlobalKey<NavigatorState> appNavigatorKey = GlobalKey<NavigatorState>();
 
 extension NavigatorExtension on BuildContext {
   /// Get the navigator state
@@ -12,7 +15,10 @@ extension NavigatorExtension on BuildContext {
   }
 
   /// Push a named route onto the navigator
-  Future<T?> pushNamed<T extends Object?>(String routeName, {Object? arguments}) {
+  Future<T?> pushNamed<T extends Object?>(
+    String routeName, {
+    Object? arguments,
+  }) {
     return navigator.pushNamed<T>(routeName, arguments: arguments);
   }
 
@@ -107,5 +113,24 @@ extension NavigatorExtension on BuildContext {
       (_) => false,
       arguments: arguments,
     );
+  }
+
+  /// Show universal loading dialog
+  void showLoading() {
+    showDialog(
+      context: this,
+      barrierDismissible: false,
+      builder:
+          (context) => const Center(
+            child: CircularProgressIndicator(color: AppColors.primaryOrange),
+          ),
+    );
+  }
+
+  /// Hide loading dialog
+  void hideLoading() {
+    if (Navigator.of(this).canPop()) {
+      Navigator.of(this).pop();
+    }
   }
 }

@@ -6,6 +6,7 @@ import 'package:hulul/features/auth/data/repositories/auth_repository.dart';
 import 'package:hulul/features/orders/data/models/tasks_response.dart';
 import 'package:hulul/features/settings/presentation/cubit/peronal_info/personal_info_state.dart';
 import 'package:injectable/injectable.dart';
+
 @injectable
 class PersonalInfoCubit extends Cubit<PersonalInfoState> {
   PersonalInfoCubit(this.repository) : super(PersonalInfoState());
@@ -18,7 +19,7 @@ class PersonalInfoCubit extends Cubit<PersonalInfoState> {
 
   final GlobalKey<FormState> key = GlobalKey<FormState>();
 
-  final AuthRepository repository ;
+  final AuthRepository repository;
   void initializeDefaultBuilding(List<Building> buildings) {
     if (state.selectedBuilding == null && buildings.isNotEmpty) {
       emit(state.copyWith(selectedBuilding: buildings.first));
@@ -40,35 +41,42 @@ class PersonalInfoCubit extends Cubit<PersonalInfoState> {
     fullNameController.text = user.name;
     notionalIdController.text = user.nationalId;
     phoneController.text = user.phone;
-    emailController.text = user.email;
-    otherPhoneController.text=user.phone2??"";
+    emailController.text = user.email ?? "";
+    otherPhoneController.text = user.phone2 ?? "";
     emit(state.copyWith(user: user));
   }
-    Future<void> updateProfile(String token , String langCode) async {
+
+  Future<void> updateProfile(String token, String langCode) async {
     emit(state.copyWith(status: PersonalInfoStatus.loading));
     final response = await repository.updateProfile(
       token,
       updateUser()!,
       langCode,
-      state.selectedImage
+      state.selectedImage,
     );
     response.fold(
       (l) => emit(
         state.copyWith(status: PersonalInfoStatus.error, message: l.message),
       ),
       (r) {
-        emit(state.copyWith(status: PersonalInfoStatus.success, user: r.data,message: r.message));
+        emit(
+          state.copyWith(
+            status: PersonalInfoStatus.success,
+            user: r.data,
+            message: r.message,
+          ),
+        );
       },
     );
   }
+
   UserModel? updateUser() {
     return state.user?.copyWith(
       phone: phoneController.text.trim(),
       email: emailController.text.trim(),
-      phone2: otherPhoneController.text.trim()
+      phone2: otherPhoneController.text.trim(),
     );
   }
-
 
   @override
   Future<void> close() async {

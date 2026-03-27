@@ -15,9 +15,11 @@ import 'package:hulul/core/routes/app_routes.dart';
 import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
 import 'package:hulul/core/utils/custom_toast.dart';
+import 'package:hulul/core/widgets/custom_app_bar.dart';
 import 'package:hulul/features/main/presentation/widgets/out_of_insurance_dialog.dart';
 import 'package:hulul/features/settings/presentation/widgets/settings/choose_language_bottom_sheet.dart';
 import 'package:hulul/features/settings/presentation/widgets/settings/confirm_delete_account_dialog.dart';
+import 'package:hulul/features/settings/presentation/widgets/settings/confirm_logout_dialog.dart';
 import 'package:hulul/features/settings/presentation/widgets/settings/day_night_switch.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -40,31 +42,22 @@ class SettingsScreen extends StatelessWidget {
       },
       child: Scaffold(
         backgroundColor: AppColors.white,
+        appBar: CustomAppBar(
+          title: AppStrings.instance.settings,
+        ),
         body: Padding(
           padding: EdgeInsets.symmetric(horizontal: 15.w),
           child: SingleChildScrollView(
             child: Column(
               children: [
-                SizedBox(height: 40.h),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      AppStrings.instance.settings,
-                      style: AppTextStyles.fontCairo18DarkBlueMedium,
-                    ),
-                  ],
-                ),
                 SizedBox(height: 24.h),
                 CircleAvatar(
                   radius: 50.r,
                   backgroundImage:
                       generalCubit.state.user?.profilePhoto == null
                           ? AssetImage(AppImages.defaultProfilePicture)
-                          : MemoryImage(
-                            base64Decode(
-                              generalCubit.state.user!.profilePhoto!,
-                            ),
+                          : CachedNetworkImageProvider(
+                            generalCubit.state.user!.profilePhoto!,
                           ),
                 ),
                 Text(
@@ -103,14 +96,14 @@ class SettingsScreen extends StatelessWidget {
                 ),
                 Divider(color: AppColors.lightGrey, thickness: 1),
 
-                _buildSettingItem(
-                  icon: AppIcons.fingerPrint,
-                  backgroundColor: AppColors.lightPurple,
-                  forgroundColor: Color(0xff8000FF),
-                  title: AppStrings.instance.fingerPrint,
-                  onTap: () {},
-                ),
-                Divider(color: AppColors.lightGrey, thickness: 1),
+                // _buildSettingItem(
+                //   icon: AppIcons.fingerPrint,
+                //   backgroundColor: AppColors.lightPurple,
+                //   forgroundColor: Color(0xff8000FF),
+                //   title: AppStrings.instance.fingerPrint,
+                //   onTap: () {},
+                // ),
+                // Divider(color: AppColors.lightGrey, thickness: 1),
 
                 // _buildThemeToggle(),
                 // Divider(color: AppColors.lightGrey, thickness: 1),
@@ -142,16 +135,15 @@ class SettingsScreen extends StatelessWidget {
                 ),
                 Divider(color: AppColors.lightGrey, thickness: 1),
 
-                _buildSettingItem(
-                  icon: AppIcons.danger,
-                  backgroundColor: Color(0xffFFF4D3),
-                  title: AppStrings.instance.tasksOutOfInsurance,
-                  onTap: () {
-                    context.pushNamed(AppRoutes.outOfInsurance);
-                  },
-                ),
-                Divider(color: AppColors.lightGrey, thickness: 1),
-
+                // _buildSettingItem(
+                //   icon: AppIcons.danger,
+                //   backgroundColor: Color(0xffFFF4D3),
+                //   title: AppStrings.instance.tasksOutOfInsurance,
+                //   onTap: () {
+                //     context.pushNamed(AppRoutes.outOfInsurance);
+                //   },
+                // ),
+                // Divider(color: AppColors.lightGrey, thickness: 1),
                 _buildSettingItem(
                   icon: AppIcons.trash,
                   backgroundColor: Color(0xffFEEEF1),
@@ -160,7 +152,7 @@ class SettingsScreen extends StatelessWidget {
                     showDialog(
                       context: context,
                       barrierDismissible: true,
-                      builder: (context) => ConfirmDeleteAccountDialog(),
+                      builder: (dialogContext) => ConfirmDeleteAccountDialog(),
                     );
                   },
                 ),
@@ -169,8 +161,16 @@ class SettingsScreen extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: 20.h),
                   child: ElevatedButton(
-                    onPressed: () async {
-                      await generalCubit.logout(generalCubit.state.token!);
+                    onPressed: () {
+                      showDialog(
+                        context: context,
+                        builder:
+                            (context) => ConfirmLogoutDialog(
+                              onConfirm: () {
+                                generalCubit.logout(generalCubit.state.token!);
+                              },
+                            ),
+                      );
                     },
                     style: ElevatedButton.styleFrom(
                       padding: EdgeInsets.symmetric(

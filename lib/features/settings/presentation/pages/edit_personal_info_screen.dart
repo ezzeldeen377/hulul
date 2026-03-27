@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -40,27 +41,22 @@ class EditPersonalInfoScreen extends StatelessWidget {
       child: BlocListener<PersonalInfoCubit, PersonalInfoState>(
         listener: (context, state) async {
           if (state.isLoading) {
-            showDialog(
-              context: context,
-              barrierDismissible: false,
-              builder:
-                  (context) => const Center(
-                    child: CircularProgressIndicator(
-                      color: AppColors.primaryOrange,
-                    ),
-                  ),
-            );
+            context.showLoading();
           }
-          if (state.isSuccess) {
-            await generalCubit.getUser(
-              generalCubit.state.token!,
-              generalCubit.currentLocale.languageCode,
-            );
-            CustomToast.showSuccess(state.message!);
-            context.popToFirst();
-          }
-          if (state.isError) {
-            CustomToast.showFailure(state.message!);
+          if (state.isSuccess || state.isError) {
+            context.hideLoading();
+
+            if (state.isSuccess) {
+              await generalCubit.getUser(
+                generalCubit.state.token!,
+                generalCubit.currentLocale.languageCode,
+              );
+              CustomToast.showSuccess(state.message!);
+              context.popToFirst();
+            }
+            if (state.isError) {
+              CustomToast.showFailure(state.message!);
+            }
           }
         },
         child: Scaffold(
@@ -108,13 +104,11 @@ class EditPersonalInfoScreen extends StatelessWidget {
                                                       AppImages
                                                           .defaultProfilePicture,
                                                     )
-                                                    : MemoryImage(
-                                                      base64Decode(
-                                                        generalCubit
-                                                            .state
-                                                            .user!
-                                                            .profilePhoto!,
-                                                      ),
+                                                    : CachedNetworkImageProvider(
+                                                      generalCubit
+                                                          .state
+                                                          .user!
+                                                          .profilePhoto!,
                                                     ),
                                             fit: BoxFit.cover,
                                           )

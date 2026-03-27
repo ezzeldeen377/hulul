@@ -26,11 +26,12 @@ class LoginResponse extends BaseResponse {
     return {...super.toJson(), 'data': data.toJson(), 'token': token};
   }
 }
+
 class UserModel {
   int id;
   final String nationalId;
   final String name;
-  final String email;
+  final String? email;
   final String phone;
   final String? phone2;
   final String companyName;
@@ -44,7 +45,7 @@ class UserModel {
     required this.id,
     required this.nationalId,
     required this.name,
-    required this.email,
+    this.email,
     required this.phone,
     this.phone2,
     required this.companyName,
@@ -57,22 +58,26 @@ class UserModel {
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(
-      id: json['id'] is String ? int.tryParse(json['id']) ?? 0 : json['id'] ?? 0,
+      id:
+          json['id'] is String
+              ? int.tryParse(json['id']) ?? 0
+              : json['id'] ?? 0,
       nationalId: json['national_id'] ?? '',
       name: json['name'] ?? "",
-      email: json['email'] ?? "",
+      email: json['email'],
       phone: json['phone'] ?? "",
       phone2: json['phone2'],
       companyName: json['company_name'] ?? "",
       type: json['type'] ?? "",
       profilePhoto: json['profile_photo'],
       isSub: json['is_sub'] ?? false,
-      contract: Contract.fromJson(json['contract']),
-      buildings: json["buildings"] == null
-          ? []
-          : List<Building>.from(
-              json["buildings"].map((x) => Building.fromJson(x)),
-            ),
+      contract: Contract.fromJson(json['contract'] ?? {}),
+      buildings:
+          json["buildings"] == null
+              ? []
+              : List<Building>.from(
+                json["buildings"].map((x) => Building.fromJson(x)),
+              ),
     );
   }
 
@@ -89,9 +94,10 @@ class UserModel {
       'profile_photo': profilePhoto,
       'is_sub': isSub,
       'contract': contract.toJson(),
-      'buildings': buildings == null
-          ? []
-          : List<dynamic>.from(buildings!.map((x) => x.toJson())),
+      'buildings':
+          buildings == null
+              ? []
+              : List<dynamic>.from(buildings!.map((x) => x.toJson())),
     };
   }
 
@@ -132,117 +138,113 @@ class UserModel {
 }
 
 class Contract {
-    final int id;
-    final String contractNumber;
-    final String contractType;
-    final DateTime startAt;
-    final DateTime endAt;
-    final int unitPrice;
-    final int totalPrice;
-    final String paymentFrequency;
-    final int numberOfPayments;
-    final double onePaymentCost;
-    final String status;
-    final int contractDurationMonths;
-    final int monthsBetweenPayments;
-    final DateTime nextPaymentDate;
-   
+  final int id;
+  final String contractNumber;
+  final String? contractType;
+  final DateTime? startAt;
+  final DateTime? endAt;
+  final int unitPrice;
+  final int totalPrice;
+  final String paymentFrequency;
+  final int numberOfPayments;
+  final double onePaymentCost;
+  final String status;
+  final int contractDurationMonths;
+  final int monthsBetweenPayments;
+  final DateTime? nextPaymentDate;
 
-    Contract({
-        required this.id,
-        required this.contractNumber,
-        required this.contractType,
-        required this.startAt,
-        required this.endAt,
-        required this.unitPrice,
-        required this.totalPrice,
-        required this.paymentFrequency,
-        required this.numberOfPayments,
-        required this.onePaymentCost,
-        required this.status,
-        required this.contractDurationMonths,
-        required this.monthsBetweenPayments,
-        required this.nextPaymentDate,
-        
-    });
+  Contract({
+    required this.id,
+    required this.contractNumber,
+    this.contractType,
+    required this.startAt,
+    required this.endAt,
+    required this.unitPrice,
+    required this.totalPrice,
+    required this.paymentFrequency,
+    required this.numberOfPayments,
+    required this.onePaymentCost,
+    required this.status,
+    required this.contractDurationMonths,
+    required this.monthsBetweenPayments,
+    required this.nextPaymentDate,
+  });
 
-    Contract copyWith({
-        int? id,
-        String? contractNumber,
-        String? contractType,
-        DateTime? startAt,
-        DateTime? endAt,
-        int? unitPrice,
-        int? totalPrice,
-        String? paymentFrequency,
-        int? numberOfPayments,
-        double? onePaymentCost,
-        String? status,
-        int? contractDurationMonths,
-        int? monthsBetweenPayments,
-        DateTime? nextPaymentDate,
-        int? totalPaid,
-        int? remainingAmount,
-        List<dynamic>? paymentHistory,
-    }) => 
-        Contract(
-            id: id ?? this.id,
-            contractNumber: contractNumber ?? this.contractNumber,
-            contractType: contractType ?? this.contractType,
-            startAt: startAt ?? this.startAt,
-            endAt: endAt ?? this.endAt,
-            unitPrice: unitPrice ?? this.unitPrice,
-            totalPrice: totalPrice ?? this.totalPrice,
-            paymentFrequency: paymentFrequency ?? this.paymentFrequency,
-            numberOfPayments: numberOfPayments ?? this.numberOfPayments,
-            onePaymentCost: onePaymentCost ?? this.onePaymentCost,
-            status: status ?? this.status,
-            contractDurationMonths: contractDurationMonths ?? this.contractDurationMonths,
-            monthsBetweenPayments: monthsBetweenPayments ?? this.monthsBetweenPayments,
-            nextPaymentDate: nextPaymentDate ?? this.nextPaymentDate,
-            
-        );
+  Contract copyWith({
+    int? id,
+    String? contractNumber,
+    String? contractType,
+    DateTime? startAt,
+    DateTime? endAt,
+    int? unitPrice,
+    int? totalPrice,
+    String? paymentFrequency,
+    int? numberOfPayments,
+    double? onePaymentCost,
+    String? status,
+    int? contractDurationMonths,
+    int? monthsBetweenPayments,
+    DateTime? nextPaymentDate,
+  }) => Contract(
+    id: id ?? this.id,
+    contractNumber: contractNumber ?? this.contractNumber,
+    contractType: contractType ?? this.contractType,
+    startAt: startAt ?? this.startAt,
+    endAt: endAt ?? this.endAt,
+    unitPrice: unitPrice ?? this.unitPrice,
+    totalPrice: totalPrice ?? this.totalPrice,
+    paymentFrequency: paymentFrequency ?? this.paymentFrequency,
+    numberOfPayments: numberOfPayments ?? this.numberOfPayments,
+    onePaymentCost: onePaymentCost ?? this.onePaymentCost,
+    status: status ?? this.status,
+    contractDurationMonths:
+        contractDurationMonths ?? this.contractDurationMonths,
+    monthsBetweenPayments: monthsBetweenPayments ?? this.monthsBetweenPayments,
+    nextPaymentDate: nextPaymentDate ?? this.nextPaymentDate,
+  );
 
-    factory Contract.fromJson(Map<String, dynamic> json) => Contract(
-        id: json["id"],
-        contractNumber: json["contract_number"],
-        contractType: json["contract_type"],
-        startAt: DateTime.parse(json["start_at"]),
-        endAt: DateTime.parse(json["end_at"]),
-        unitPrice: json["unit_price"],
-        totalPrice: json["total_price"],
-        paymentFrequency: json["payment_frequency"],
-        numberOfPayments: json["number_of_payments"],
-        onePaymentCost: json["one_payment_cost"]?.toDouble(),
-        status: json["status"],
-        contractDurationMonths: json["contract_duration_months"],
-        monthsBetweenPayments: json["months_between_payments"],
-        nextPaymentDate: DateTime.parse(json["next_payment_date"]),
-        
-        
-      
-    );
+  factory Contract.fromJson(Map<String, dynamic> json) => Contract(
+    id: json["id"] ?? 0,
+    contractNumber: json["contract_number"] ?? "",
+    contractType: json["contract_type"],
+    startAt: json["start_at"] == null ? null : DateTime.parse(json["start_at"]),
+    endAt: json["end_at"] == null ? null : DateTime.parse(json["end_at"]),
+    unitPrice: json["unit_price"] ?? 0,
+    totalPrice: json["total_price"] ?? 0,
+    paymentFrequency: json["payment_frequency"] ?? "",
+    numberOfPayments: json["number_of_payments"] ?? 0,
+    onePaymentCost: (json["one_payment_cost"] ?? 0).toDouble(),
+    status: json["status"] ?? "",
+    contractDurationMonths: json["contract_duration_months"] ?? 0,
+    monthsBetweenPayments: json["months_between_payments"] ?? 0,
+    nextPaymentDate:
+        json["next_payment_date"] == null
+            ? null
+            : DateTime.parse(json["next_payment_date"]),
+  );
 
-    Map<String, dynamic> toJson() => {
-        "id": id,
-        "contract_number": contractNumber,
-        "contract_type": contractType,
-        "start_at": "${startAt.year.toString().padLeft(4, '0')}-${startAt.month.toString().padLeft(2, '0')}-${startAt.day.toString().padLeft(2, '0')}",
-        "end_at": "${endAt.year.toString().padLeft(4, '0')}-${endAt.month.toString().padLeft(2, '0')}-${endAt.day.toString().padLeft(2, '0')}",
-        "unit_price": unitPrice,
-        "total_price": totalPrice,
-        "payment_frequency": paymentFrequency,
-        "number_of_payments": numberOfPayments,
-        "one_payment_cost": onePaymentCost,
-        "status": status,
-        "contract_duration_months": contractDurationMonths,
-        "months_between_payments": monthsBetweenPayments,
-        "next_payment_date": "${nextPaymentDate.year.toString().padLeft(4, '0')}-${nextPaymentDate.month.toString().padLeft(2, '0')}-${nextPaymentDate.day.toString().padLeft(2, '0')}",
-       
-    };
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "contract_number": contractNumber,
+    "contract_type": contractType,
+    "start_at": startAt?.toIso8601String(),
+    "end_at": endAt?.toIso8601String(),
+    "unit_price": unitPrice,
+    "total_price": totalPrice,
+    "payment_frequency": paymentFrequency,
+    "number_of_payments": numberOfPayments,
+    "one_payment_cost": onePaymentCost,
+    "status": status,
+    "contract_duration_months": contractDurationMonths,
+    "months_between_payments": monthsBetweenPayments,
+    "next_payment_date":
+        nextPaymentDate == null
+            ? null
+            : "${nextPaymentDate!.year.toString().padLeft(4, '0')}-${nextPaymentDate!.month.toString().padLeft(2, '0')}-${nextPaymentDate!.day.toString().padLeft(2, '0')}",
+  };
 
-    @override
-    String toString() {
-        return 'Contract(id: $id, contractNumber: $contractNumber, contractType: $contractType, startAt: $startAt, endAt: $endAt, unitPrice: $unitPrice, totalPrice: $totalPrice, paymentFrequency: $paymentFrequency, numberOfPayments: $numberOfPayments, onePaymentCost: $onePaymentCost, status: $status, contractDurationMonths: $contractDurationMonths, monthsBetweenPayments: $monthsBetweenPayments, nextPaymentDate: $nextPaymentDate,)';
-    }
+  @override
+  String toString() {
+    return 'Contract(id: $id, contractNumber: $contractNumber, contractType: $contractType, startAt: $startAt, endAt: $endAt, unitPrice: $unitPrice, totalPrice: $totalPrice, paymentFrequency: $paymentFrequency, numberOfPayments: $numberOfPayments, onePaymentCost: $onePaymentCost, status: $status, contractDurationMonths: $contractDurationMonths, monthsBetweenPayments: $monthsBetweenPayments, nextPaymentDate: $nextPaymentDate)';
+  }
 }

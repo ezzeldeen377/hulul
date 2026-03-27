@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,6 +8,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hulul/core/config/global_cubit/general_cubit.dart';
 import 'package:hulul/core/constants/app_icons.dart';
+import 'package:hulul/core/constants/app_images.dart';
 import 'package:hulul/core/constants/app_strings.dart';
 import 'package:hulul/core/helper/navigator.dart';
 import 'package:hulul/core/routes/app_routes.dart';
@@ -23,9 +25,9 @@ class WaitingOrderItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit=context.read<GeneralCubit>();
+    final cubit = context.read<GeneralCubit>();
     return GestureDetector(
-     onTap:
+      onTap:
           () => context.pushNamed(
             AppRoutes.orderDetails,
             arguments: taskItem,
@@ -44,7 +46,7 @@ class WaitingOrderItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                      taskItem.type.name,
+                  taskItem.type.name,
                   style: AppTextStyles.fontCairo14DarkBlueBold,
                 ),
                 SizedBox(height: 10.h),
@@ -61,9 +63,18 @@ class WaitingOrderItem extends StatelessWidget {
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(4.r),
                             image: DecorationImage(
-                              image: taskItem.attachmentsBefore[index].base64Content != null 
-                                ? MemoryImage(base64Decode(taskItem.attachmentsBefore[index].base64Content!))
-                                : const AssetImage('assets/images/placeholder.png') as ImageProvider,
+                              image:
+                                  taskItem.attachmentsBefore[index].fileUrl !=
+                                          null
+                                      ? CachedNetworkImageProvider(
+                                        taskItem
+                                            .attachmentsBefore[index]
+                                            .fileUrl!,
+                                      )
+                                      : const AssetImage(
+                                            AppImages.placeholder,
+                                          )
+                                          as ImageProvider,
                               fit: BoxFit.cover,
                             ),
                           ),
@@ -81,7 +92,10 @@ class WaitingOrderItem extends StatelessWidget {
                     ),
                     SizedBox(width: 6.w),
                     Text(
-                      DateFormat('EEEE d/M/y',cubit.currentLocale.languageCode).format(taskItem.startDate),
+                      DateFormat(
+                        'EEEE d/M/y',
+                        cubit.currentLocale.languageCode,
+                      ).format(taskItem.startDate),
                       style: AppTextStyles.fontCairo10DarkBlueMedium.copyWith(
                         fontSize: 11.h,
                       ),
@@ -105,10 +119,9 @@ class WaitingOrderItem extends StatelessWidget {
                           ),
                           SizedBox(width: 10.w),
                           Text(
-                            "${DateFormat.jm(context.read<GeneralCubit>().currentLocale.languageCode).format(DateFormat('h:mm a').parse(taskItem.startTime))} ${AppStrings.instance.to} ${DateFormat.jm(context.read<GeneralCubit>().currentLocale.languageCode).format(DateFormat('h:mm a').tryParse(taskItem.endTime)??DateTime.now())}",
-                            style: AppTextStyles.fontCairo10DarkBlueMedium
+                            "${DateFormat.jm(context.read<GeneralCubit>().currentLocale.languageCode).format(DateFormat('HH:mm:ss').tryParse(taskItem.startTime) ?? DateTime.now())} ${AppStrings.instance.to} ${DateFormat.jm(context.read<GeneralCubit>().currentLocale.languageCode).format(DateFormat('HH:mm:ss').tryParse(taskItem.endTime) ?? DateTime.now())}",
+                            style: AppTextStyles.fontCairo10DarkBlueMedium,
                           ),
-                        
                         ],
                       ),
                     ),

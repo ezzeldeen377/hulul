@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,7 +8,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hulul/core/config/global_cubit/general_cubit.dart';
 import 'package:hulul/core/constants/app_icons.dart';
+import 'package:hulul/core/constants/app_images.dart';
 import 'package:hulul/core/constants/app_strings.dart';
+import 'package:hulul/core/helper/extensions.dart';
 import 'package:hulul/core/helper/navigator.dart';
 import 'package:hulul/core/routes/app_routes.dart';
 import 'package:hulul/core/theme/app_colors.dart';
@@ -42,7 +45,7 @@ class NotStartOrderItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                      taskItem.type.name,
+                  taskItem.type.name,
                   style: AppTextStyles.fontCairo14DarkBlueBold,
                 ),
                 SizedBox(height: 10.h),
@@ -60,17 +63,15 @@ class NotStartOrderItem extends StatelessWidget {
                             borderRadius: BorderRadius.circular(4.r),
                             image: DecorationImage(
                               image:
-                                  taskItem.attachmentsBefore[index].base64Content !=
+                                  taskItem.attachmentsBefore[index].fileUrl !=
                                           null
-                                      ? MemoryImage(
-                                        base64Decode(
-                                          taskItem
-                                              .attachmentsBefore[index]
-                                              .base64Content!,
-                                        ),
+                                      ? CachedNetworkImageProvider(
+                                        taskItem
+                                            .attachmentsBefore[index]
+                                            .fileUrl!,
                                       )
                                       : const AssetImage(
-                                            'assets/images/placeholder.png',
+                                            AppImages.placeholder,
                                           )
                                           as ImageProvider,
                               fit: BoxFit.cover,
@@ -90,7 +91,7 @@ class NotStartOrderItem extends StatelessWidget {
                     ),
                     SizedBox(width: 10.w),
                     Text(
-                      "${AppStrings.instance.employee} :${taskItem.users.firstOrNull?.name}",
+                      "${AppStrings.instance.employee} :${taskItem.users.firstOrNull?.name ?? context.l10n.notSetYet}",
                       style: AppTextStyles.fontCairo10DarkBlueMedium,
                     ),
                   ],
@@ -105,22 +106,25 @@ class NotStartOrderItem extends StatelessWidget {
                     ),
                     SizedBox(width: 10.w),
                     Text(
-                      "${AppStrings.instance.phoneNumber} : ${taskItem.users.firstOrNull?.phone} ",
+                      "${AppStrings.instance.phoneNumber} : ${taskItem.users.firstOrNull?.phone ?? context.l10n.notSetYet} ",
                       style: AppTextStyles.fontCairo10DarkBlueMedium,
                     ),
                     SizedBox(width: 5.w),
-                    GestureDetector(
-                      onTap: () {
-                        // Copy phone number to clipboard
-                        Clipboard.setData(
-                          ClipboardData(text: taskItem.users.first.phone),
-                        );
-                        CustomToast.showSuccess(
-                          AppStrings.instance.numberCopied,
-                        );
-                      },
-                      child: Icon(Icons.copy, color: AppColors.lightBlue),
-                    ),
+                    if (taskItem.users.firstOrNull?.phone != null)
+                      GestureDetector(
+                        onTap: () {
+                          // Copy phone number to clipboard
+                          Clipboard.setData(
+                            ClipboardData(
+                              text: taskItem.users.firstOrNull?.phone ?? "",
+                            ),
+                          );
+                          CustomToast.showSuccess(
+                            AppStrings.instance.numberCopied,
+                          );
+                        },
+                        child: Icon(Icons.copy, color: AppColors.lightBlue),
+                      ),
                   ],
                 ),
                 SizedBox(height: 10.h),
@@ -161,7 +165,7 @@ class NotStartOrderItem extends StatelessWidget {
                           ),
                           SizedBox(width: 10.w),
                           Text(
-                            "${DateFormat.jm(context.read<GeneralCubit>().currentLocale.languageCode).format(DateFormat('h:mm a').parse(taskItem.startTime))} ${AppStrings.instance.to} ${DateFormat.jm(context.read<GeneralCubit>().currentLocale.languageCode).format(DateFormat('h:mm a').tryParse(taskItem.endTime)??DateTime.now())}",
+                            "${DateFormat.jm(context.read<GeneralCubit>().currentLocale.languageCode).format(DateFormat('HH:mm:ss').tryParse(taskItem.startTime) ?? DateTime.now())} ${AppStrings.instance.to} ${DateFormat.jm(context.read<GeneralCubit>().currentLocale.languageCode).format(DateFormat('HH:mm:ss').tryParse(taskItem.endTime) ?? DateTime.now())}",
                             style: AppTextStyles.fontCairo10DarkBlueMedium,
                           ),
                         ],

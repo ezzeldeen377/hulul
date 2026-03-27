@@ -1,211 +1,124 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:hulul/core/constants/app_icons.dart';
-import 'package:hulul/core/constants/app_images.dart';
 import 'package:hulul/core/constants/app_strings.dart';
+import 'package:hulul/core/di/di.dart';
 import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
+import 'package:hulul/features/main/presentation/bloc/offer/offer_cubit.dart';
+import 'package:hulul/features/main/presentation/bloc/offer/offer_state.dart';
+import 'package:hulul/features/main/presentation/widgets/offer_card.dart';
 
-class OfferScreen extends StatefulWidget {
+class OfferScreen extends StatelessWidget {
   const OfferScreen({super.key});
 
   @override
-  State<OfferScreen> createState() => _OfferScreenState();
-}
-
-class _OfferScreenState extends State<OfferScreen> {
-  final CarouselSliderController _controller = CarouselSliderController();
-  int _currentIndex = 0;
-
-  List items = [1, 2, 3, 4];
-
-  @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.white,
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        title: Text(
-          AppStrings.instance.offers,
-          style: AppTextStyles.fontCairo22BlackMedium,
-        ),
-        centerTitle: true,
-      ),
-      body: Column(
-        children: [
-          CarouselSlider.builder(
-            carouselController: _controller,
-            itemCount: items.length,
-            itemBuilder:
-                (context, index, realIndex) => Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(32.r),
-                    color: AppColors.black,
-                  ),
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 12.w,
-                    vertical: 5.h,
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          Image.asset(
-                            AppImages.offerBackground,
-                            height: 332.h,
+    final carouselController = CarouselSliderController();
 
-                            fit: BoxFit.fill,
-                          ),
-                          Positioned(
-                            bottom: 0,
-                            child: Column(
-                              children: [
-                                Text(
-                                  AppStrings.instance.maintanceOffers,
-                                  style: AppTextStyles.fontCairo20WhiteBlack,
-                                ),
-                                SizedBox(height: 9.h),
-                                Row(
-                                  children: [
-                                    Text(
-                                      "00.00",
-                                      style:
-                                          AppTextStyles.fontCairo22WhiteMedium,
-                                    ),
-                                    SizedBox(width: 5.w),
-                                    SvgPicture.asset(
-                                      AppIcons.sar,
-                                      colorFilter: ColorFilter.mode(
-                                        AppColors.white,
-                                        BlendMode.srcIn,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Image.asset(AppImages.offerImage),
-                              ],
+    return BlocProvider(
+      create:
+          (context) =>
+              getIt<OfferCubit>()..getOffers(AppStrings.instance.languageCode),
+      child: Scaffold(
+        backgroundColor: AppColors.white,
+        appBar: AppBar(
+          backgroundColor: AppColors.white,
+          title: Text(
+            AppStrings.instance.offers,
+            style: AppTextStyles.fontCairo22BlackMedium,
+          ),
+          centerTitle: true,
+        ),
+        body: BlocBuilder<OfferCubit, OfferState>(
+          builder: (context, state) {
+            switch (state.status) {
+              case ViewStatus.loading:
+                return const Center(child: CircularProgressIndicator());
+              case ViewStatus.failure:
+                return Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(state.errorMessage ?? "An error occurred"),
+                      ElevatedButton(
+                        onPressed:
+                            () => context.read<OfferCubit>().getOffers(
+                              AppStrings.instance.languageCode,
                             ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 15.h),
-                      Row(
-                        children: [
-                          SvgPicture.asset(AppIcons.star),
-                          SizedBox(width: 5.w),
-                          Text(
-                            AppStrings.instance.abourOffer,
-                            style: AppTextStyles.fontCairo16WhiteRegular,
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 15.h),
-                      Row(
-                        children: [
-                          SvgPicture.asset(AppIcons.star),
-                          SizedBox(width: 5.w),
-                          Text(
-                            AppStrings.instance.abourOffer,
-                            style: AppTextStyles.fontCairo16WhiteRegular,
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 15.h),
-                      Row(
-                        children: [
-                          SvgPicture.asset(AppIcons.star),
-                          SizedBox(width: 5.w),
-                          Text(
-                            AppStrings.instance.abourOffer,
-                            style: AppTextStyles.fontCairo16WhiteRegular,
-                          ),
-                        ],
-                      ),
-                      Spacer(),
-                      SizedBox(
-                        width: double.infinity,
-                        child: Container(
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: [
-                                AppColors.gradientOrangeLight,
-                                AppColors.gradientOrangeDark,
-                              ],
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                            ),
-                            borderRadius: BorderRadius.circular(50.r),
-                          ),
-                          child: ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.transparent,
-                              shadowColor: Colors.transparent,
-                              padding: EdgeInsets.symmetric(vertical: 15.h),
-                            ),
-                            onPressed: () {},
-                            child: Text(
-                              AppStrings.instance.showDetails,
-                              style: AppTextStyles.fontCairo16WhiteSemiBold,
-                            ),
-                          ),
-                        ),
+                        child: Text(AppStrings.instance.tryAgain),
                       ),
                     ],
                   ),
-                ),
-            options: CarouselOptions(
-              aspectRatio: 328.w / 558.h,
-              height: 558.h,
-              viewportFraction: .8,
-              initialPage: 0,
-              enableInfiniteScroll: true,
-              reverse: false,
-              autoPlay: true,
-              autoPlayInterval: const Duration(seconds: 3),
-              autoPlayAnimationDuration: const Duration(milliseconds: 800),
-              autoPlayCurve: Curves.fastOutSlowIn,
-              enlargeCenterPage: true,
-              enlargeFactor: 0.2,
-              scrollDirection: Axis.horizontal,
-              onPageChanged: (index, reason) {
-                setState(() {
-                  _currentIndex = index;
-                });
-              },
-            ),
-          ),
-          SizedBox(height: 8.h),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children:
-                items.asMap().entries.map((entry) {
-                  return GestureDetector(
-                    onTap: () {
-                      _controller.animateToPage(
-                        entry.key,
-                      ); // ✅ Navigate to tapped index
-                    },
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 300),
-                      margin: EdgeInsets.symmetric(horizontal: 4.w),
-                      width: _currentIndex == entry.key ? 24.w : 8.w,
-                      height: 8.h,
-                      decoration: BoxDecoration(
-                        color:
-                            _currentIndex == entry.key
-                                ? AppColors.gradientOrangeDark
-                                : AppColors.lightblue,
-                        borderRadius: BorderRadius.circular(8.r),
+                );
+              case ViewStatus.empty:
+                return const Center(child: Text("No offers found"));
+              case ViewStatus.initial:
+                return const SizedBox();
+              case ViewStatus.success:
+                return Column(
+                  children: [
+                    CarouselSlider.builder(
+                      carouselController: carouselController,
+                      itemCount: state.offers.length,
+                      itemBuilder: (context, index, realIndex) {
+                        return OfferCard(offer: state.offers[index]);
+                      },
+                      options: CarouselOptions(
+                        aspectRatio: 328.w / 558.h,
+                        height: 558.h,
+                        viewportFraction: .8,
+                        initialPage: 0,
+                        enableInfiniteScroll: true,
+                        reverse: false,
+                        autoPlay: true,
+                        autoPlayInterval: const Duration(seconds: 3),
+                        autoPlayAnimationDuration: const Duration(
+                          milliseconds: 800,
+                        ),
+                        autoPlayCurve: Curves.fastOutSlowIn,
+                        enlargeCenterPage: true,
+                        enlargeFactor: 0.2,
+                        scrollDirection: Axis.horizontal,
+                        onPageChanged: (index, reason) {
+                          context.read<OfferCubit>().updateIndex(index);
+                        },
                       ),
                     ),
-                  );
-                }).toList(),
-          ),
-        ],
+                    SizedBox(height: 8.h),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children:
+                          state.offers.asMap().entries.map((entry) {
+                            return GestureDetector(
+                              onTap: () {
+                                carouselController.animateToPage(entry.key);
+                              },
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 300),
+                                margin: EdgeInsets.symmetric(horizontal: 4.w),
+                                width:
+                                    state.currentIndex == entry.key
+                                        ? 24.w
+                                        : 8.w,
+                                height: 8.h,
+                                decoration: BoxDecoration(
+                                  color:
+                                      state.currentIndex == entry.key
+                                          ? AppColors.gradientOrangeDark
+                                          : AppColors.lightblue,
+                                  borderRadius: BorderRadius.circular(8.r),
+                                ),
+                              ),
+                            );
+                          }).toList(),
+                    ),
+                  ],
+                );
+            }
+          },
+        ),
       ),
     );
   }

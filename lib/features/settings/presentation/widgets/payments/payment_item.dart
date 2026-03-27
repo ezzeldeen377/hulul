@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -10,12 +9,17 @@ import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
 import 'package:hulul/features/settings/data/models/payment_response.dart';
 import 'package:intl/intl.dart';
+import 'package:hulul/core/routes/app_routes.dart';
+import 'package:hulul/core/helper/navigator.dart';
+import 'package:hulul/features/settings/presentation/cubit/payments/payments_cubit.dart';
 
 class PaymentItem extends StatelessWidget {
   const PaymentItem({super.key, required this.payment});
   final PaymentModel payment;
   @override
   Widget build(BuildContext context) {
+    final dueDate = DateTime.tryParse(payment.dueDate) ?? DateTime.now();
+    final isOverdue = DateTime.now().isAfter(dueDate);
     return Stack(
       children: [
         Container(
@@ -57,13 +61,24 @@ class PaymentItem extends StatelessWidget {
                               style: AppTextStyles.fontInter7WhiteRegular,
                             ),
                             Text(
-                              DateFormat(
-                                'MMM',
-                                context
-                                    .read<GeneralCubit>()
-                                    .currentLocale
-                                    .languageCode,
-                              ).format(payment.paidDate),
+                              payment.status == PaymentStatus.paid
+                                  ? DateFormat(
+                                    'MMM',
+                                    context
+                                        .read<GeneralCubit>()
+                                        .currentLocale
+                                        .languageCode,
+                                  ).format(payment.paidDate)
+                                  : DateFormat(
+                                    'MMM',
+                                    context
+                                        .read<GeneralCubit>()
+                                        .currentLocale
+                                        .languageCode,
+                                  ).format(
+                                    DateTime.tryParse(payment.dueDate) ??
+                                        DateTime.now(),
+                                  ),
                               style: AppTextStyles.fontInter7WhiteRegular,
                             ),
                           ],
@@ -73,7 +88,9 @@ class PaymentItem extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            payment.paidAmount.toStringAsFixed(1),
+                            payment.status == PaymentStatus.paid
+                                ? payment.paidAmount.toStringAsFixed(1)
+                                : payment.paymentAmount.toStringAsFixed(1),
                             style: AppTextStyles.fontUbuntu14LightTealRegular,
                           ),
                           SizedBox(width: 4.w),
@@ -91,6 +108,24 @@ class PaymentItem extends StatelessWidget {
                     "${AppStrings.instance.paymentType} : ${payment.paymentOption.toString()}",
                     style: AppTextStyles.fontCairo12TextGreyRegular,
                   ),
+                  if (payment.status != PaymentStatus.paid && isOverdue) ...[
+                    SizedBox(height: 5.h),
+                    Builder(
+                      builder: (context) {
+                        return Text(
+                          "${AppStrings.instance.dueDate} : ${payment.dueDate} ${isOverdue ? AppStrings.instance.overdue : ""}",
+                          style: AppTextStyles.fontCairo12TextGreyRegular
+                              .copyWith(
+                                color:
+                                    isOverdue
+                                        ? AppColors.gradientOrangeDark
+                                        : AppColors.textGrey,
+                                fontWeight: isOverdue ? FontWeight.bold : null,
+                              ),
+                        );
+                      },
+                    ),
+                  ],
                 ],
               ),
               if (!(payment.status == PaymentStatus.paid))
@@ -101,7 +136,24 @@ class PaymentItem extends StatelessWidget {
                       borderRadius: BorderRadius.circular(50.r),
                     ),
                   ),
-                  onPressed: () {},
+                  onPressed: () {
+                    context
+                        .pushNamed(
+                          AppRoutes.paymentWebView,
+                          arguments: payment.id,
+                        )
+                        .then((wasPaid) {
+                          if (wasPaid == true) {
+                            context.read<PaymentsCubit>().getPayments(
+                              context.read<GeneralCubit>().state.token!,
+                              context
+                                  .read<GeneralCubit>()
+                                  .currentLocale
+                                  .languageCode,
+                            );
+                          }
+                        });
+                  },
                   child: Text(
                     AppStrings.instance.payNow,
                     style: AppTextStyles.fontCairo14WhiteRegular,

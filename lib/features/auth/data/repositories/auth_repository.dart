@@ -49,8 +49,17 @@ abstract class AuthRepository {
   Future<Either<AppException, ProfileResponse>> updateProfile(
     String token,
     UserModel user,
-    String langCode,        XFile? image
-
+    String langCode,
+    XFile? image,
+  );
+  Future<Either<AppException, BaseResponse>> updateFcmToken(
+    String token,
+    String fcmToken,
+    String langCode,
+  );
+  Future<Either<AppException, BaseResponse>> deactivateAccount(
+    String token,
+    String langCode,
   );
 }
 
@@ -141,11 +150,16 @@ class AuthRepositoryImpl extends AuthRepository {
   Future<Either<AppException, ProfileResponse>> updateProfile(
     String token,
     UserModel user,
-    String langCode,        XFile? image
-
+    String langCode,
+    XFile? image,
   ) {
     return executeTryCatchRepo(() async {
-      final response = await dataSource.updateProfile(token, user, langCode,image);
+      final response = await dataSource.updateProfile(
+        token,
+        user,
+        langCode,
+        image,
+      );
       return ProfileResponse.fromJson(response);
     });
   }
@@ -157,11 +171,51 @@ class AuthRepositoryImpl extends AuthRepository {
       return BaseResponse.fromJson(response);
     });
   }
-  
+
   @override
-  Future<Either<AppException, BaseResponse>> changePassword(String currentPassword, String newPassword, String confirmPassword, String token) {
-  return executeTryCatchRepo(() async {
-      final response = await dataSource.changePassword(currentPassword,newPassword,confirmPassword,token);
+  Future<Either<AppException, BaseResponse>> changePassword(
+    String currentPassword,
+    String newPassword,
+    String confirmPassword,
+    String token,
+  ) {
+    return executeTryCatchRepo(() async {
+      final response = await dataSource.changePassword(
+        currentPassword,
+        newPassword,
+        confirmPassword,
+        token,
+      );
+      return BaseResponse.fromJson(response);
+    });
+  }
+
+  @override
+  Future<Either<AppException, BaseResponse>> updateFcmToken(
+    String token,
+    String fcmToken,
+    String langCode,
+  ) {
+    return executeTryCatchRepo(() async {
+      final response = await dataSource.updateFcmToken(
+        token,
+        fcmToken,
+        langCode,
+      );
+      return BaseResponse.fromJson(response);
+    });
+  }
+
+  @override
+  Future<Either<AppException, BaseResponse>> deactivateAccount(
+    String token,
+    String langCode,
+  ) {
+    return executeTryCatchRepo(() async {
+      final response = await dataSource.deactivateAccount(
+        token,
+        langCode,
+      );
       return BaseResponse.fromJson(response);
     });
   }

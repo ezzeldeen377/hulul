@@ -15,7 +15,7 @@ enum GeneralStatus {
   changeLanguage,
   tasksload,
   loggedOut,
-
+  accountDeleted,
 }
 
 extension GeneralStateExtension on GeneralState {
@@ -31,6 +31,7 @@ extension GeneralStateExtension on GeneralState {
   bool get isChangeLanguage => status == GeneralStatus.changeLanguage;
   bool get isTasksLoaded => status == GeneralStatus.tasksload;
   bool get isLoggedOut =>status == GeneralStatus.loggedOut;
+  bool get isAccountDeleted => status == GeneralStatus.accountDeleted;
 
   bool get hasUser => user != null;
   bool get hasToken => token != null;

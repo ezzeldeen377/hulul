@@ -13,17 +13,23 @@ class ActiveAccountCubit extends Cubit<ActiveAccountState> {
   ActiveAccountCubit(this.repository) : super(const ActiveAccountState());
 
   void updateIdNumber(String value) {
-    bool isActive = state.isActive;
-    if (value.length >= 10) {
-      isActive = true;
-    } else {
-      isActive = false;
-    }
-    emit(state.copyWith(idNumber: value, isActive: isActive));
+    bool isActive = value.length >= 10;
+    emit(
+      state.copyWith(
+        idNumber: value,
+        isActive: isActive,
+        status: ActiveAccountStatus.initial,
+      ),
+    );
   }
 
   void updateAcceptTerms(bool value) {
-    emit(state.copyWith(acceptTerms: value));
+    emit(
+      state.copyWith(
+        acceptTerms: value,
+        status: ActiveAccountStatus.initial,
+      ),
+    );
   }
 
   void activateAccount(String langCode) async {
@@ -46,7 +52,7 @@ class ActiveAccountCubit extends Cubit<ActiveAccountState> {
               state.copyWith(
                 status: ActiveAccountStatus.successSendOtp,
                 idNumber: idController.text.trim(),
-                message: r.message
+                message: r.message,
               ),
             )
             : emit(

@@ -9,12 +9,21 @@
    <application
     android:label="Hulul"
     android:name="${applicationName}"
-    android:icon="@mipmap/ic_launcher">
+    android:icon="@mipmap/launcher_icon">
 
     <!-- ✅ Correct placement of API key -->
     <meta-data
         android:name="com.google.android.geo.API_KEY"
         android:value="AIzaSyDfZ9Tane13TmbMuudVbqaV0DJvOxcxmq0"/>
+
+    <!-- Set default notification icon for FCM inside background -->
+    <meta-data
+        android:name="com.google.firebase.messaging.default_notification_icon"
+        android:resource="@drawable/logo_red" />
+    <meta-data
+        android:name="com.google.firebase.messaging.default_notification_channel_id"
+        
+        android:value="high_importance_channel" />
 
     <activity
         android:name=".MainActivity"
@@ -46,6 +55,14 @@
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+            <data android:scheme="tel" />
         </intent>
     </queries>
 </manifest>

@@ -56,8 +56,8 @@ class PaymentData {
   factory PaymentData.fromJson(Map<String, dynamic> json) {
     print(json);
     return PaymentData(
-      totalPaid: (json['total_paid'] as num?)?.toDouble() ?? 0.0,
-      remainingAmount: (json['remaining_amount'] as num?)?.toDouble() ?? 0.0,
+      totalPaid: double.tryParse(json['total_paid']?.toString() ?? '') ?? 0.0,
+      remainingAmount: double.tryParse(json['remaining_amount']?.toString() ?? '') ?? 0.0,
       paymentHistory:
           (json['payment_history'] as List<dynamic>?)
               ?.map((e) => PaymentModel.fromJson(e as Map<String, dynamic>))
@@ -76,35 +76,61 @@ class PaymentData {
 }
 
 class PaymentModel {
-  final String paymentOption;
-  final PaymentStatus status;
+  final int id;
+  final int paymentNumber;
+  final String dueDate;
+  final double paymentAmount;
   final double paidAmount;
+  final double remainingAmount;
+  final PaymentStatus status;
+  final String paymentOption;
+  final String? paidAt;
   final DateTime paidDate;
+  final String? notes;
 
   PaymentModel({
-    required this.paymentOption,
-    required this.status,
+    required this.id,
+    required this.paymentNumber,
+    required this.dueDate,
+    required this.paymentAmount,
     required this.paidAmount,
+    required this.remainingAmount,
+    required this.status,
+    required this.paymentOption,
+    this.paidAt,
     required this.paidDate,
+    this.notes,
   });
 
   factory PaymentModel.fromJson(Map<String, dynamic> json) {
     return PaymentModel(
-      paymentOption: json['payment_option'] as String? ?? '',
+      id: json['id'] as int? ?? 0,
+      paymentNumber: json['payment_number'] as int? ?? 0,
+      dueDate: json['due_date'] as String? ?? '',
+      paymentAmount: double.tryParse(json['payment_amount']?.toString() ?? '') ?? 0.0,
+      paidAmount: double.tryParse(json['paid_amount']?.toString() ?? '') ?? 0.0,
+      remainingAmount: double.tryParse(json['remaining_amount']?.toString() ?? '') ?? 0.0,
       status: PaymentStatus.fromString(json['status'] as String? ?? ''),
-      paidAmount: (json['paid_amount'] as num?)?.toDouble() ?? 0.0,
-      paidDate:
-          DateTime.tryParse(json['paid_date'] as String? ?? '') ??
-          DateTime.now(),
+      paymentOption: json['payment_option'] as String? ?? '',
+      paidAt: json['paid_at'] as String?,
+      paidDate: DateTime.tryParse(json['paid_date'] as String? ?? '') ?? DateTime.now(),
+      notes: json['notes'] as String?,
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
-      'payment_option': paymentOption,
-      'status': status.toString(),
+      'id': id,
+      'payment_number': paymentNumber,
+      'due_date': dueDate,
+      'payment_amount': paymentAmount,
       'paid_amount': paidAmount,
+      'remaining_amount': remainingAmount,
+      'status': status.value,
+      'payment_option': paymentOption,
+      'paid_at': paidAt,
       'paid_date': paidDate.toIso8601String(),
+      'notes': notes,
     };
   }
 }

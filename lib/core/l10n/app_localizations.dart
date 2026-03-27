@@ -152,6 +152,12 @@ abstract class AppLocalizations {
   /// **'Are you sure you want to delete your account?'**
   String get areYouSureDeleteAccount;
 
+  /// No description provided for @areYouSureLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to logout?'**
+  String get areYouSureLogout;
+
   /// No description provided for @arrivalTime.
   ///
   /// In en, this message translates to:
@@ -163,6 +169,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bad'**
   String get bad;
+
+  /// No description provided for @dueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due Date'**
+  String get dueDate;
+
+  /// No description provided for @overdue.
+  ///
+  /// In en, this message translates to:
+  /// **'(Overdue!)'**
+  String get overdue;
 
   /// No description provided for @browse.
   ///
@@ -205,6 +223,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose service location'**
   String get chooseOrderLocation;
+
+  /// No description provided for @cleaningServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaning Services'**
+  String get cleaningServices;
 
   /// No description provided for @complete.
   ///
@@ -506,6 +530,12 @@ abstract class AppLocalizations {
   /// **'Free Maintenance Offer'**
   String get maintanceOffers;
 
+  /// No description provided for @maintenanceServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance Services'**
+  String get maintenanceServices;
+
   /// No description provided for @min.
   ///
   /// In en, this message translates to:
@@ -572,6 +602,12 @@ abstract class AppLocalizations {
   /// **'No Employee'**
   String get noEmployee;
 
+  /// No description provided for @noNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no notifications yet'**
+  String get noNotifications;
+
   /// No description provided for @noOrdersTillNow.
   ///
   /// In en, this message translates to:
@@ -595,6 +631,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notifications not activated'**
   String get notificationNotActivate;
+
+  /// No description provided for @notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
+
+  /// No description provided for @notSetYet.
+  ///
+  /// In en, this message translates to:
+  /// **'not set yet'**
+  String get notSetYet;
 
   /// No description provided for @noUndertakingsAvailable.
   ///
@@ -836,6 +884,12 @@ abstract class AppLocalizations {
   /// **'Privacy Policy'**
   String get privacyPolicy;
 
+  /// No description provided for @rateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate Now'**
+  String get rateNow;
+
   /// No description provided for @rateService.
   ///
   /// In en, this message translates to:
@@ -1063,6 +1117,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Terms of Use'**
   String get termsOfUse;
+
+  /// No description provided for @thereIsNoPaymentsHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no payments history'**
+  String get thereIsNoPaymentsHistory;
 
   /// No description provided for @to.
   ///

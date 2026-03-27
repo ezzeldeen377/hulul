@@ -115,55 +115,48 @@ class MasterData {
 class Service {
   final int id;
   final String name;
+  final String? image;
 
-  Service({required this.id, required this.name});
+  Service({required this.id, required this.name, this.image});
 
-  Service copyWith({int? id, String? name}) =>
-      Service(id: id ?? this.id, name: name ?? this.name);
+  Service copyWith({int? id, String? name, String? image}) =>
+      Service(
+        id: id ?? this.id,
+        name: name ?? this.name,
+        image: image ?? this.image,
+      );
 
-  factory Service.fromJson(Map<String, dynamic> json) =>
-      Service(id: json["id"], name: json["name"]);
+  factory Service.fromJson(Map<String, dynamic> json) => Service(
+    id: json["id"],
+    name: json["name"],
+    image: json["image"],
+  );
 
-  Map<String, dynamic> toJson() => {"id": id, "name": name};
+  Map<String, dynamic> toJson() => {
+    "id": id, 
+    "name": name, 
+    "image": image,
+  };
 
   @override
   String toString() {
-    return 'Service(id: $id, name: $name)';
+    return 'Service(id: $id, name: $name, image: $image)';
   }
 }
 
 extension ServiceExtension on Service {
   Color get color {
-    switch (id) {
-      case 1: // Cleaning
-        return AppColors.orangelight; // Green
-      case 2: // Maintenance
-        return AppColors.purpleLight; // Blue
-      case 3: // Painting
-        return AppColors.pinkLight; // Amber
-      case 4: // Plumbing
-        return AppColors.orangelight; // Green
-      case 5: // Maintenance
-        return AppColors.purpleLight; // Blue
-      case 6: // Painting
-        return AppColors.pinkLight; // A/ Brown
-      case 7: // HVAC
-        return AppColors.orangelight; // Green
-      case 8: // Maintenance
-        return AppColors.purpleLight; // Blue
-      case 9: // Painting
-        return AppColors.pinkLight; // A/ Blue Grey
-      case 10: // HVAC
-        return AppColors.orangelight; // Green
-      case 11: // Maintenance
-        return AppColors.purpleLight; // Blue
-      case 12: // Painting
-        return AppColors.pinkLight; // AGrey
-      case 13: // HVAC
-        return AppColors.orangelight; // Green
-      default:
-        return const Color(0xFF9E9E9E); // Grey
-    }
+    const serviceColors = [
+      Color(0xFFFFEEDB), // Soft Peach Orange
+      Color(0xFFFFF7CD), // Lemon Cream Light
+      Color(0xFFFDEBD0), // Soft Apricot
+      Color(0xFFFEF5E7), // Creamy Butter
+      Color(0xFFFDF3E1), // Light Amber Blush
+      Color(0xFFFAD7A1), // Soft Mustard Gold
+      Color(0xFFFFE4C4), // Bisque Warm
+      Color(0xFFFFF5EE), // Seashell Warm
+    ];
+    return serviceColors[id % serviceColors.length];
   }
 
   String get icon {

@@ -19,6 +19,8 @@ import 'package:hulul/features/auth/presentation/pages/onboarding.dart';
 import 'package:hulul/features/auth/presentation/pages/reset_password_screen.dart';
 import 'package:hulul/features/auth/presentation/pages/success_verify_screen.dart';
 import 'package:hulul/features/auth/presentation/pages/verify_screen.dart';
+import 'package:hulul/features/notifications/presentation/pages/notifications_screen.dart';
+import 'package:hulul/features/calender/presentation/cubit/tracking/tracking_cubit.dart';
 import 'package:hulul/features/calender/presentation/screens/track_task_screen.dart';
 import 'package:hulul/features/main/data/models/master_response.dart';
 import 'package:hulul/features/main/presentation/bloc/home/home_cubit.dart';
@@ -40,6 +42,8 @@ import 'package:hulul/features/settings/presentation/pages/edit_personal_info_sc
 import 'package:hulul/features/settings/presentation/pages/out_of_insurance_screen.dart';
 import 'package:hulul/features/settings/presentation/pages/payments_screen.dart';
 import 'package:hulul/features/settings/presentation/pages/personal_info_screen.dart';
+import 'package:hulul/features/settings/presentation/pages/payment_webview_screen.dart';
+import 'package:hulul/features/settings/presentation/pages/settings_screen.dart';
 import 'app_routes.dart';
 
 class RouteGenerator {
@@ -230,8 +234,36 @@ class RouteGenerator {
         return SlidePageRoute(page: OutOfInsuranceScreen());
       case AppRoutes.trackTask:
         return SlidePageRoute(
-          page: TrackTaskScreen(task: settings.arguments as TaskItem),
+          page: BlocProvider(
+            create:
+                (context) =>
+                    getIt<TrackingCubit>()..getTrackingTask(
+                      context.read<GeneralCubit>().state.token!,
+                      context.read<GeneralCubit>().currentLocale.languageCode,
+                      (settings.arguments as TaskItem).id,
+                    ),
+            child: TrackTaskScreen(task: settings.arguments as TaskItem),
+          ),
         );
+      case AppRoutes.notifications:
+        return SlidePageRoute(page: const NotificationsScreen());
+      case AppRoutes.paymentWebView:
+        return SlidePageRoute(
+          page: BlocProvider(
+            create: (context) {
+              final generalCubit = context.read<GeneralCubit>();
+              return getIt<PaymentsCubit>()
+                ..payInvoice(
+                  settings.arguments as int,
+                  generalCubit.state.token!,
+                  generalCubit.currentLocale.languageCode,
+                );
+            },
+            child: PaymentWebViewScreen(paymentId: settings.arguments as int),
+          ),
+        );
+      case AppRoutes.settings:
+        return SlidePageRoute(page: const SettingsScreen());
 
       default:
         // If there is no such named route in the switch statement

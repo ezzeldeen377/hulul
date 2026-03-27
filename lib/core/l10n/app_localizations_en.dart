@@ -37,10 +37,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Are you sure you want to delete your account?';
 
   @override
+  String get areYouSureLogout => 'Are you sure you want to logout?';
+
+  @override
   String get arrivalTime => 'Arrival time:';
 
   @override
   String get bad => 'Bad';
+
+  @override
+  String get dueDate => 'Due Date';
+
+  @override
+  String get overdue => '(Overdue!)';
 
   @override
   String get browse => 'Browse';
@@ -62,6 +71,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chooseOrderLocation => 'Choose service location';
+
+  @override
+  String get cleaningServices => 'Cleaning Services';
 
   @override
   String get complete => 'Completed Orders';
@@ -218,6 +230,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get maintanceOffers => 'Free Maintenance Offer';
 
   @override
+  String get maintenanceServices => 'Maintenance Services';
+
+  @override
   String get min => 'Min';
 
   @override
@@ -251,6 +266,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noEmployee => 'No Employee';
 
   @override
+  String get noNotifications => 'You have no notifications yet';
+
+  @override
   String get noOrdersTillNow => 'No orders yet';
 
   @override
@@ -261,6 +279,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationNotActivate => 'Notifications not activated';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get notSetYet => 'not set yet';
 
   @override
   String get noUndertakingsAvailable => 'No undertakings available';
@@ -390,6 +414,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyPolicy => 'Privacy Policy';
 
   @override
+  String get rateNow => 'Rate Now';
+
+  @override
   String get rateService => 'Rate the service';
 
   @override
@@ -512,6 +539,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get termsOfUse => 'Terms of Use';
+
+  @override
+  String get thereIsNoPaymentsHistory => 'There is no payments history';
 
   @override
   String get to => 'to';

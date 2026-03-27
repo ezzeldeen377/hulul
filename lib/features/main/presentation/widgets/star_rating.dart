@@ -87,7 +87,7 @@ class _StarRatingState extends State<StarRating> {
         BlocBuilder<OrdersCubit, OrdersState>(
           builder: (context, state) {
             return CustomButton(
-              text: "rate now ",
+              text: AppStrings.instance.rateNow,
               onPressed:
                   state.isLoading
                       ? null

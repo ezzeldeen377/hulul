@@ -28,16 +28,25 @@ class CustomTextField extends StatelessWidget {
   const CustomTextField({
     super.key,
     this.labelText,
-    this.hintText,this.onTap,
-    this.controller,this.maxLines,this.verticalPadding, this.horizontalPadding,
+    this.hintText,
+    this.onTap,
+    this.controller,
+    this.maxLines,
+    this.verticalPadding,
+    this.horizontalPadding,
     this.obscureText = false,
     this.keyboardType = TextInputType.text,
-    this.validator,this.initValue,
+    this.validator,
+    this.initValue,
     this.onChanged,
     this.prefixIcon,
     this.suffixIcon,
     this.readOnly = false,
-    this.filledColor, this.maxLength, this.isEnabled=true, this.height, this.borderRadius,
+    this.filledColor,
+    this.maxLength,
+    this.isEnabled = true,
+    this.height,
+    this.borderRadius,
   });
 
   @override
@@ -45,14 +54,20 @@ class CustomTextField extends StatelessWidget {
     return SizedBox(
       height: height,
       child: TextFormField(
-        initialValue:initValue ,
-        controller: controller,maxLength: maxLength,
+        initialValue: initValue,
+        onTapOutside: (event) {
+          FocusManager.instance.primaryFocus?.unfocus();
+        },
+        controller: controller,
+        maxLength: maxLength,
         obscureText: obscureText,
-        keyboardType: keyboardType,style: AppTextStyles.fontNotoSans12DeppBlackRegular  ,
+        keyboardType: keyboardType,
+        style: AppTextStyles.fontNotoSans12DeppBlackRegular,
         validator: validator,
         onChanged: onChanged,
-        enabled:isEnabled ,
-        readOnly: readOnly,maxLines: maxLines,
+        enabled: isEnabled,
+        readOnly: readOnly,
+        maxLines: maxLines,
         onTap: onTap,
         decoration: InputDecoration(
           labelText: labelText,
@@ -60,34 +75,39 @@ class CustomTextField extends StatelessWidget {
           filled: true,
           fillColor: filledColor ?? AppColors.white,
           prefixIcon: prefixIcon,
-          hintStyle: AppTextStyles.fontNotoSans12DeppBlackRegular.copyWith(color: AppColors.grey),
+          hintStyle: AppTextStyles.fontNotoSans12DeppBlackRegular.copyWith(
+            color: AppColors.grey,
+          ),
           suffixIcon: Padding(
-            padding:  EdgeInsets.all(10.0.r),
+            padding: EdgeInsets.all(10.0.r),
             child: suffixIcon,
           ),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(borderRadius?? 10.r),
+            borderRadius: BorderRadius.circular(borderRadius ?? 10.r),
             borderSide: const BorderSide(color: AppColors.lightGrey, width: 1),
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(borderRadius?? 10.r),
+            borderRadius: BorderRadius.circular(borderRadius ?? 10.r),
             borderSide: const BorderSide(color: AppColors.lightGrey, width: 1),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(borderRadius?? 10.r),
-            borderSide: const BorderSide(color: AppColors.gradientOrangeDark, width: 1),
+            borderRadius: BorderRadius.circular(borderRadius ?? 10.r),
+            borderSide: const BorderSide(
+              color: AppColors.gradientOrangeDark,
+              width: 1,
+            ),
           ),
           disabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(borderRadius?? 10.r),
+            borderRadius: BorderRadius.circular(borderRadius ?? 10.r),
             borderSide: const BorderSide(color: AppColors.grey2, width: 1),
           ),
           errorBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(borderRadius?? 10.r),
+            borderRadius: BorderRadius.circular(borderRadius ?? 10.r),
             borderSide: const BorderSide(color: Colors.red, width: 1.0),
           ),
-          contentPadding:  EdgeInsets.symmetric(
-            horizontal:verticalPadding?.w?? 16.0.w,
-            vertical:horizontalPadding?.h?? 16.0.h,
+          contentPadding: EdgeInsets.symmetric(
+            horizontal: verticalPadding?.w ?? 16.0.w,
+            vertical: horizontalPadding?.h ?? 16.0.h,
           ),
         ),
       ),

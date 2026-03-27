@@ -18,4 +18,23 @@ class PaymentsCubit extends Cubit<PaymentsState> {
       (r) => emit(state.copyWith(status: PaymentsStatus.success, payments: r)),
     );
   }
+
+  Future<void> payInvoice(int paymentId, String token, String langCode) async {
+    emit(state.copyWith(status: PaymentsStatus.loadingPayment));
+    final response = await repository.payInvoice(token, langCode, paymentId);
+    response.fold(
+      (l) => emit(
+        state.copyWith(
+          status: PaymentsStatus.paymentError,
+          errorMessage: l.message,
+        ),
+      ),
+      (r) => emit(
+        state.copyWith(
+          status: PaymentsStatus.paymentSuccess,
+          checkoutUrl: r.data.checkoutUrl,
+        ),
+      ),
+    );
+  }
 }

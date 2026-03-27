@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -61,13 +62,12 @@ class PersonalInfoScreen extends StatelessWidget {
                 Center(
                   child: CircleAvatar(
                     radius: 50.r,
-                    backgroundImage: generalCubit.state.user?.profilePhoto == null
-                          ? AssetImage(AppImages.defaultProfilePicture)
-                          : MemoryImage(
-                            base64Decode(
+                    backgroundImage:
+                        generalCubit.state.user?.profilePhoto == null
+                            ? AssetImage(AppImages.defaultProfilePicture)
+                            : CachedNetworkImageProvider(
                               generalCubit.state.user!.profilePhoto!,
                             ),
-                          ),
                   ),
                 ),
                 Center(
@@ -118,22 +118,22 @@ class PersonalInfoScreen extends StatelessWidget {
                   isEnabled: false,
                 ),
                 SizedBox(height: 10.h),
-                if(generalCubit.state.user?.phone2!=null)
-                 Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                   children: [
-                     buildTitle(AppStrings.instance.otherPhoneNumber),
-                        SizedBox(height: 10.h),
-                        CustomTextField(
-                          controller: cubit.otherPhoneController,
-                          filledColor: AppColors.background,
-                          verticalPadding: 12,
-                          hintText: AppStrings.instance.optional,
-                          horizontalPadding: 10,
-                        ),
-                        SizedBox(height: 10.h),
-                   ],
-                 ),
+                if (generalCubit.state.user?.phone2 != null)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      buildTitle(AppStrings.instance.otherPhoneNumber),
+                      SizedBox(height: 10.h),
+                      CustomTextField(
+                        controller: cubit.otherPhoneController,
+                        filledColor: AppColors.background,
+                        verticalPadding: 12,
+                        hintText: AppStrings.instance.optional,
+                        horizontalPadding: 10,
+                      ),
+                      SizedBox(height: 10.h),
+                    ],
+                  ),
                 buildTitle(AppStrings.instance.email),
                 SizedBox(height: 10.h),
                 CustomTextField(

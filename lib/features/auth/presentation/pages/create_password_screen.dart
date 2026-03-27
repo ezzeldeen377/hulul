@@ -15,8 +15,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hulul/features/auth/presentation/cubit/create_password/create_password_cubit.dart'; // Import the Cubit
 import 'package:fluttertoast/fluttertoast.dart';
 
-
-
 class CreatePasswordScreen extends StatefulWidget {
   const CreatePasswordScreen({super.key});
 
@@ -58,7 +56,7 @@ class _CreatePasswordScreenState extends State<CreatePasswordScreen> {
       listener: (context, state) {
         if (state.isSuccess) {
           CustomToast.showSuccess(state.message!);
-          context.pushNamed(
+          context.pushNamedAndRemoveAll(
             state.isFromActive ? AppRoutes.editProfile : AppRoutes.login,
             arguments: {
               "nationalId": state.nationalId,

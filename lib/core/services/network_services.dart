@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'dart:developer';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:hulul/core/constants/api_constants.dart';
 import 'package:hulul/core/error_handler/exceptions.dart';
@@ -15,9 +17,13 @@ class NetworkServices {
     String endpoint, {
     Map<String, String>? headers,
   }) async {
-    final url = Uri.parse('$baseUrl$endpoint');
+    final url = endpoint.startsWith('http')
+        ? Uri.parse(endpoint)
+        : Uri.parse('$baseUrl$endpoint');
+    _logRequest('GET', url, headers: headers);
     try {
       final response = await http.get(url, headers: headers);
+      _logResponse(response);
       _handleErrors(response);
       return response;
     } catch (e) {
@@ -31,23 +37,27 @@ class NetworkServices {
     Map<String, dynamic> body, {
     Map<String, String>? headers,
   }) async {
-    try {
-      final url = Uri.parse('$baseUrl$endpoint');
+    final url = Uri.parse('$baseUrl$endpoint');
+    final combinedHeaders = {
+      'Content-Type': 'application/json',
+      "Accept": "application/json",
+      if (headers != null) ...headers,
+    };
+    final encodedBody = jsonEncode(body);
 
+    _logRequest('POST', url, headers: combinedHeaders, body: body);
+
+    try {
       final response = await http.post(
         url,
-        headers: {
-          'Content-Type': 'application/json',
-          "Accept": "application/json",
-          if (headers != null) ...headers,
-        },
-        body: jsonEncode(body),
+        headers: combinedHeaders,
+        body: encodedBody,
       );
-      
+
+      _logResponse(response);
       _handleErrors(response);
       return response;
     } catch (e) {
-      print("%%%%%%%%%%%%%%%%%");
       rethrow;
     }
   }
@@ -74,11 +84,17 @@ class NetworkServices {
         request.headers.addAll(headers);
       }
 
+      _logMultipartRequest(request);
+
       final streamedResponse = await request.send();
+      _logStreamedResponse(streamedResponse);
 
       if (streamedResponse.statusCode < 200 ||
           streamedResponse.statusCode >= 300) {
         final responseString = await streamedResponse.stream.bytesToString();
+        if (kDebugMode) {
+          debugPrint('Error Body: $responseString');
+        }
         final decoded = jsonDecode(responseString) as Map<String, dynamic>;
         throw AppException(
           decoded['message'],
@@ -92,14 +108,63 @@ class NetworkServices {
     }
   }
 
- void _handleErrors(http.Response response) {
-  if (response.statusCode < 200 || response.statusCode >= 300) {
-    print(response.body);
-    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
-    throw AppException(
-      decoded['message'] ?? 'Unexpected error',
-      statusCode: response.statusCode,
-    );
+  void _handleErrors(http.Response response) {
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      final decoded = jsonDecode(response.body) as Map<String, dynamic>;
+      throw AppException(
+        decoded['message'] ?? decoded['error'] ?? 'Unexpected error',
+        statusCode: response.statusCode,
+      );
+    }
   }
-}
+
+  void _logRequest(
+    String method,
+    Uri url, {
+    Map<String, String>? headers,
+    Object? body,
+  }) {
+    if (kDebugMode) {
+      debugPrint('🚀 [NETWORK] REQUEST: $method $url');
+      if (headers != null && headers.isNotEmpty) {
+        debugPrint('Headers: $headers');
+      }
+      if (body != null) {
+        log('Body: $body');
+      }
+      debugPrint('---------------------------------------------------------');
+    }
+  }
+
+  void _logResponse(http.Response response) {
+    if (kDebugMode) {
+      debugPrint(
+        '✅ [NETWORK] RESPONSE: ${response.statusCode} ${response.request?.url}',
+      );
+      log('Body: ${response.body}');
+      debugPrint('=========================================================');
+    }
+  }
+
+  void _logMultipartRequest(http.MultipartRequest request) {
+    if (kDebugMode) {
+      debugPrint(
+        '🚀 [NETWORK] MULTIPART REQUEST: ${request.method} ${request.url}',
+      );
+      debugPrint('Fields: ${request.fields}');
+      debugPrint(
+        'Files: ${request.files.map((f) => '${f.field}: ${f.filename}').toList()}',
+      );
+      debugPrint('---------------------------------------------------------');
+    }
+  }
+
+  void _logStreamedResponse(http.StreamedResponse response) {
+    if (kDebugMode) {
+      debugPrint(
+        '✅ [NETWORK] STREAMED RESPONSE: ${response.statusCode} ${response.request?.url}',
+      );
+      debugPrint('=========================================================');
+    }
+  }
 }

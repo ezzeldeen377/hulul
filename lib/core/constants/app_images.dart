@@ -9,7 +9,8 @@ class AppImages {
   static const bannar3 = 'assets/images/bannar_3.png';
   static const placeholderImage = 'assets/images/placeholder.jpg';
   static const offerImage = 'assets/images/offer_image.png';
-    static const offerBackground = 'assets/images/offer_background.png';
-    static const defaultProfilePicture = 'assets/images/default_profile_picture.jpg';
-
+  static const offerBackground = 'assets/images/offer_background.png';
+  static const defaultProfilePicture =
+      'assets/images/default_profile_picture.jpg';
+  static const placeholder = 'assets/images/placeholder.jpg';
 }

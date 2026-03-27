@@ -344,4 +344,14 @@ class AppTextStyles {
     fontWeight: FontWeightHelper.regular,
     color: AppColors.white,
   );
+  static final TextStyle fontCairo20BlackSemiBold = GoogleFonts.cairo(
+    fontSize: 20.sp,
+    fontWeight: FontWeightHelper.semiBold,
+    color: AppColors.black,
+  );
+  static final TextStyle fontCairo20BlackBold = GoogleFonts.cairo(
+    fontSize: 20.sp,
+    fontWeight: FontWeightHelper.bold,
+    color: AppColors.black,
+  );
 }

@@ -118,10 +118,6 @@ class ChangePasswordCubit extends Cubit<ChangePasswordState> {
 
   Future<void> saveNewPassword(String token) async {
     if (!_validatePasswords()) return;
-
-    emit(state.copyWith(status: ChangePasswordStatus.loading));
-    // Simulate network request
-
     await changePassword(token);
   }
 }

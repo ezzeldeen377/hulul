@@ -40,10 +40,11 @@ class TrackStatusItem extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(status.title, style: AppTextStyles.fontCairo16DarkBlackMedium),
-            Text(
-              "17 / 11 / 2025 - 6 : 10 م",
-              style: AppTextStyles.fontCairo14GreyRegular,
-            ),
+            if (status.timestamp != null)
+              Text(
+                status.timestamp!,
+                style: AppTextStyles.fontCairo14GreyRegular,
+              ),
           ],
         ),
       ],

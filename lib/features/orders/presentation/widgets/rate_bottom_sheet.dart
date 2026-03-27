@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:hulul/core/constants/app_strings.dart';
 import 'package:hulul/core/di/di.dart';
 import 'package:hulul/core/helper/navigator.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
@@ -31,7 +32,7 @@ class RateBottomSheet extends StatelessWidget {
           children: [
             SizedBox(height: 16.h),
             Text(
-              "Rate the Service ",
+              AppStrings.instance.rateService,
               style: AppTextStyles.fontCairo18DarkBlueMedium,
             ),
             SizedBox(height: 16.h),

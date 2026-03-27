@@ -15,9 +15,9 @@ import 'package:hulul/features/main/presentation/bloc/home/home_cubit.dart';
 import 'package:hulul/features/main/presentation/pages/home_screen.dart';
 import 'package:hulul/features/main/presentation/pages/offer_screen.dart';
 import 'package:hulul/features/orders/presentation/cubits/orders/orders_cubit.dart';
-import 'package:hulul/features/orders/presentation/cubits/orders/orders_state.dart';
 import 'package:hulul/features/orders/presentation/screens/orders_screen.dart';
-import 'package:hulul/features/settings/presentation/pages/settings_screen.dart';
+import 'package:hulul/features/settings/presentation/cubit/payments/payments_cubit.dart';
+import 'package:hulul/features/settings/presentation/pages/payments_screen.dart';
 import 'package:lottie/lottie.dart';
 
 class MainPage extends StatefulWidget {
@@ -45,7 +45,10 @@ class _MainPage extends State<MainPage> {
     if (token != null) {
       await generalCubit.saveLoginToken(token);
       // await generalCubit.getTasks(token,generalCubit.currentLocale.languageCode);
-      await generalCubit.getUser(token,generalCubit.currentLocale.languageCode);
+      await generalCubit.getUser(
+        token,
+        generalCubit.currentLocale.languageCode,
+      );
     }
     if (!mounted) return;
 
@@ -85,11 +88,7 @@ class _MainPage extends State<MainPage> {
   List<Widget> buildScreens(String token, String langCode) {
     return [
       BlocProvider(
-        create:
-            (context) =>
-                getIt<HomeCubit>()
-                  ..getMasterData(langCode)
-                  ..getCompleteOrders(token, langCode,SortType.dec.name),
+        create: (context) => getIt<HomeCubit>()..getHomeData(token, langCode),
         child: const HomeScreen(),
       ),
       BlocProvider(
@@ -102,7 +101,11 @@ class _MainPage extends State<MainPage> {
         create: (context) => getIt<OrdersCubit>(),
         child: const OrdersScreen(),
       ),
-      const SettingsScreen(), // Added fifth screen
+      BlocProvider(
+        create:
+            (context) => getIt<PaymentsCubit>()..getPayments(token, langCode),
+        child: const PaymentsScreen(),
+      ),
     ];
   }
 
@@ -117,7 +120,6 @@ class _MainPage extends State<MainPage> {
         if (state.isSuccess) {
           generalCubit.checkContractAlerts();
           generalCubit.initVisibleAlerts();
-
         }
       },
       child: Scaffold(
@@ -151,34 +153,43 @@ class _MainPage extends State<MainPage> {
                   AppIcons.calender,
                   AppStrings.instance.calendar,
                 ),
-                GestureDetector(
-                  onTap: () => _onItemTapped(2),
-                  child: Container(
-                    height: 60.w,
-                    width: 60.w,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.deepOrange,
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.gradientOrangeDark.withAlpha(50),
-                          spreadRadius: 0,
-                          blurRadius: 19,
-                          offset: Offset(0, 8),
+                Expanded(
+                  child: GestureDetector(
+                    onTap: () => _onItemTapped(2),
+                    child: Container(
+                      color: AppColors.transparent,
+                      child: Center(
+                        child: Container(
+                          height: 60.w,
+                          width: 60.w,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.deepOrange,
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.gradientOrangeDark.withAlpha(
+                                  50,
+                                ),
+                                spreadRadius: 0,
+                                blurRadius: 19,
+                                offset: Offset(0, 8),
+                              ),
+                            ],
+                          ),
+                          child: ColorFiltered(
+                            colorFilter: const ColorFilter.mode(
+                              Colors.white,
+                              BlendMode.srcIn,
+                            ),
+                            child: Lottie.asset(
+                              'assets/animations/gift.json',
+                              height: 120.h,
+                              width: 120.w,
+                              fit: BoxFit.contain,
+                              repeat: true,
+                            ),
+                          ),
                         ),
-                      ],
-                    ),
-                    child: ColorFiltered(
-                      colorFilter: const ColorFilter.mode(
-                        Colors.white,
-                        BlendMode.srcIn,
-                      ),
-                      child: Lottie.asset(
-                        'assets/animations/gift.json',
-                        height: 120.h,
-                        width: 120.w,
-                        fit: BoxFit.contain,
-                        repeat: true,
                       ),
                     ),
                   ),
@@ -186,9 +197,9 @@ class _MainPage extends State<MainPage> {
                 _buildNavItem(3, AppIcons.orders, AppStrings.instance.orders),
                 _buildNavItem(
                   4,
-                  AppIcons.settings,
-                  AppStrings.instance.settings,
-                ), // Added fifth tab
+                  AppIcons.wallet,
+                  AppStrings.instance.payments,
+                ), // Updated fifth tab to Payments
               ],
             ),
           ),
@@ -199,29 +210,35 @@ class _MainPage extends State<MainPage> {
 
   Widget _buildNavItem(int index, String iconPath, String label) {
     final isSelected = _currentIndex == index;
-    return GestureDetector(
-      onTap: () => _onItemTapped(index),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          SvgPicture.asset(
-            iconPath,
-            width: isSelected ? 28.w : 24.w,
-            height: isSelected ? 28.h : 24.h,
-            colorFilter: ColorFilter.mode(
-              isSelected ? Colors.red : Colors.grey,
-              BlendMode.srcIn,
-            ),
+    return Expanded(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => _onItemTapped(index),
+        child: Container(
+          color: AppColors.transparent,
+          child: Column(
+            mainAxisSize: MainAxisSize.max,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SvgPicture.asset(
+                iconPath,
+                width: isSelected ? 28.w : 24.w,
+                height: isSelected ? 28.h : 24.h,
+                colorFilter: ColorFilter.mode(
+                  isSelected ? Colors.red : Colors.grey,
+                  BlendMode.srcIn,
+                ),
+              ),
+              SizedBox(height: 4.h),
+              Text(
+                label,
+                style: AppTextStyles.fontCairo12TextGreyRegular.copyWith(
+                  color: isSelected ? AppColors.gradientOrangeDark : null,
+                ),
+              ),
+            ],
           ),
-          SizedBox(height: 4.h),
-          Text(
-            label,
-            style: AppTextStyles.fontCairo12TextGreyRegular.copyWith(
-              color: isSelected ? AppColors.gradientOrangeDark : null,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

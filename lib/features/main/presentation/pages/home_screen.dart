@@ -24,7 +24,9 @@ import 'package:hulul/features/main/presentation/widgets/menu_item.dart';
 import 'package:hulul/features/main/presentation/widgets/service_home_item.dart';
 import 'package:hulul/features/orders/presentation/cubits/orders/orders_state.dart';
 import 'package:hulul/features/orders/presentation/widgets/finish_order_item.dart';
+import 'package:hulul/features/notifications/presentation/cubit/notifications_cubit.dart';
 import 'package:skeletonizer/skeletonizer.dart';
+import 'package:hulul/features/orders/data/models/tasks_response.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -45,19 +47,35 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _onRefresh() async {
     final generalCubit = context.read<GeneralCubit>();
     final homeCubit = context.read<HomeCubit>();
-    await homeCubit.getCompleteOrders(
+    await homeCubit.getHomeData(
       generalCubit.state.token!,
       generalCubit.currentLocale.languageCode,
-      SortType.dec.name
     );
     await generalCubit.getTasks(
       generalCubit.state.token!,
-      generalCubit.currentLocale.languageCode,SortType.dec.name
+      generalCubit.currentLocale.languageCode,
+      SortType.dec.name,
     );
     await generalCubit.getUser(
       generalCubit.state.token!,
       generalCubit.currentLocale.languageCode,
     );
+    await context.read<NotificationsCubit>().getUnreadCount(
+      generalCubit.state.token!,
+      generalCubit.currentLocale.languageCode,
+    );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final generalCubit = context.read<GeneralCubit>();
+      context.read<NotificationsCubit>().getUnreadCount(
+        generalCubit.state.token!,
+        generalCubit.currentLocale.languageCode,
+      );
+    });
   }
 
   @override
@@ -72,7 +90,6 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             BlocBuilder<GeneralCubit, GeneralState>(
               builder: (context, state) {
-                final cubit = context.read<GeneralCubit>();
                 print(
                   "&&&&&&&&&&&&&&&&&&&&&&&&&&&${state.visibleAlerts.length}",
                 );
@@ -81,7 +98,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   alignment: AlignmentDirectional.bottomStart,
                   children: [
                     AnimatedList(
-                      key: cubit.alertListKey,
+                      key: generalCubit.alertListKey,
                       shrinkWrap: true,
                       physics: NeverScrollableScrollPhysics(),
                       initialItemCount: state.visibleAlerts.length,
@@ -103,7 +120,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               child: HomeAlert(
                                 alert: alert,
                                 isVisible: true,
-                                onClose: () => cubit.removeAlertAt(index),
+                                onClose: () => generalCubit.removeAlertAt(index),
                               ),
                             ),
                           ),
@@ -144,25 +161,27 @@ class _HomeScreenState extends State<HomeScreen> {
                   actionsPadding: EdgeInsets.symmetric(horizontal: 12.w),
                   backgroundColor: AppColors.white,
                   surfaceTintColor: AppColors.white,
-                  leading: Container(
-                    width: 40.w,
-                    height: 40.w,
-                    margin: EdgeInsets.all(2.r),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      image: DecorationImage(
-                        image: generalCubit.state.user?.profilePhoto == null
-                          ? AssetImage(AppImages.defaultProfilePicture)
-                          : MemoryImage(
-                            base64Decode(
-                              generalCubit.state.user!.profilePhoto!,
-                            ),
-                          ),
-                        fit: BoxFit.fill,
-                      ),
-                      border: Border.all(
-                        color: AppColors.primaryOrange,
-                        width: 2.w,
+                  leading: InkWell(
+                    onTap: () => context.pushNamed(AppRoutes.settings),
+                    child: Container(
+                      width: 40.w,
+                      height: 40.w,
+                      margin: EdgeInsets.all(2.r),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        image: DecorationImage(
+                          image:
+                              generalCubit.state.user?.profilePhoto == null
+                                  ? AssetImage(AppImages.defaultProfilePicture)
+                                  : CachedNetworkImageProvider(
+                                    generalCubit.state.user!.profilePhoto!,
+                                  ),
+                          fit: BoxFit.fill,
+                        ),
+                        border: Border.all(
+                          color: AppColors.primaryOrange,
+                          width: 2.w,
+                        ),
                       ),
                     ),
                   ),
@@ -186,12 +205,21 @@ class _HomeScreenState extends State<HomeScreen> {
                     },
                   ),
                   actions: [
-                    Badge.count(
-                      alignment: AlignmentDirectional.topEnd,
-                      textColor: AppColors.deepBlack,
-                      count: 1,
-                      backgroundColor: AppColors.asscentOrange,
-                      child: SvgPicture.asset(AppIcons.notification),
+                    BlocBuilder<NotificationsCubit, NotificationsState>(
+                      builder: (context, state) {
+                        return InkWell(
+                          onTap:
+                              () => context.pushNamed(AppRoutes.notifications),
+                          child: Badge.count(
+                            alignment: AlignmentDirectional.topEnd,
+                            textColor: AppColors.white,
+                            isLabelVisible: state.unreadCount > 0,
+                            count: state.unreadCount,
+                            backgroundColor: AppColors.primaryOrange,
+                            child: SvgPicture.asset(AppIcons.notification),
+                          ),
+                        );
+                      },
                     ),
                   ],
                 ),
@@ -218,44 +246,78 @@ class _HomeScreenState extends State<HomeScreen> {
                               SizedBox(height: 15.h),
                               BlocBuilder<HomeCubit, HomeState>(
                                 builder: (context, state) {
-                                  final categories = [
-                                    ...(state.masterData?.cleanServices ?? [])
-                                        .where((service) => service.id == 7),
-                                    ...(state.masterData?.maintainServices ??
-                                            [])
-                                        .where(
-                                          (service) =>
-                                              service.id == 6 ||
-                                              service.id == 2 ||
-                                              service.id == 3 ||
-                                              service.id == 1,
-                                        ),
-                                    ...(state.masterData?.otherServices ?? [])
-                                        .take(1),
-                                  ];
-                                  if (state.isLoading) {
-                                    return SizedBox(height: 220.h);
-                                  }
-                                  return GridView.builder(
-                                    padding: EdgeInsets.zero,
-                                    shrinkWrap: true,
-                                    physics: NeverScrollableScrollPhysics(),
-                                    gridDelegate:
-                                        SliverGridDelegateWithFixedCrossAxisCount(
-                                          crossAxisCount: 3,
-                                          mainAxisSpacing: 16.h,
-                                          crossAxisSpacing: 24.w,
-                                          childAspectRatio: 105.w / 100.h,
-                                        ),
-                                    itemBuilder:
-                                        (context, index) => ServiceHomeItem(
-                                          index: index,
-                                          service: categories[index],
-                                        ),
-                                    itemCount:
-                                        categories.length > 6
-                                            ? 6
-                                            : categories.length,
+                                  final cleanServices =
+                                      state.masterData?.cleanServices ?? [];
+                                  final maintainServices =
+                                      state.masterData?.maintainServices ?? [];
+                                  final otherServices =
+                                      state.masterData?.otherServices ?? [];
+
+                                  return Skeletonizer(
+                                    enabled: state.isLoading,
+                                    containersColor: Colors.grey[100],
+                                    child: GridView.count(
+                                      padding: EdgeInsets.zero,
+                                      shrinkWrap: true,
+                                      physics:
+                                          const NeverScrollableScrollPhysics(),
+                                      crossAxisCount: 3,
+                                      mainAxisSpacing: 16.h,
+                                      crossAxisSpacing: 12.w,
+                                      childAspectRatio: 105.w / 100.h,
+                                      children:
+                                          state.isLoading
+                                              ? List.generate(
+                                                3,
+                                                (index) => ServiceHomeItem(
+                                                  index: index,
+                                                  service: Service(
+                                                    id: index,
+                                                    name: 'Service Name',
+                                                  ),
+                                                ),
+                                              )
+                                              : [
+                                                if (cleanServices.isNotEmpty)
+                                                  ServiceHomeItem(
+                                                    index: 0,
+                                                    service: Service(
+                                                      id: 7,
+                                                      name:
+                                                          AppStrings
+                                                              .instance
+                                                              .cleaningServices,
+                                                    ),
+                                                    sheetTitle:
+                                                        AppStrings
+                                                            .instance
+                                                            .cleaningServices,
+                                                    subServices: cleanServices,
+                                                  ),
+                                                if (maintainServices.isNotEmpty)
+                                                  ServiceHomeItem(
+                                                    index: 1,
+                                                    service: Service(
+                                                      id: 2,
+                                                      name:
+                                                          AppStrings
+                                                              .instance
+                                                              .maintenanceServices,
+                                                    ), // id 2 plumbing/maint icon
+                                                    sheetTitle:
+                                                        AppStrings
+                                                            .instance
+                                                            .maintenanceServices, // Use appropriate string for Maint
+                                                    subServices:
+                                                        maintainServices,
+                                                  ),
+                                                if (otherServices.isNotEmpty)
+                                                  ServiceHomeItem(
+                                                    index: 2,
+                                                    service: otherServices.first,
+                                                  ),
+                                              ],
+                                    ),
                                   );
                                 },
                               ),
@@ -269,17 +331,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                 buildWhen:
                                     (previous, current) =>
                                         previous.completeOrders !=
-                                        current.completeOrders,
+                                            current.completeOrders ||
+                                        previous.isLoading != current.isLoading,
                                 builder: (context, state) {
-                                  if (state.isLoading) {
-                                    return Center(
-                                      child: CircularProgressIndicator(
-                                        color: AppColors.gradientOrangeDark,
-                                        backgroundColor: AppColors.grey,
-                                        strokeWidth: 5.r,
-                                      ),
-                                    );
-                                  }
                                   if (state.isFailure) {
                                     return Center(
                                       child: Column(
@@ -295,7 +349,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                 generalCubit
                                                     .currentLocale
                                                     .languageCode,
-                                                    SortType.dec.name
+                                                SortType.dec.name,
                                               );
                                             },
                                             child: Text(
@@ -306,7 +360,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                       ),
                                     );
                                   }
-                                  if (state.completeOrders.isEmpty) {
+
+                                  if (!state.isLoading &&
+                                      state.completeOrders.isEmpty) {
                                     return Center(
                                       child: Column(
                                         mainAxisAlignment:
@@ -330,22 +386,34 @@ class _HomeScreenState extends State<HomeScreen> {
                                       ),
                                     );
                                   }
-                                  final completeOrders = state.completeOrders;
-                                  return ListView.separated(
-                                    padding: EdgeInsets.symmetric(
-                                      vertical: 10.h,
+
+                                  final completeOrders =
+                                      state.isLoading
+                                          ? List.generate(
+                                            3,
+                                            (index) => TaskItem.fake,
+                                          )
+                                          : state.completeOrders;
+
+                                  return Skeletonizer(
+                                    enabled: state.isLoading,
+                                    containersColor: Colors.grey[100],
+                                    child: ListView.separated(
+                                      padding: EdgeInsets.symmetric(
+                                        vertical: 10.h,
+                                      ),
+                                      shrinkWrap: true,
+                                      separatorBuilder:
+                                          (context, index) =>
+                                              SizedBox(height: 16.h),
+                                      physics: NeverScrollableScrollPhysics(),
+                                      itemCount: completeOrders.length,
+                                      itemBuilder: (context, index) {
+                                        return FinishOrderItem(
+                                          taskItem: completeOrders[index],
+                                        );
+                                      },
                                     ),
-                                    shrinkWrap: true,
-                                    separatorBuilder:
-                                        (context, index) =>
-                                            SizedBox(height: 16.h),
-                                    physics: NeverScrollableScrollPhysics(),
-                                    itemCount: completeOrders.length,
-                                    itemBuilder: (context, index) {
-                                      return FinishOrderItem(
-                                        taskItem: completeOrders[index],
-                                      );
-                                    },
                                   );
                                 },
                               ),
@@ -378,8 +446,11 @@ class _HomeScreenState extends State<HomeScreen> {
           showCustomBottomSheet(
             context: context,
             child: BlocProvider.value(
-              value:context.read<HomeCubit>(),
-              child: MenuBottomSheet(),
+              value: context.read<HomeCubit>(),
+              child: MenuBottomSheet(
+                title: AppStrings.instance.more,
+                services: services,
+              ),
             ),
           );
         } else {

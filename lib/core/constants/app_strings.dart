@@ -55,7 +55,7 @@ class AppStrings {
   String get hey => _l10n.hey;
   String get idNumber => _l10n.idNumber;
   String get idNumberHint => _l10n.idNumberHint;
-  String get languageCode => _l10n.languageCode;
+  String get languageCode => _l10n.localeName;
   String get loginSubTitle => _l10n.loginSubTitle;
   String get noEmployee => _l10n.noEmployee;
   String get noUndertakingsAvailable => _l10n.noUndertakingsAvailable;
@@ -66,6 +66,7 @@ class AppStrings {
   String get optional => _l10n.optional;
   String get saveChanges => _l10n.saveChanges;
   String get nationalId => _l10n.nationalId;
+  String get thereIsNoPaymentsHistory => _l10n.thereIsNoPaymentsHistory;
   String get updatePersonalInfo => _l10n.updatePersonalInfo;
 
   String get next => _l10n.next;
@@ -118,6 +119,7 @@ class AppStrings {
   String get orders => _l10n.orders;
   String get settings => _l10n.settings;
   String get showDetails => _l10n.showDetails;
+  String get cleaningServices => _l10n.cleaningServices;
   String get complete => _l10n.complete;
   String get noOrdersTillNow => _l10n.noOrdersTillNow;
   String get ordersNotStart => _l10n.ordersNotStart;
@@ -127,6 +129,8 @@ class AppStrings {
   String get month => _l10n.month;
   String get employeeComing => _l10n.employeeComing;
   String get noCalendarThisDay => _l10n.noCalendarThisDay;
+  String get dueDate => _l10n.dueDate;
+  String get overdue => _l10n.overdue;
 
   String get trackOrder => _l10n.trackOrder;
   String get visitationCancel => _l10n.visitationCancel;
@@ -160,8 +164,11 @@ class AppStrings {
   String get left => _l10n.left;
   String get location => _l10n.location;
   String get logout => _l10n.logout;
+  String get maintenanceServices => _l10n.maintenanceServices;
   String get notificationActivate => _l10n.notificationActivate;
   String get notificationNotActivate => _l10n.notificationNotActivate;
+  String get notifications => _l10n.notifications;
+  String get noNotifications => _l10n.noNotifications;
   String get noUnderTakingsTillNow => _l10n.noUnderTakingsTillNow;
   String get order => _l10n.order;
   String get orderDate => _l10n.orderDate;
@@ -206,21 +213,24 @@ class AppStrings {
   String get taskOnHold => _l10n.task_onHold;
   String get taskCancelled => _l10n.task_cancelled;
   String get taskLate => _l10n.task_late;
+  String get rateNow => _l10n.rateNow;
   String get areYouSureDeleteAccount => _l10n.areYouSureDeleteAccount;
+  String get areYouSureLogout => _l10n.areYouSureLogout;
   String get contiune => _l10n.contiune;
   String get selectLanguage => _l10n.selectLanguage;
-  String get more  => _l10n.more;
+  String get more => _l10n.more;
   String get type => _l10n.type;
   String get enterServiceType => _l10n.enterServiceType;
 
-   String contractExpire(int days) => _l10n.contract_expire( days);
+  String contractExpire(int days) => _l10n.contract_expire(days);
   String paymentDue(int days) => _l10n.payment_due(days);
 
-  String taskPendingAlert(String title) => _l10n.task_pending_alert( title);
-  String taskWaitingAlert(String title) => _l10n.task_waiting_alert( title);
-  String taskOnTheWayAlert(String title) => _l10n.task_on_the_way_alert( title);
-  String taskArrivedAlert(String title) => _l10n.task_arrived_alert( title);
-  String taskInProgressAlert(String title) => _l10n.task_in_progress_alert( title);
+  String taskPendingAlert(String title) => _l10n.task_pending_alert(title);
+  String taskWaitingAlert(String title) => _l10n.task_waiting_alert(title);
+  String taskOnTheWayAlert(String title) => _l10n.task_on_the_way_alert(title);
+  String taskArrivedAlert(String title) => _l10n.task_arrived_alert(title);
+  String taskInProgressAlert(String title) =>
+      _l10n.task_in_progress_alert(title);
 
   static const String darkMapStyle = '''
   [
@@ -244,8 +254,6 @@ class AppStrings {
     {"featureType":"water","elementType":"labels.text.stroke","stylers":[{"color":"#17263c"}]}
   ]
   ''';
-
- 
 }
 
 enum TaskStatus {
@@ -285,28 +293,27 @@ extension TaskStatusExtension on TaskStatus {
   }
 
   String get text {
-  switch (this) {
-    case TaskStatus.pending:
-      return AppStrings.instance.taskPending;
-    case TaskStatus.waiting:
-      return AppStrings.instance.taskWaiting;
-    case TaskStatus.onTheWay:
-      return AppStrings.instance.taskOnTheWay;
-    case TaskStatus.arrived:
-      return AppStrings.instance.taskArrived;
-    case TaskStatus.inProgress:
-      return AppStrings.instance.taskInProgress;
-    case TaskStatus.completed:
-      return AppStrings.instance.taskCompleted;
-    case TaskStatus.onHold:
-      return AppStrings.instance.taskOnHold;
-    case TaskStatus.cancelled:
-      return AppStrings.instance.taskCancelled;
-    case TaskStatus.late:
-      return AppStrings.instance.taskLate;
+    switch (this) {
+      case TaskStatus.pending:
+        return AppStrings.instance.taskPending;
+      case TaskStatus.waiting:
+        return AppStrings.instance.taskWaiting;
+      case TaskStatus.onTheWay:
+        return AppStrings.instance.taskOnTheWay;
+      case TaskStatus.arrived:
+        return AppStrings.instance.taskArrived;
+      case TaskStatus.inProgress:
+        return AppStrings.instance.taskInProgress;
+      case TaskStatus.completed:
+        return AppStrings.instance.taskCompleted;
+      case TaskStatus.onHold:
+        return AppStrings.instance.taskOnHold;
+      case TaskStatus.cancelled:
+        return AppStrings.instance.taskCancelled;
+      case TaskStatus.late:
+        return AppStrings.instance.taskLate;
+    }
   }
-}
-
 
   static TaskStatus fromString(String status) {
     switch (status) {

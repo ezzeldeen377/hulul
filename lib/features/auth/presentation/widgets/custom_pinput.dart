@@ -32,16 +32,16 @@ class RoundedWithCustomCursor extends StatelessWidget {
       ),
     );
     final cubit = context.read<VerifyCubit>();
-        final generalCubit=context.read<GeneralCubit>();
+    final generalCubit = context.read<GeneralCubit>();
 
     return BlocListener<VerifyCubit, VerifyState>(
       listener: (context, state) {
         if (state.isSuccess) {
           CustomToast.showSuccess(state.message);
 
-          context.pushNamed(
+          context.pushReplacementNamed(
             AppRoutes.successVerify,
-            arguments:context.read<VerifyCubit>(),
+            arguments: context.read<VerifyCubit>(),
           );
         }
         if (state.isError) {
@@ -55,61 +55,66 @@ class RoundedWithCustomCursor extends StatelessWidget {
           children: [
             BlocBuilder<VerifyCubit, VerifyState>(
               builder: (context, state) {
-                return Pinput(
-                  length: 6,
-                  controller: cubit.pinController,
-                  focusNode: cubit.focusNode,
-                  defaultPinTheme: defaultPinTheme,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return AppStrings.instance.enterOtp;
-                    }
-                    if (state.isError) {
-                      return AppStrings.instance.otpIsIncorrect;
-                    }
-                    return null;
-                  },
-                  hapticFeedbackType: HapticFeedbackType.lightImpact,
-                  onCompleted: (pin) {
-                    if (cubit.formKey.currentState!.validate()) {
-                      cubit.verifyCode(generalCubit.currentLocale.languageCode);
-                    }
-                  },
-                  onChanged: (value) {
-                    debugPrint('onChanged: $value');
-                  },
-                  cursor: Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Container(
-                        margin: const EdgeInsets.only(bottom: 9),
-                        width: 22,
-                        height: 1,
-                        color: AppColors.lightOrange,
-                      ),
-                    ],
-                  ),
-                  focusedPinTheme: defaultPinTheme.copyWith(
-                    decoration: defaultPinTheme.decoration!.copyWith(
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(
-                        color: AppColors.lightOrange,
-                        width: 1.5,
+                return Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: Pinput(
+                    length: 6,
+                    controller: cubit.pinController,
+                    focusNode: cubit.focusNode,
+                    defaultPinTheme: defaultPinTheme,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return AppStrings.instance.enterOtp;
+                      }
+                      if (state.isError) {
+                        return AppStrings.instance.otpIsIncorrect;
+                      }
+                      return null;
+                    },
+                    hapticFeedbackType: HapticFeedbackType.lightImpact,
+                    onCompleted: (pin) {
+                      if (cubit.formKey.currentState!.validate()) {
+                        cubit.verifyCode(
+                          generalCubit.currentLocale.languageCode,
+                        );
+                      }
+                    },
+                    onChanged: (value) {
+                      debugPrint('onChanged: $value');
+                    },
+                    cursor: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Container(
+                          margin: const EdgeInsets.only(bottom: 9),
+                          width: 22,
+                          height: 1,
+                          color: AppColors.lightOrange,
+                        ),
+                      ],
+                    ),
+                    focusedPinTheme: defaultPinTheme.copyWith(
+                      decoration: defaultPinTheme.decoration!.copyWith(
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(
+                          color: AppColors.lightOrange,
+                          width: 1.5,
+                        ),
                       ),
                     ),
-                  ),
-                  submittedPinTheme: defaultPinTheme.copyWith(
-                    decoration: defaultPinTheme.decoration!.copyWith(
-                      color: AppColors.white,
-                      borderRadius: BorderRadius.circular(19),
-                      border: Border.all(
-                        color: AppColors.lightOrange,
-                        width: 1.5,
+                    submittedPinTheme: defaultPinTheme.copyWith(
+                      decoration: defaultPinTheme.decoration!.copyWith(
+                        color: AppColors.white,
+                        borderRadius: BorderRadius.circular(19),
+                        border: Border.all(
+                          color: AppColors.lightOrange,
+                          width: 1.5,
+                        ),
                       ),
                     ),
-                  ),
-                  errorPinTheme: defaultPinTheme.copyBorderWith(
-                    border: Border.all(color: Colors.redAccent, width: 1.5),
+                    errorPinTheme: defaultPinTheme.copyBorderWith(
+                      border: Border.all(color: Colors.redAccent, width: 1.5),
+                    ),
                   ),
                 );
               },

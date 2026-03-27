@@ -69,245 +69,276 @@ extension TaskItemExtension on TaskItem {
   bool get isCancelled => status == TaskStatus.cancelled;
   bool get isLate => status == TaskStatus.late;
 }
+
 class TaskItem {
-    final int id;
-    final String title;
-    final String details;
-    final String assignDate;
-    final DateTime startDate;
-    final String startTime;
-    final String endTime; 
-    final DateTime dueDate;
-    final String completedAt;
-    final String priority;
-    final TaskStatus status;
-    final String completeStatus;
-    final int progress;
-    final double rating;
-    final int estimatedHours;
-    final int estimatedMinites;
-    final int actualHours;
-    final UserModel client;
-    final String taskClass;
-    final Service type;
-    final Building building;
-    final List<Attachment> attachmentsBefore;
-    final List<Attachment> attachmentsAfter;
-    final List<dynamic> undertakings;
-    final String creator;
-    final List<dynamic> users;
-    final DateTime createdAt;
-    final DateTime updatedAt;
+  final int id;
+  final String title;
+  final String details;
+  final String assignDate;
+  final DateTime startDate;
+  final String startTime;
+  final String endTime;
+  final DateTime dueDate;
+  final String completedAt;
+  final String priority;
+  final TaskStatus status;
+  final String completeStatus;
+  final int progress;
+  final double rating;
+  final int estimatedHours;
+  final int estimatedMinites;
+  final int actualHours;
+  final UserModel client;
+  final String taskClass;
+  final Service type;
+  final Building building;
+  final List<Attachment> attachmentsBefore;
+  final List<Attachment> attachmentsAfter;
+  final List<dynamic> undertakings;
+  final String creator;
+  final List<TaskUser> users;
+  final DateTime createdAt;
+  final DateTime updatedAt;
 
-    TaskItem({
-        required this.id,
-        required this.title,
-        required this.details,
-        required this.assignDate,
-        required this.startDate,
-        required this.startTime,
-        required this.endTime,
-        required this.dueDate,
-        required this.completedAt,
-        required this.priority,
-        required this.status,
-        required this.completeStatus,
-        required this.progress,
-        required this.rating,
-        required this.estimatedHours,
-        required this.estimatedMinites,
-        required this.actualHours,
-        required this.client,
-        required this.taskClass,
-        required this.type,
-        required this.building,
-        required this.attachmentsBefore,
-        required this.attachmentsAfter,
-        required this.undertakings,
-        required this.creator,
-        required this.users,
-        required this.createdAt,
-        required this.updatedAt,
-    });
+  TaskItem({
+    required this.id,
+    required this.title,
+    required this.details,
+    required this.assignDate,
+    required this.startDate,
+    required this.startTime,
+    required this.endTime,
+    required this.dueDate,
+    required this.completedAt,
+    required this.priority,
+    required this.status,
+    required this.completeStatus,
+    required this.progress,
+    required this.rating,
+    required this.estimatedHours,
+    required this.estimatedMinites,
+    required this.actualHours,
+    required this.client,
+    required this.taskClass,
+    required this.type,
+    required this.building,
+    required this.attachmentsBefore,
+    required this.attachmentsAfter,
+    required this.undertakings,
+    required this.creator,
+    required this.users,
+    required this.createdAt,
+    required this.updatedAt,
+  });
 
-    // Static fake data object
-    static TaskItem get fake => TaskItem(
-        id: 1,
-        title: "Fix Air Conditioning",
-        details: "AC unit needs maintenance and filter replacement",
-        assignDate: "2024-03-20",
-        startDate: DateTime.now(),
-        startTime: "09:00",
-        endTime: "11:00",
-        dueDate: DateTime.now().add(const Duration(days: 2)),
-        completedAt: "",
-        priority: "High",
-        status: TaskStatus.pending,
-        completeStatus: "Not Started",
-        progress: 0,
-        rating: 0.0,
-        estimatedHours: 2,
-        estimatedMinites: 30,
-        actualHours: 0,
-        client: UserModel.fromJson({
-          "id": 1,
-          "name": "John Doe",
-          "email": "john@example.com",
-          "phone": "+1234567890"
-        }),
-        taskClass: "Maintenance",
-        type: Service.fromJson({
-          "id": 1,
-          "name": "AC Repair",
-          "description": "Air conditioning repair service"
-        }),
-        building: Building(
-          id: 1,
-          buildingType: "Residential",
-          address: "123 Main St",
-          latitude: 24.7136,
-          longitude: 46.6753,
-          buildingCount: 1,
-          unitsCount: 10,
-          hasElevator: true,
-          hasMaintanaceComp: true,
-          contractExpireDate: DateTime.now().add(const Duration(days: 365)),
-        ),
-        attachmentsBefore: [],
-        attachmentsAfter: [],
-        undertakings: [],
-        creator: "Admin",
-        users: [],
-        createdAt: DateTime.now(),
-        updatedAt: DateTime.now(),
+  // Static fake data object
+  static TaskItem get fake => TaskItem(
+    id: 1,
+    title: "Fix Air Conditioning",
+    details: "AC unit needs maintenance and filter replacement",
+    assignDate: "2024-03-20",
+    startDate: DateTime.now(),
+    startTime: "09:00",
+    endTime: "11:00",
+    dueDate: DateTime.now().add(const Duration(days: 2)),
+    completedAt: "",
+    priority: "High",
+    status: TaskStatus.pending,
+    completeStatus: "Not Started",
+    progress: 0,
+    rating: 0.0,
+    estimatedHours: 2,
+    estimatedMinites: 30,
+    actualHours: 0,
+    client: UserModel.fromJson({
+      "id": 1,
+      "name": "John Doe",
+      "email": "john@example.com",
+      "phone": "+1234567890",
+    }),
+    taskClass: "Maintenance",
+    type: Service.fromJson({
+      "id": 1,
+      "name": "AC Repair",
+      "description": "Air conditioning repair service",
+    }),
+    building: Building(
+      id: 1,
+      buildingType: "Residential",
+      address: "123 Main St",
+      latitude: 24.7136,
+      longitude: 46.6753,
+      buildingCount: 1,
+      unitsCount: 10,
+      hasElevator: true,
+      hasMaintanaceComp: true,
+      contractExpireDate: DateTime.now().add(const Duration(days: 365)),
+    ),
+    attachmentsBefore: [],
+    attachmentsAfter: [],
+    undertakings: [],
+    creator: "Admin",
+    users: [],
+    createdAt: DateTime.now(),
+    updatedAt: DateTime.now(),
+  );
+
+  TaskItem copyWith({
+    int? id,
+    String? title,
+    String? details,
+    String? assignDate,
+    DateTime? startDate,
+    String? startTime,
+    String? endTime,
+    DateTime? dueDate,
+    String? completedAt,
+    String? priority,
+    TaskStatus? status,
+    String? completeStatus,
+    int? progress,
+    double? rating,
+    int? estimatedHours,
+    int? estimatedMinites,
+    int? actualHours,
+    UserModel? client,
+    String? taskClass,
+    Service? type,
+    Building? building,
+    List<Attachment>? attachmentsBefore,
+    List<Attachment>? attachmentsAfter,
+    List<dynamic>? undertakings,
+    String? creator,
+    List<TaskUser>? users,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => TaskItem(
+    id: id ?? this.id,
+    title: title ?? this.title,
+    details: details ?? this.details,
+    assignDate: assignDate ?? this.assignDate,
+    startDate: startDate ?? this.startDate,
+    startTime: startTime ?? this.startTime,
+    endTime: endTime ?? this.endTime,
+    dueDate: dueDate ?? this.dueDate,
+    completedAt: completedAt ?? this.completedAt,
+    priority: priority ?? this.priority,
+    status: status ?? this.status,
+    completeStatus: completeStatus ?? this.completeStatus,
+    progress: progress ?? this.progress,
+    rating: rating ?? this.rating,
+    estimatedHours: estimatedHours ?? this.estimatedHours,
+    estimatedMinites: estimatedMinites ?? this.estimatedMinites,
+    actualHours: actualHours ?? this.actualHours,
+    client: client ?? this.client,
+    taskClass: taskClass ?? this.taskClass,
+    type: type ?? this.type,
+    building: building ?? this.building,
+    attachmentsBefore: attachmentsBefore ?? this.attachmentsBefore,
+    attachmentsAfter: attachmentsAfter ?? this.attachmentsAfter,
+    undertakings: undertakings ?? this.undertakings,
+    creator: creator ?? this.creator,
+    users: users ?? this.users,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+
+  factory TaskItem.fromJson(Map<String, dynamic> json) {
+    print(
+      "test ${json["status"]} ${TaskStatus.values.firstWhere(
+        (e) => e.title == (json["status"]),
+        orElse: () => TaskStatus.pending,
+      )}",
     );
-
-    TaskItem copyWith({
-        int? id,
-        String? title,
-        String? details,
-        String? assignDate,
-        DateTime? startDate,
-        String? startTime,
-        String? endTime,
-        DateTime? dueDate,
-        String? completedAt,
-        String? priority,
-        TaskStatus? status,
-        String? completeStatus,
-        int? progress,
-        double? rating,
-        int? estimatedHours,
-        int? estimatedMinites,
-        int? actualHours,
-        UserModel? client,
-        String? taskClass,
-        Service? type,
-        Building? building,
-        List<Attachment>? attachmentsBefore,
-        List<Attachment>? attachmentsAfter,
-        List<dynamic>? undertakings,
-        String? creator,
-        List<dynamic>? users,
-        DateTime? createdAt,
-        DateTime? updatedAt,
-    }) => 
-        TaskItem(
-            id: id ?? this.id,
-            title: title ?? this.title,
-            details: details ?? this.details,
-            assignDate: assignDate ?? this.assignDate,
-            startDate: startDate ?? this.startDate,
-            startTime: startTime ?? this.startTime,
-            endTime: endTime ?? this.endTime,
-            dueDate: dueDate ?? this.dueDate,
-            completedAt: completedAt ?? this.completedAt,
-            priority: priority ?? this.priority,
-            status: status ?? this.status,
-            completeStatus: completeStatus ?? this.completeStatus,
-            progress: progress ?? this.progress,
-            rating: rating ?? this.rating,
-            estimatedHours: estimatedHours ?? this.estimatedHours,
-            estimatedMinites: estimatedMinites ?? this.estimatedMinites,
-            actualHours: actualHours ?? this.actualHours,
-            client: client ?? this.client,
-            taskClass: taskClass ?? this.taskClass,
-            type: type ?? this.type,
-            building: building ?? this.building,
-            attachmentsBefore: attachmentsBefore ?? this.attachmentsBefore,
-            attachmentsAfter: attachmentsAfter ?? this.attachmentsAfter,
-            undertakings: undertakings ?? this.undertakings,
-            creator: creator ?? this.creator,
-            users: users ?? this.users,
-            createdAt: createdAt ?? this.createdAt,
-            updatedAt: updatedAt ?? this.updatedAt,
-        );
-
-    factory TaskItem.fromJson(Map<String, dynamic> json) => TaskItem(
-        id: json["id"] ?? 0,
-        title: json["title"] ?? '',
-        details: json["details"] ?? '',
-        assignDate: json["assign_date"] ?? '',
-        startDate: json["start_date"] != null ? DateTime.parse(json["start_date"]) : DateTime.now(),
-        startTime: json["start_time"] ?? '',
-        endTime: json["end_time"] ?? '',
-        dueDate: json["due_date"] != null ? DateTime.parse(json["due_date"]) : DateTime.now(),
-        completedAt: json["completed_at"] ?? '',
-        priority: json["priority"] ?? '',
-        status: TaskStatus.values.firstWhere(
-          (e) => e.toString().split('.').last == json["status"],
-          orElse: () => TaskStatus.pending,
-        ),
-        completeStatus: json["complete_status"] ?? '',
-        progress: json["progress"] ?? 0,
-        rating: (json["rating"] ?? 0).toDouble(),
-        estimatedHours: json["estimated_hours"] ?? 0,
-        estimatedMinites: json["estimated_minites"] ?? 0,
-        actualHours: json["actual_hours"] ?? 0,
-        client: UserModel.fromJson(json["client"] ?? {}),
-        taskClass: json["task_class"] ?? '',
-        type: Service.fromJson(json["type"] ?? {}),
-        building: Building.fromJson(json["building"] ?? {}),
-        attachmentsBefore: List<Attachment>.from((json["attachments_before"] ?? []).map((x) => Attachment.fromJson(x))),
-        attachmentsAfter: List<Attachment>.from((json["attachments_after"] ?? []).map((x) => Attachment.fromJson(x))),
-        undertakings: List<dynamic>.from(json["undertakings"] ?? []),
-        creator: json["creator"] ?? '',
-        users: List<dynamic>.from(json["users"] ?? []),
-        createdAt: json["created_at"] != null ? DateTime.parse(json["created_at"]) : DateTime.now(),
-        updatedAt: json["updated_at"] != null ? DateTime.parse(json["updated_at"]) : DateTime.now(),
+    return TaskItem(
+      id: json["id"] ?? 0,
+      title: json["title"] ?? '',
+      details: json["details"] ?? '',
+      assignDate: json["assign_date"] ?? '',
+      startDate:
+          json["start_date"] != null
+              ? DateTime.parse(json["start_date"])
+              : DateTime.now(),
+      startTime: json["start_time"] ?? '',
+      endTime: json["end_time"] ?? '',
+      dueDate:
+          json["due_date"] != null
+              ? DateTime.parse(json["due_date"])
+              : DateTime.now(),
+      completedAt: json["completed_at"] ?? '',
+      priority: json["priority"] ?? '',
+      status: TaskStatus.values.firstWhere(
+        (e) => e.title == (json["status"]),
+        orElse: () => TaskStatus.pending,
+      ),
+      completeStatus: json["complete_status"] ?? '',
+      progress: json["progress"] ?? 0,
+      rating: (json["rating"] ?? 0).toDouble(),
+      estimatedHours: json["estimated_hours"] ?? 0,
+      estimatedMinites: json["estimated_minites"] ?? 0,
+      actualHours: json["actual_hours"] ?? 0,
+      client: UserModel.fromJson(json["client"] ?? {}),
+      taskClass: json["task_class"] ?? '',
+      type: Service.fromJson(json["type"] ?? {}),
+      building: Building.fromJson(json["building"] ?? {}),
+      attachmentsBefore: List<Attachment>.from(
+        (json["attachments_before"] ?? []).map((x) => Attachment.fromJson(x)),
+      ),
+      attachmentsAfter: List<Attachment>.from(
+        (json["attachments_after"] ?? []).map((x) => Attachment.fromJson(x)),
+      ),
+      undertakings: List<dynamic>.from(json["undertakings"] ?? []),
+      creator: json["creator"] ?? '',
+      users: List<TaskUser>.from(
+        (json["users"] ?? []).map((x) => TaskUser.fromJson(x)),
+      ),
+      createdAt:
+          json["created_at"] != null
+              ? DateTime.parse(json["created_at"])
+              : DateTime.now(),
+      updatedAt:
+          json["updated_at"] != null
+              ? DateTime.parse(json["updated_at"])
+              : DateTime.now(),
     );
-
-    Map<String, dynamic> toJson() => {
-        "id": id,
-        "title": title,
-        "details": details,
-        "assign_date": assignDate,
-        "start_date": "${startDate.year.toString().padLeft(4, '0')}-${startDate.month.toString().padLeft(2, '0')}-${startDate.day.toString().padLeft(2, '0')}",
-        "start_time": startTime,
-        "end_time": endTime,
-        "due_date": dueDate.toIso8601String(),
-        "completed_at": completedAt,
-        "priority": priority,
-        "status": status.title,
-        "complete_status": completeStatus,
-        "progress": progress,
-        "rating": rating,
-        "estimated_hours": estimatedHours,
-        "estimated_minites": estimatedMinites,
-        "actual_hours": actualHours,
-        "client": client.toJson(),
-        "task_class": taskClass,
-        "type": type.toJson(),
-        "building": building.toJson(),
-        "attachments_before": List<dynamic>.from(attachmentsBefore.map((x) => x.toJson())),
-        "attachments_after": List<dynamic>.from(attachmentsAfter.map((x) => x.toJson())),
-        "undertakings": List<dynamic>.from(undertakings),
-        "creator": creator,
-        "users": List<dynamic>.from(users),
-        "created_at": createdAt.toIso8601String(),
-        "updated_at": updatedAt.toIso8601String(),
-    };
+  }
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "title": title,
+    "details": details,
+    "assign_date": assignDate,
+    "start_date":
+        "${startDate.year.toString().padLeft(4, '0')}-${startDate.month.toString().padLeft(2, '0')}-${startDate.day.toString().padLeft(2, '0')}",
+    "start_time": startTime,
+    "end_time": endTime,
+    "due_date": dueDate.toIso8601String(),
+    "completed_at": completedAt,
+    "priority": priority,
+    "status": status.title,
+    "complete_status": completeStatus,
+    "progress": progress,
+    "rating": rating,
+    "estimated_hours": estimatedHours,
+    "estimated_minites": estimatedMinites,
+    "actual_hours": actualHours,
+    "client": client.toJson(),
+    "task_class": taskClass,
+    "type": type.toJson(),
+    "building": building.toJson(),
+    "attachments_before": List<dynamic>.from(
+      attachmentsBefore.map((x) => x.toJson()),
+    ),
+    "attachments_after": List<dynamic>.from(
+      attachmentsAfter.map((x) => x.toJson()),
+    ),
+    "undertakings": List<dynamic>.from(undertakings),
+    "creator": creator,
+    "users": List<dynamic>.from(users.map((x) => x.toJson())),
+    "created_at": createdAt.toIso8601String(),
+    "updated_at": updatedAt.toIso8601String(),
+  };
 }
+
 class Attachment {
   int? id;
   String? fileName;
@@ -356,8 +387,11 @@ class Attachment {
 
 class Building {
   int id;
+  String? buildingName;
   String buildingType;
   String address;
+  String? city;
+  String? district;
   double latitude;
   double longitude;
   int buildingCount;
@@ -368,8 +402,11 @@ class Building {
 
   Building({
     required this.id,
+    this.buildingName,
     required this.buildingType,
     required this.address,
+    this.city,
+    this.district,
     required this.latitude,
     required this.longitude,
     required this.buildingCount,
@@ -381,14 +418,17 @@ class Building {
 
   factory Building.fromJson(Map<String, dynamic> json) => Building(
     id: json["id"],
+    buildingName: json["building_name"],
     buildingType: json["building_type"] ?? "",
     address: json["address"] ?? '',
-    latitude: json["latitude"]?.toDouble(),
-    longitude: json["longitude"]?.toDouble(),
-    buildingCount: json["building_count"],
-    unitsCount: json["units_count"],
-    hasElevator: json["has_elevator"],
-    hasMaintanaceComp: json["has_maintanace_comp"],
+    city: json["city"],
+    district: json["district"],
+    latitude: (json["latitude"] ?? 0).toDouble(),
+    longitude: (json["longitude"] ?? 0).toDouble(),
+    buildingCount: json["building_count"] ?? 0,
+    unitsCount: json["units_count"] ?? 0,
+    hasElevator: json["has_elevator"] ?? false,
+    hasMaintanaceComp: json["has_maintanace_comp"] ?? false,
     contractExpireDate:
         json["contract_expire_date"] == null
             ? null
@@ -397,8 +437,11 @@ class Building {
 
   Map<String, dynamic> toJson() => {
     "id": id,
+    "building_name": buildingName,
     "building_type": buildingType,
     "address": address,
+    "city": city,
+    "district": district,
     "latitude": latitude,
     "longitude": longitude,
     "building_count": buildingCount,
@@ -406,12 +449,18 @@ class Building {
     "has_elevator": hasElevator,
     "has_maintanace_comp": hasMaintanaceComp,
     "contract_expire_date":
-        "${contractExpireDate!.year.toString().padLeft(4, '0')}-${contractExpireDate!.month.toString().padLeft(2, '0')}-${contractExpireDate!.day.toString().padLeft(2, '0')}",
+        contractExpireDate == null
+            ? null
+            : "${contractExpireDate!.year.toString().padLeft(4, '0')}-${contractExpireDate!.month.toString().padLeft(2, '0')}-${contractExpireDate!.day.toString().padLeft(2, '0')}",
   };
+
   Building copyWith({
     int? id,
+    String? buildingName,
     String? buildingType,
     String? address,
+    String? city,
+    String? district,
     double? latitude,
     double? longitude,
     int? buildingCount,
@@ -422,8 +471,11 @@ class Building {
   }) {
     return Building(
       id: id ?? this.id,
+      buildingName: buildingName ?? this.buildingName,
       buildingType: buildingType ?? this.buildingType,
       address: address ?? this.address,
+      city: city ?? this.city,
+      district: district ?? this.district,
       latitude: latitude ?? this.latitude,
       longitude: longitude ?? this.longitude,
       buildingCount: buildingCount ?? this.buildingCount,
@@ -438,8 +490,11 @@ class Building {
   String toString() {
     return '''Building(
       id: $id,
+      buildingName: $buildingName,
       buildingType: $buildingType, 
       address: $address,
+      city: $city,
+      district: $district,
       latitude: $latitude,
       longitude: $longitude,
       buildingCount: $buildingCount,
@@ -482,4 +537,48 @@ class TaskType {
 
   @override
   String toString() => 'TaskType(id: $id, name: $name)';
+}
+
+class TaskUser {
+  final String name;
+  final String? nationality;
+  final String? nationalId;
+  final String? email;
+  final String? phone;
+  final String? accountType;
+  final String? module;
+  final String? profilePhotoPath;
+
+  TaskUser({
+    required this.name,
+    this.nationality,
+    this.nationalId,
+    this.email,
+    this.phone,
+    this.accountType,
+    this.module,
+    this.profilePhotoPath,
+  });
+
+  factory TaskUser.fromJson(Map<String, dynamic> json) => TaskUser(
+    name: json["name"] ?? "",
+    nationality: json["nationality"],
+    nationalId: json["national_id"],
+    email: json["email"],
+    phone: json["phone"],
+    accountType: json["account_type"],
+    module: json["module"],
+    profilePhotoPath: json["profile_photo_path"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "name": name,
+    "nationality": nationality,
+    "national_id": nationalId,
+    "email": email,
+    "phone": phone,
+    "account_type": accountType,
+    "module": module,
+    "profile_photo_path": profilePhotoPath,
+  };
 }

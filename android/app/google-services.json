@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1056901454241",
+    "project_id": "hulul-2d4ba",
+    "storage_bucket": "hulul-2d4ba.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1056901454241:android:6ac1b6f361fcd93d54d3e0",
+        "android_client_info": {
+          "package_name": "com.example.hulul"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDiWuNvvRXe6yRmGSBEsanv7BKG0WIec98"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

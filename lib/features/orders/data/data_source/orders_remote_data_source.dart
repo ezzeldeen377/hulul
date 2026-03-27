@@ -12,10 +12,26 @@ import 'package:http_parser/http_parser.dart';
 import 'package:intl/intl.dart';
 
 abstract class OrdersRemoteDataSource {
-  Future<Map<String, dynamic>> getOrders(String token, String langCode,String sort);
-  Future<Map<String, dynamic>> getPendingOrders(String token, String langCode,String sort);
-  Future<Map<String, dynamic>> getWaitingOrders(String token, String langCode,String sort);
-  Future<Map<String, dynamic>> getCompleteOrders(String token, String langCode,String sort);
+  Future<Map<String, dynamic>> getOrders(
+    String token,
+    String langCode,
+    String sort,
+  );
+  Future<Map<String, dynamic>> getPendingOrders(
+    String token,
+    String langCode,
+    String sort,
+  );
+  Future<Map<String, dynamic>> getWaitingOrders(
+    String token,
+    String langCode,
+    String sort,
+  );
+  Future<Map<String, dynamic>> getCompleteOrders(
+    String token,
+    String langCode,
+    String sort,
+  );
   Future<Map<String, dynamic>> createOrder(
     String token,
     String langCode,
@@ -27,6 +43,11 @@ abstract class OrdersRemoteDataSource {
     String taskId,
     String rating,
   );
+  Future<Map<String, dynamic>> getTrackingTask(
+    String token,
+    String langCode,
+    int taskId,
+  );
 }
 
 @Injectable(as: OrdersRemoteDataSource)
@@ -35,12 +56,31 @@ class OrdersRemoteDataSourceImpl implements OrdersRemoteDataSource {
   OrdersRemoteDataSourceImpl({required this.networkServices});
 
   @override
-  Future<Map<String, dynamic>> getOrders(String token, String langCode,String sort) {
+  Future<Map<String, dynamic>> getTrackingTask(
+    String token,
+    String langCode,
+    int taskId,
+  ) {
+    return executeTryCatchData(() async {
+      final response = await networkServices.get(
+        ApiConstants.trackingTaskEndpoint(taskId),
+        headers: {"lang": langCode, 'token': token},
+      );
+      return jsonDecode(response.body) as Map<String, dynamic>;
+    });
+  }
+
+  @override
+  Future<Map<String, dynamic>> getOrders(
+    String token,
+    String langCode,
+    String sort,
+  ) {
     return executeTryCatchData(() async {
       final response = await networkServices.post(
         ApiConstants.tasksEndpoint,
         {},
-        headers: {"lang": langCode, 'token': token,"sort":sort},
+        headers: {"lang": langCode, 'token': token, "sort": sort},
       );
       return jsonDecode(response.body)
           as Map<String, dynamic>; // If using Dio, or jsonDecode if using http
@@ -48,28 +88,45 @@ class OrdersRemoteDataSourceImpl implements OrdersRemoteDataSource {
   }
 
   @override
-  Future<Map<String, dynamic>> getPendingOrders(String token, String langCode,String sort) {
+  Future<Map<String, dynamic>> getPendingOrders(
+    String token,
+    String langCode,
+    String sort,
+  ) {
     return executeTryCatchData(() async {
       final response = await networkServices.post(
         ApiConstants.tasksEndpoint,
-        {"status": "pending"},
-        headers: {"lang": langCode, 'token': token,"sort":sort},
+        {
+          "status": ["pending"]
+        },
+        headers: {"lang": langCode, 'token': token, "sort": sort},
       );
-      return jsonDecode(response.body)
-          as Map<String, dynamic>; // If using Dio, or jsonDecode if using http
+      return jsonDecode(response.body) as Map<String, dynamic>;
     });
   }
 
   @override
-  Future<Map<String, dynamic>> getWaitingOrders(String token, String langCode,String sort) {
+  Future<Map<String, dynamic>> getWaitingOrders(
+    String token,
+    String langCode,
+    String sort,
+  ) {
     return executeTryCatchData(() async {
       final response = await networkServices.post(
         ApiConstants.tasksEndpoint,
-        {"status": "waiting"},
-        headers: {"lang": langCode, 'token': token,"sort":sort},
+        {
+          "status": [
+            "waiting",
+            "on_the_way",
+            "arrived",
+            "in_progress",
+            "on_hold",
+            "late"
+          ]
+        },
+        headers: {"lang": langCode, 'token': token, "sort": sort},
       );
-      return jsonDecode(response.body)
-          as Map<String, dynamic>; // If using Dio, or jsonDecode if using http
+      return jsonDecode(response.body) as Map<String, dynamic>;
     });
   }
 
@@ -77,16 +134,17 @@ class OrdersRemoteDataSourceImpl implements OrdersRemoteDataSource {
   Future<Map<String, dynamic>> getCompleteOrders(
     String token,
     String langCode,
-    String sort
+    String sort,
   ) {
     return executeTryCatchData(() async {
       final response = await networkServices.post(
         ApiConstants.tasksEndpoint,
-        {"status": "completed"},
-        headers: {"lang": langCode, 'token': token,"sort":sort},
+        {
+          "status": ["cancelled", "completed"]
+        },
+        headers: {"lang": langCode, 'token': token, "sort": sort},
       );
-      return jsonDecode(response.body)
-          as Map<String, dynamic>; // If using Dio, or jsonDecode if using http
+      return jsonDecode(response.body) as Map<String, dynamic>;
     });
   }
 
@@ -164,7 +222,7 @@ class OrdersRemoteDataSourceImpl implements OrdersRemoteDataSource {
     return executeTryCatchData(() async {
       final response = await networkServices.post(
         ApiConstants.reviewEndPoint,
-        {"task_id": taskId, "rating": rating},
+        {"task_id": taskId, "rating": double.parse(rating)},
         headers: {"lang": langCode, 'token': token},
       );
       return jsonDecode(response.body)

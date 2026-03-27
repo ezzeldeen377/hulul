@@ -4,18 +4,27 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hulul/app_launcher.dart';
 import 'package:hulul/core/config/app_bloc_observer.dart';
 import 'package:hulul/core/config/global_cubit/general_cubit.dart';
+import 'package:hulul/features/notifications/presentation/cubit/notifications_cubit.dart';
 import 'package:hulul/core/config/global_cubit/general_state.dart';
 import 'package:hulul/core/constants/app_strings.dart';
 import 'package:hulul/core/di/di.dart';
 import 'package:hulul/core/l10n/app_localizations.dart';
 import 'package:hulul/custom_sphlash.dart';
+import 'package:hulul/firebase_options.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:overlay_support/overlay_support.dart';
 import 'core/routes/route_generator.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'core/routes/app_routes.dart';
+import 'core/helper/navigator.dart';
+import 'core/helper/notification_helper.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  await NotificationHelper.init(); // Initialize Notification Support
   await initializeDateFormatting();
 
   await ScreenUtil.ensureScreenSize();
@@ -23,8 +32,15 @@ Future<void> main() async {
   Bloc.observer = AppBlocObserver(); // Register BlocObserver
 
   runApp(
-    BlocProvider(
-      create: (context) => getIt<GeneralCubit>(),
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) => getIt<GeneralCubit>(),
+        ),
+        BlocProvider(
+          create: (context) => getIt<NotificationsCubit>(),
+        ),
+      ],
       child: OverlaySupport.global(child: const MyApp()),
     ),
   );
@@ -45,6 +61,7 @@ class MyApp extends StatelessWidget {
             return MaterialApp(
               title: 'Hulul',
               debugShowCheckedModeBanner: false,
+              navigatorKey: appNavigatorKey, // Add Global Navigator Key
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               locale: context.read<GeneralCubit>().currentLocale,

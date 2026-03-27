@@ -16,46 +16,44 @@ class SuccessVerifyScreen extends StatelessWidget {
   const SuccessVerifyScreen({super.key});
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.white,
-      resizeToAvoidBottomInset: true,
-      appBar: AppBar(
+    return PopScope(
+      canPop: false,
+      child: Scaffold(
         backgroundColor: AppColors.white,
-        surfaceTintColor: AppColors.white,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios, color: AppColors.darkBlack),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-      ),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 36.h),
-        child: Column(
-          children: [
-            SvgPicture.asset(
-              AppIcons.successVerifyLogo,
-              height: 376.h,
-              width: 376.w,
-            ),
-            SizedBox(height: 16.h),
-            Text(
-              AppStrings.instance.verificationSuccess,
-              style: AppTextStyles.fontNotoSans25DarkBlackBold,
-            ),
-            Spacer(),
-            CustomButton(
-              gradientColors: AppColors.orangeGradient,
-              text: AppStrings.instance.done,
-              onPressed: () {
-                context.pushNamed(
-                  AppRoutes.createPassword,
-                  arguments: {
-                    "nationalId": context.read<VerifyCubit>().state.nationalId,
-                    "isFromActive": context.read<VerifyCubit>().state.isFromActive,
-                  },
-                );
-              },
-            ),
-          ],
+        resizeToAvoidBottomInset: true,
+
+        body: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 36.h),
+          child: Column(
+            children: [
+              SvgPicture.asset(
+                AppIcons.successVerifyLogo,
+                height: 376.h,
+                width: 376.w,
+              ),
+              SizedBox(height: 16.h),
+              Text(
+                AppStrings.instance.verificationSuccess,
+                style: AppTextStyles.fontNotoSans25DarkBlackBold,
+              ),
+              Spacer(),
+              CustomButton(
+                gradientColors: AppColors.orangeGradient,
+                text: AppStrings.instance.done,
+                onPressed: () {
+                  context.pushNamed(
+                    AppRoutes.createPassword,
+                    arguments: {
+                      "nationalId":
+                          context.read<VerifyCubit>().state.nationalId,
+                      "isFromActive":
+                          context.read<VerifyCubit>().state.isFromActive,
+                    },
+                  );
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );

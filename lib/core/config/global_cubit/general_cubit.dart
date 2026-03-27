@@ -10,6 +10,7 @@ import 'package:hulul/features/auth/data/repositories/auth_repository.dart';
 import 'package:hulul/features/orders/data/models/tasks_response.dart';
 import 'package:hulul/features/orders/domain/usecase/get_orders_usecase.dart';
 import 'package:injectable/injectable.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'general_state.dart';
 
 @injectable
@@ -60,8 +61,9 @@ class GeneralCubit extends Cubit<GeneralState> {
     if (state.user?.contract == null) return false;
 
     final now = DateTime.now();
-    final endDate = state.user!.contract?.endAt;
-    return endDate!.isBefore(now);
+    final endDate = state.user!.contract.endAt;
+    if (endDate == null) return false;
+    return endDate.isBefore(now);
   }
 
   /// Remove alert at index and insert next one if available
@@ -129,7 +131,8 @@ class GeneralCubit extends Cubit<GeneralState> {
       (l) => emit(
         state.copyWith(status: GeneralStatus.failure, errorMessage: l.message),
       ),
-      (r) {
+      (r) async {
+        await storage.delete(key: 'last_synced_fcm_token');
         emit(
           state.copyWith(
             status: GeneralStatus.loggedOut,
@@ -139,8 +142,6 @@ class GeneralCubit extends Cubit<GeneralState> {
       },
     );
   }
- 
-  
 
   Future<void> changeLanguage(LanguageType newLanguage) async {
     try {
@@ -202,7 +203,8 @@ class GeneralCubit extends Cubit<GeneralState> {
   Future<void> saveLoginToken(String token) async {
     try {
       await storage.write(key: _loginTokenKey, value: token);
-      emit(state.copyWith(status: GeneralStatus.savedToken));
+      emit(state.copyWith(status: GeneralStatus.savedToken, token: token));
+      initFcm();
     } catch (e) {
       emit(
         state.copyWith(
@@ -218,6 +220,9 @@ class GeneralCubit extends Cubit<GeneralState> {
     try {
       final token = await storage.read(key: _loginTokenKey);
       emit(state.copyWith(token: token, status: GeneralStatus.gettedTOKEN));
+      if (token != null) {
+        initFcm();
+      }
       return token;
     } catch (e) {
       emit(
@@ -256,8 +261,27 @@ class GeneralCubit extends Cubit<GeneralState> {
     );
   }
 
-  Future<void> getTasks(String token, String langCode,String sort) async {
-    final response = await getOrdersUsecase(token, langCode,sort);
+  Future<void> deactivateAccount(String token, String langCode) async {
+    emit(state.copyWith(status: GeneralStatus.loading));
+    final response = await repository.deactivateAccount(token, langCode);
+    response.fold(
+      (l) => emit(
+        state.copyWith(status: GeneralStatus.failure, errorMessage: l.message),
+      ),
+      (r) async {
+        await storage.delete(key: 'last_synced_fcm_token');
+        emit(
+          state.copyWith(
+            status: GeneralStatus.accountDeleted,
+            errorMessage: r.message,
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> getTasks(String token, String langCode, String sort) async {
+    final response = await getOrdersUsecase(token, langCode, sort);
     response.fold(
       (l) => emit(
         state.copyWith(status: GeneralStatus.failure, errorMessage: l.message),
@@ -275,27 +299,31 @@ class GeneralCubit extends Cubit<GeneralState> {
     if (state.user?.contract == null) return;
 
     final endDate = state.user!.contract.endAt;
-    final daysUntilEnd = endDate.difference(now).inDays;
-    if (daysUntilEnd <= 30 && daysUntilEnd > 0) {
-      updatedAlerts.add(
-        HomeAlertModel(
-          AppStrings.instance.contractExpire(daysUntilEnd),
-          AppIcons.danger,
-          AppColors.gradientOrangeDark,
-        ),
-      );
+    if (endDate != null) {
+      final daysUntilEnd = endDate.difference(now).inDays;
+      if (daysUntilEnd <= 30 && daysUntilEnd > 0) {
+        updatedAlerts.add(
+          HomeAlertModel(
+            AppStrings.instance.contractExpire(daysUntilEnd),
+            AppIcons.danger,
+            AppColors.gradientOrangeDark,
+          ),
+        );
+      }
     }
 
     final nextPayment = state.user!.contract.nextPaymentDate;
-    final daysUntilPayment = nextPayment.difference(now).inDays;
-    if (daysUntilPayment <= 30 && daysUntilPayment > 0) {
-      updatedAlerts.add(
-        HomeAlertModel(
-          AppStrings.instance.paymentDue(daysUntilPayment),
-          AppIcons.sandClock,
-          AppColors.gradientOrangeDark,
-        ),
-      );
+    if (nextPayment != null) {
+      final daysUntilPayment = nextPayment.difference(now).inDays;
+      if (daysUntilPayment <= 30 && daysUntilPayment > 0) {
+        updatedAlerts.add(
+          HomeAlertModel(
+            AppStrings.instance.paymentDue(daysUntilPayment),
+            AppIcons.sandClock,
+            AppColors.gradientOrangeDark,
+          ),
+        );
+      }
     }
     final tasks = state.tasks;
     // Add alerts for pending tasks
@@ -365,5 +393,54 @@ class GeneralCubit extends Cubit<GeneralState> {
           : const Locale('en');
 
   bool get isArabic => state.currentLanguage == LanguageType.arabic;
-  bool get isSubUser => state.user?.isSub??false;
+  bool get isSubUser => state.user?.isSub ?? false;
+
+  Future<void> initFcm() async {
+    if (state.token == null) return;
+    
+    try {
+      final messaging = FirebaseMessaging.instance;
+      
+      // Request permission
+      await messaging.requestPermission();
+      
+      // Get initial token
+      final fcmToken = await messaging.getToken();
+      if (fcmToken != null) {
+        await _updateFcmToken(fcmToken);
+      }
+      
+      // Listen to token refresh
+      messaging.onTokenRefresh.listen((newToken) {
+        _updateFcmToken(newToken);
+      });
+    } catch (e) {
+      print("FCM initialization error: $e");
+    }
+  }
+
+  Future<void> _updateFcmToken(String fcmToken) async {
+    if (state.token == null) return;
+    
+    try {
+      final lastSynced = await storage.read(key: 'last_synced_fcm_token');
+      if (lastSynced == fcmToken) {
+        debugPrint("🚀 [FCM] Token already synced, skipping.");
+        return;
+      }
+
+      final langCode = isArabic ? 'ar' : 'en';
+      final response = await repository.updateFcmToken(state.token!, fcmToken, langCode);
+      
+      response.fold(
+        (l) => debugPrint("❌ [FCM] Sync failed: ${l.message}"),
+        (r) async {
+          await storage.write(key: 'last_synced_fcm_token', value: fcmToken);
+          debugPrint("✅ [FCM] Token synced successfully.");
+        }
+      );
+    } catch (e) {
+      debugPrint("❌ [FCM] Cache error: $e");
+    }
+  }
 }

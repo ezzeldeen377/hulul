@@ -5,35 +5,45 @@ import 'package:hulul/features/main/data/models/request_order_model.dart';
 import 'package:hulul/features/orders/data/data_source/orders_remote_data_source.dart';
 import 'package:hulul/features/orders/data/models/review_model.dart';
 import 'package:hulul/features/orders/data/models/tasks_response.dart';
+import 'package:hulul/features/orders/data/models/tracking_response.dart';
 import 'package:injectable/injectable.dart';
 
 abstract class OrdersRepository {
   Future<Either<AppException, TasksResponse>> getOrders(
     String token,
-    String langCode,String sort
+    String langCode,
+    String sort,
   );
   Future<Either<AppException, TasksResponse>> getPendingOrders(
     String token,
-    String langCode,String sort
+    String langCode,
+    String sort,
   );
   Future<Either<AppException, TasksResponse>> getWaitingOrders(
     String token,
-    String langCode,String sort
+    String langCode,
+    String sort,
   );
   Future<Either<AppException, TasksResponse>> getCompleteOrders(
     String token,
-    String langCode,String sort
+    String langCode,
+    String sort,
   );
   Future<Either<AppException, Map<String, dynamic>>> createOrder(
     String token,
     String langCode,
     RequestOrderModel order,
   );
-   Future<Either<AppException,ReviewResponse>> rateTask(
+  Future<Either<AppException, ReviewResponse>> rateTask(
     String token,
     String langCode,
     String taskId,
     String rating,
+  );
+  Future<Either<AppException, TrackingResponse>> getTrackingTask(
+    String token,
+    String langCode,
+    int taskId,
   );
 }
 
@@ -44,10 +54,11 @@ class OrdersRepositoryImpl implements OrdersRepository {
   @override
   Future<Either<AppException, TasksResponse>> getOrders(
     String token,
-    String langCode,String sort
+    String langCode,
+    String sort,
   ) {
     return executeTryCatchRepo(() async {
-      final response = await remoteDataSource.getOrders(token, langCode,sort);
+      final response = await remoteDataSource.getOrders(token, langCode, sort);
       return TasksResponse.fromJson(response);
     });
   }
@@ -55,10 +66,15 @@ class OrdersRepositoryImpl implements OrdersRepository {
   @override
   Future<Either<AppException, TasksResponse>> getPendingOrders(
     String token,
-    String langCode,String sort
+    String langCode,
+    String sort,
   ) {
     return executeTryCatchRepo(() async {
-      final response = await remoteDataSource.getPendingOrders(token, langCode,sort);
+      final response = await remoteDataSource.getPendingOrders(
+        token,
+        langCode,
+        sort,
+      );
       return TasksResponse.fromJson(response);
     });
   }
@@ -66,10 +82,15 @@ class OrdersRepositoryImpl implements OrdersRepository {
   @override
   Future<Either<AppException, TasksResponse>> getWaitingOrders(
     String token,
-    String langCode,String sort
+    String langCode,
+    String sort,
   ) {
     return executeTryCatchRepo(() async {
-      final response = await remoteDataSource.getWaitingOrders(token, langCode,sort);
+      final response = await remoteDataSource.getWaitingOrders(
+        token,
+        langCode,
+        sort,
+      );
       return TasksResponse.fromJson(response);
     });
   }
@@ -77,16 +98,19 @@ class OrdersRepositoryImpl implements OrdersRepository {
   @override
   Future<Either<AppException, TasksResponse>> getCompleteOrders(
     String token,
-    String langCode,String sort
+    String langCode,
+    String sort,
   ) {
     return executeTryCatchRepo(() async {
       final response = await remoteDataSource.getCompleteOrders(
         token,
-        langCode,sort
+        langCode,
+        sort,
       );
       return TasksResponse.fromJson(response);
     });
   }
+
   @override
   Future<Either<AppException, Map<String, dynamic>>> createOrder(
     String token,
@@ -102,12 +126,38 @@ class OrdersRepositoryImpl implements OrdersRepository {
       return response;
     });
   }
-  
+
   @override
-  Future<Either<AppException, ReviewResponse>> rateTask(String token, String langCode, String taskId, String rating) async {
-   return executeTryCatchRepo(() async {
-     final response = await remoteDataSource.rateTask(token, langCode, taskId, rating);
-    return ReviewResponse.fromJson(response);
-   });
+  Future<Either<AppException, ReviewResponse>> rateTask(
+    String token,
+    String langCode,
+    String taskId,
+    String rating,
+  ) async {
+    return executeTryCatchRepo(() async {
+      final response = await remoteDataSource.rateTask(
+        token,
+        langCode,
+        taskId,
+        rating,
+      );
+      return ReviewResponse.fromJson(response);
+    });
+  }
+
+  @override
+  Future<Either<AppException, TrackingResponse>> getTrackingTask(
+    String token,
+    String langCode,
+    int taskId,
+  ) {
+    return executeTryCatchRepo(() async {
+      final response = await remoteDataSource.getTrackingTask(
+        token,
+        langCode,
+        taskId,
+      );
+      return TrackingResponse.fromJson(response);
+    });
   }
 }
