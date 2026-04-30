@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
-import 'package:hulul/features/main/data/models/master_response.dart';
+import 'package:hulul/features/main/data/models/services_response.dart';
 import 'package:hulul/features/main/presentation/widgets/menu_item.dart';
 
 class MenuBottomSheet extends StatelessWidget {
@@ -11,7 +11,7 @@ class MenuBottomSheet extends StatelessWidget {
     required this.services,
   });
   final String title;
-  final List<Service> services;
+  final List<ServiceModel> services;
 
   @override
   Widget build(BuildContext context) {

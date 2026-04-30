@@ -1,6 +1,6 @@
 part of 'home_cubit.dart';
 
-enum HomeStatus { initial, loading, success, failure, getMasterData }
+enum HomeStatus { initial, loading, success, failure }
 
 class HomeState {
   final HomeStatus status;
@@ -9,7 +9,7 @@ class HomeState {
   final UserModel? userProfile;
   final TaskItem? activeTask;
   final String message;
-  final MasterData? masterData;
+  final List<ServiceModel> services;
 
   const HomeState({
     this.status = HomeStatus.initial,
@@ -18,7 +18,7 @@ class HomeState {
     this.userProfile,
     this.activeTask,
     this.message = '',
-    this.masterData,
+    this.services = const [],
   });
 
   HomeState copyWith({
@@ -28,7 +28,7 @@ class HomeState {
     UserModel? userProfile,
     TaskItem? activeTask,
     String? message,
-    MasterData? masterData,
+    List<ServiceModel>? services,
   }) {
     return HomeState(
       status: status ?? this.status,
@@ -37,13 +37,13 @@ class HomeState {
       userProfile: userProfile ?? this.userProfile,
       activeTask: activeTask ?? this.activeTask,
       message: message ?? this.message,
-      masterData: masterData ?? this.masterData,
+      services: services ?? this.services,
     );
   }
 
   @override
   String toString() {
-    return 'HomeState(status: $status, completeOrders: $completeOrders, sliders: $sliders, userProfile: $userProfile, activeTask: $activeTask, message: $message, masterData: $masterData)';
+    return 'HomeState(status: $status, completeOrders: $completeOrders, sliders: $sliders, userProfile: $userProfile, activeTask: $activeTask, message: $message, services: $services)';
   }
 }
 
@@ -52,5 +52,4 @@ extension HomeStateX on HomeState {
   bool get isLoading => status == HomeStatus.loading;
   bool get isSuccess => status == HomeStatus.success;
   bool get isFailure => status == HomeStatus.failure;
-  bool get isGetMasterData => status == HomeStatus.getMasterData;
 }

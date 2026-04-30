@@ -57,6 +57,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get calendar => 'المواعيد';
 
   @override
+  String get camera => 'الكاميرا';
+
+  @override
+  String get chooseImageSource => 'اختر مصدر الصور';
+
+  @override
+  String get gallery => 'المعرض';
+
+  @override
   String get callCenter => 'خدمة العملاء';
 
   @override
@@ -630,4 +639,145 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get yourPassword => 'كلمة المرور';
+
+  @override
+  String get buildingData => 'بيانات العقار';
+
+  @override
+  String get buildingName => 'اسم المبنى';
+
+  @override
+  String get buildingType => 'نوع المبنى';
+
+  @override
+  String get cityDistrict => 'المدينة / الحي';
+
+  @override
+  String get address => 'العنوان';
+
+  @override
+  String get complaints => 'الشكاوى';
+
+  @override
+  String get noComplaints => 'لا توجد شكاوى حتى الآن';
+
+  @override
+  String get createComplaint => 'إنشاء شكوى جديدة';
+
+  @override
+  String get subject => 'العنوان';
+
+  @override
+  String get description => 'الوصف';
+
+  @override
+  String get ticketNumber => 'رقم التذكرة';
+
+  @override
+  String get priority => 'الأولوية';
+
+  @override
+  String get submit => 'إرسال';
+
+  @override
+  String get reply => 'رد';
+
+  @override
+  String get low => 'منخفض';
+
+  @override
+  String get medium => 'متوسط';
+
+  @override
+  String get high => 'عالي';
+
+  @override
+  String get general => 'عام';
+
+  @override
+  String get service => 'خدمة';
+
+  @override
+  String get rating => 'التقييم';
+
+  @override
+  String get selectAttachment => 'اختر مرفق';
+
+  @override
+  String get complaintCreated => 'تم إنشاء الشكوى بنجاح';
+
+  @override
+  String get replySent => 'تم إرسال الرد بنجاح';
+
+  @override
+  String get adminResponse => 'رد الإدارة';
+
+  @override
+  String get complaintDetails => 'تفاصيل الشكوى';
+
+  @override
+  String get urgent => 'عاجل';
+
+  @override
+  String get signatureAdded => 'تم إضافة التوقيع';
+
+  @override
+  String get deleteSignature => 'حذف التوقيع';
+
+  @override
+  String get viewUndertaking => 'عرض التعهد';
+
+  @override
+  String get acceptUndertaking => 'قبول التعهد';
+
+  @override
+  String get rejectUndertaking => 'رفض التعهد';
+
+  @override
+  String get pleaseSignFirst => 'يرجى التوقيع أولاً';
+
+  @override
+  String get confirmAcceptance => 'تأكيد القبول';
+
+  @override
+  String get confirmRejection => 'تأكيد الرفض';
+
+  @override
+  String get rejectionReason => 'سبب الرفض';
+
+  @override
+  String get writeRejectionReason => 'اكتب سبب رفض التعهد...';
+
+  @override
+  String get signatureAddedSuccessfully => 'تم إضافة التوقيع بنجاح';
+
+  @override
+  String get errorAddingSignature => 'حدث خطأ أثناء إضافة التوقيع';
+
+  @override
+  String get tapToSignHint => 'اضغط على المكان المراد التوقيع فيه';
+
+  @override
+  String get addYourSignature => 'أضف توقيعك';
+
+  @override
+  String get drawYourSignature => 'ارسم توقيعك في المساحة أدناه';
+
+  @override
+  String get clear => 'مسح';
+
+  @override
+  String get saveSignature => 'حفظ التوقيع';
+
+  @override
+  String get undertakingAccepted => 'تم القبول';
+
+  @override
+  String get undertakingRejected => 'تم الرفض';
+
+  @override
+  String get undertakingPending => 'قيد الانتظار';
+
+  @override
+  String get undertakingCompleted => 'مكتمل';
 }

@@ -35,7 +35,7 @@ class RoundedWithCustomCursor extends StatelessWidget {
     final generalCubit = context.read<GeneralCubit>();
 
     return BlocListener<VerifyCubit, VerifyState>(
-      listener: (context, state) {
+      listener: (context, state) async {
         if (state.isSuccess) {
           CustomToast.showSuccess(state.message);
 
@@ -43,6 +43,10 @@ class RoundedWithCustomCursor extends StatelessWidget {
             AppRoutes.successVerify,
             arguments: context.read<VerifyCubit>(),
           );
+        }
+        if (state.isLoginSuccess) {
+          await generalCubit.saveLoginToken(state.token!);
+          context.pushNamedAndRemoveAll(AppRoutes.main);
         }
         if (state.isError) {
           CustomToast.showFailure(state.message);
@@ -74,9 +78,15 @@ class RoundedWithCustomCursor extends StatelessWidget {
                     hapticFeedbackType: HapticFeedbackType.lightImpact,
                     onCompleted: (pin) {
                       if (cubit.formKey.currentState!.validate()) {
-                        cubit.verifyCode(
-                          generalCubit.currentLocale.languageCode,
-                        );
+                        if (state.isFromLogin) {
+                          cubit.verifyAfterLogin(
+                            generalCubit.currentLocale.languageCode,
+                          );
+                        } else {
+                          cubit.verifyCode(
+                            generalCubit.currentLocale.languageCode,
+                          );
+                        }
                       }
                     },
                     onChanged: (value) {
@@ -125,14 +135,28 @@ class RoundedWithCustomCursor extends StatelessWidget {
               style: AppTextStyles.fontNotoSans10GreyExtraLight,
             ),
             SizedBox(height: 100.h),
-            CustomButton(
-              gradientColors: AppColors.orangeGradient,
-              text: AppStrings.instance.verificationTitle,
-              isActive: true, // Add logic as needed
-              onPressed: () {
-                if (cubit.formKey.currentState!.validate()) {
-                  cubit.verifyCode(generalCubit.currentLocale.languageCode);
-                }
+            BlocBuilder<VerifyCubit, VerifyState>(
+              builder: (context, state) {
+                print(state.isFromLogin);
+
+                return CustomButton(
+                  gradientColors: AppColors.orangeGradient,
+                  text: AppStrings.instance.verificationTitle,
+                  isActive: true, // Add logic as needed
+                  onPressed: () {
+                    if (cubit.formKey.currentState!.validate()) {
+                      if (state.isFromLogin) {
+                        cubit.verifyAfterLogin(
+                          generalCubit.currentLocale.languageCode,
+                        );
+                      } else {
+                        cubit.verifyCode(
+                          generalCubit.currentLocale.languageCode,
+                        );
+                      }
+                    }
+                  },
+                );
               },
             ),
           ],

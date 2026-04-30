@@ -57,6 +57,11 @@ abstract class AuthRemoteDataSource {
     String token,
     String langCode,
   );
+  Future<Map<String, dynamic>> verifyAfterLogin(
+    String nationalId,
+    String code,
+    String langCode,
+  );
 }
 
 @Injectable(as: AuthRemoteDataSource)
@@ -282,6 +287,23 @@ class AuthRemoteDataSourceImpl extends AuthRemoteDataSource {
         {},
         headers: {"lang": langCode, "token": token},
       );
+      return jsonDecode(response.body) as Map<String, dynamic>;
+    });
+  }
+
+  @override
+  Future<Map<String, dynamic>> verifyAfterLogin(
+    String nationalId,
+    String code,
+    String langCode,
+  ) {
+    return executeTryCatchData(() async {
+      final response = await networkServices.post(
+        ApiConstants.verityAfterLoginEndpoint,
+        {"national_id": nationalId, "otp": code},
+        headers: {"lang": langCode},
+      );
+
       return jsonDecode(response.body) as Map<String, dynamic>;
     });
   }

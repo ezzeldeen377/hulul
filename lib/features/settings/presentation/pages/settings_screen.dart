@@ -134,6 +134,15 @@ class SettingsScreen extends StatelessWidget {
                   },
                 ),
                 Divider(color: AppColors.lightGrey, thickness: 1),
+                _buildSettingItem(
+                  icon: AppIcons.danger,
+                  backgroundColor: Colors.red.withOpacity(0.1),
+                  title: AppStrings.instance.complaints,
+                  onTap: () {
+                    context.pushNamed(AppRoutes.complaintsList);
+                  },
+                ),
+                Divider(color: AppColors.lightGrey, thickness: 1),
 
                 // _buildSettingItem(
                 //   icon: AppIcons.danger,

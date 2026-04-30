@@ -15,13 +15,14 @@ import 'package:hulul/core/routes/app_routes.dart';
 import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
 import 'package:hulul/core/utils/common_build_widgets.dart';
-import 'package:hulul/features/main/data/models/master_response.dart';
+import 'package:hulul/features/main/data/models/services_response.dart';
 import 'package:hulul/features/main/presentation/bloc/home/home_cubit.dart';
 import 'package:hulul/features/main/presentation/widgets/feature_slider.dart';
 import 'package:hulul/features/main/presentation/widgets/home_alert.dart';
 import 'package:hulul/features/main/presentation/widgets/menu_bottom_sheet.dart';
 import 'package:hulul/features/main/presentation/widgets/menu_item.dart';
 import 'package:hulul/features/main/presentation/widgets/service_home_item.dart';
+import 'package:hulul/core/widgets/custom_app_bar.dart';
 import 'package:hulul/features/orders/presentation/cubits/orders/orders_state.dart';
 import 'package:hulul/features/orders/presentation/widgets/finish_order_item.dart';
 import 'package:hulul/features/notifications/presentation/cubit/notifications_cubit.dart';
@@ -51,6 +52,7 @@ class _HomeScreenState extends State<HomeScreen> {
       generalCubit.state.token!,
       generalCubit.currentLocale.languageCode,
     );
+    homeCubit.getServices(generalCubit.currentLocale.languageCode);
     await generalCubit.getTasks(
       generalCubit.state.token!,
       generalCubit.currentLocale.languageCode,
@@ -73,6 +75,9 @@ class _HomeScreenState extends State<HomeScreen> {
       final generalCubit = context.read<GeneralCubit>();
       context.read<NotificationsCubit>().getUnreadCount(
         generalCubit.state.token!,
+        generalCubit.currentLocale.languageCode,
+      );
+      context.read<HomeCubit>().getServices(
         generalCubit.currentLocale.languageCode,
       );
     });
@@ -120,7 +125,8 @@ class _HomeScreenState extends State<HomeScreen> {
                               child: HomeAlert(
                                 alert: alert,
                                 isVisible: true,
-                                onClose: () => generalCubit.removeAlertAt(index),
+                                onClose:
+                                    () => generalCubit.removeAlertAt(index),
                               ),
                             ),
                           ),
@@ -156,73 +162,7 @@ class _HomeScreenState extends State<HomeScreen> {
             Expanded(
               child: Scaffold(
                 backgroundColor: AppColors.white,
-                appBar: AppBar(
-                  centerTitle: false,
-                  actionsPadding: EdgeInsets.symmetric(horizontal: 12.w),
-                  backgroundColor: AppColors.white,
-                  surfaceTintColor: AppColors.white,
-                  leading: InkWell(
-                    onTap: () => context.pushNamed(AppRoutes.settings),
-                    child: Container(
-                      width: 40.w,
-                      height: 40.w,
-                      margin: EdgeInsets.all(2.r),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        image: DecorationImage(
-                          image:
-                              generalCubit.state.user?.profilePhoto == null
-                                  ? AssetImage(AppImages.defaultProfilePicture)
-                                  : CachedNetworkImageProvider(
-                                    generalCubit.state.user!.profilePhoto!,
-                                  ),
-                          fit: BoxFit.fill,
-                        ),
-                        border: Border.all(
-                          color: AppColors.primaryOrange,
-                          width: 2.w,
-                        ),
-                      ),
-                    ),
-                  ),
-                  title: BlocBuilder<GeneralCubit, GeneralState>(
-                    builder: (context, state) {
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            AppStrings.instance.goodMorning,
-                            style: AppTextStyles.fontCairo14GreyRegular,
-                          ),
-                          Text(
-                            state.user?.name ?? '',
-                            style: AppTextStyles.fontCairo14DarkBlackMedium,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-                  actions: [
-                    BlocBuilder<NotificationsCubit, NotificationsState>(
-                      builder: (context, state) {
-                        return InkWell(
-                          onTap:
-                              () => context.pushNamed(AppRoutes.notifications),
-                          child: Badge.count(
-                            alignment: AlignmentDirectional.topEnd,
-                            textColor: AppColors.white,
-                            isLabelVisible: state.unreadCount > 0,
-                            count: state.unreadCount,
-                            backgroundColor: AppColors.primaryOrange,
-                            child: SvgPicture.asset(AppIcons.notification),
-                          ),
-                        );
-                      },
-                    ),
-                  ],
-                ),
+                appBar: CustomAppBar.homeAppBar(context),
                 body: RefreshIndicator(
                   onRefresh: _onRefresh,
                   color: AppColors.gradientOrangeDark,
@@ -246,12 +186,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               SizedBox(height: 15.h),
                               BlocBuilder<HomeCubit, HomeState>(
                                 builder: (context, state) {
-                                  final cleanServices =
-                                      state.masterData?.cleanServices ?? [];
-                                  final maintainServices =
-                                      state.masterData?.maintainServices ?? [];
-                                  final otherServices =
-                                      state.masterData?.otherServices ?? [];
+                                  final services = state.services;
 
                                   return Skeletonizer(
                                     enabled: state.isLoading,
@@ -271,52 +206,31 @@ class _HomeScreenState extends State<HomeScreen> {
                                                 3,
                                                 (index) => ServiceHomeItem(
                                                   index: index,
-                                                  service: Service(
+                                                  service: ServiceModel(
                                                     id: index,
-                                                    name: 'Service Name',
+                                                    nameAr: 'Service Name',
+                                                    nameEn: 'Service Name',
+                                                    isFeatured: false,
+                                                    children: [],
                                                   ),
                                                 ),
                                               )
-                                              : [
-                                                if (cleanServices.isNotEmpty)
-                                                  ServiceHomeItem(
-                                                    index: 0,
-                                                    service: Service(
-                                                      id: 7,
-                                                      name:
-                                                          AppStrings
-                                                              .instance
-                                                              .cleaningServices,
-                                                    ),
-                                                    sheetTitle:
-                                                        AppStrings
-                                                            .instance
-                                                            .cleaningServices,
-                                                    subServices: cleanServices,
+                                              : services.map((service) {
+                                                return ServiceHomeItem(
+                                                  index: services.indexOf(
+                                                    service,
                                                   ),
-                                                if (maintainServices.isNotEmpty)
-                                                  ServiceHomeItem(
-                                                    index: 1,
-                                                    service: Service(
-                                                      id: 2,
-                                                      name:
-                                                          AppStrings
-                                                              .instance
-                                                              .maintenanceServices,
-                                                    ), // id 2 plumbing/maint icon
-                                                    sheetTitle:
-                                                        AppStrings
-                                                            .instance
-                                                            .maintenanceServices, // Use appropriate string for Maint
-                                                    subServices:
-                                                        maintainServices,
-                                                  ),
-                                                if (otherServices.isNotEmpty)
-                                                  ServiceHomeItem(
-                                                    index: 2,
-                                                    service: otherServices.first,
-                                                  ),
-                                              ],
+                                                  service: service,
+                                                  sheetTitle:
+                                                      generalCubit
+                                                                  .currentLocale
+                                                                  .languageCode ==
+                                                              'ar'
+                                                          ? service.nameAr
+                                                          : service.nameEn,
+                                                  subServices: service.children,
+                                                );
+                                              }).toList(),
                                     ),
                                   );
                                 },
@@ -426,74 +340,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
               ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildServiceItem(
-    List<Service> services,
-    Service service,
-    String iconPath,
-    Color color,
-    int index,
-  ) {
-    return InkWell(
-      onTap: () {
-        if (index == 5) {
-          showCustomBottomSheet(
-            context: context,
-            child: BlocProvider.value(
-              value: context.read<HomeCubit>(),
-              child: MenuBottomSheet(
-                title: AppStrings.instance.more,
-                services: services,
-              ),
-            ),
-          );
-        } else {
-          context.pushNamed(
-            AppRoutes.requestServices,
-            arguments: {
-              "services": services,
-              "service": service,
-              "start":
-                  context.read<HomeCubit>().state.masterData?.workStartTime ??
-                  "08:00",
-              "end":
-                  context.read<HomeCubit>().state.masterData?.workEndTime ??
-                  "08:00",
-            },
-          );
-        }
-      },
-      child: Container(
-        width: 105.w,
-        height: 100.h,
-        decoration: BoxDecoration(
-          color: color,
-          borderRadius: BorderRadius.circular(12.r),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.05),
-              blurRadius: 10,
-              offset: Offset(0, 2),
-            ),
-          ],
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SvgPicture.asset(iconPath, width: 42.w, height: 42.w),
-            SizedBox(height: 14.h),
-            Text(
-              service.name,
-              style: AppTextStyles.fontCairo14GreyMedium,
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
             ),
           ],
         ),

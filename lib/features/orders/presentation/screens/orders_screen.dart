@@ -8,6 +8,7 @@ import 'package:hulul/core/theme/app_text_styles.dart';
 import 'package:hulul/features/orders/presentation/cubits/orders/orders_cubit.dart';
 import 'package:hulul/features/orders/presentation/cubits/orders/orders_state.dart';
 import 'package:hulul/features/orders/presentation/widgets/order_details/orders_custom_tab_bar.dart';
+import 'package:hulul/core/widgets/custom_app_bar.dart';
 import 'package:hulul/features/orders/presentation/widgets/finish_orders_list.dart';
 import 'package:hulul/features/orders/presentation/widgets/not_start_orders_list.dart';
 import 'package:hulul/features/orders/presentation/widgets/waiting_orders_list.dart';
@@ -24,35 +25,35 @@ class _OrdersScreenState extends State<OrdersScreen>
   late TabController _tabController;
 
   @override
-void initState() {
-  super.initState();
-  _tabController = TabController(length: 3, vsync: this);
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 3, vsync: this);
 
-  final ordersCubit = context.read<OrdersCubit>();
-  final generalCubit = context.read<GeneralCubit>();
+    final ordersCubit = context.read<OrdersCubit>();
+    final generalCubit = context.read<GeneralCubit>();
 
-  final token = generalCubit.state.token!;
-  final lang = generalCubit.currentLocale.languageCode;
+    final token = generalCubit.state.token!;
+    final lang = generalCubit.currentLocale.languageCode;
 
-  // Fetch for first tab
-  ordersCubit.getPendingOrders(token, lang,SortType.dec.name);
+    // Fetch for first tab
+    ordersCubit.getPendingOrders(token, lang, SortType.dec.name);
 
-  _tabController.addListener(() {
-    if (_tabController.indexIsChanging) return;
+    _tabController.addListener(() {
+      if (_tabController.indexIsChanging) return;
 
-    final index = _tabController.index;
+      final index = _tabController.index;
 
-    if (index == 0) {
-      ordersCubit.getPendingOrders(token, lang,SortType.dec.name);
-    } else if (index == 1) {
-      ordersCubit.getWaitingOrders(token, lang,SortType.dec.name);
-    } else if (index == 2) {
-      ordersCubit.getCompleteOrders(token, lang,SortType.dec.name);
-    }
+      if (index == 0) {
+        ordersCubit.getPendingOrders(token, lang, SortType.dec.name);
+      } else if (index == 1) {
+        ordersCubit.getWaitingOrders(token, lang, SortType.dec.name);
+      } else if (index == 2) {
+        ordersCubit.getCompleteOrders(token, lang, SortType.dec.name);
+      }
 
-    setState(() {});
-  });
-}
+      setState(() {});
+    });
+  }
 
   @override
   void dispose() {
@@ -64,11 +65,9 @@ void initState() {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-       appBar: AppBar(
-        backgroundColor: AppColors.white,
-        surfaceTintColor: AppColors.white,
-        title: Text(AppStrings.instance.orders, style: AppTextStyles.fontCairo22BlackMedium),
-        centerTitle: true,
+      appBar: CustomAppBar.homeAppBar(
+        context,
+        title: AppStrings.instance.orders,
       ),
       body: Column(
         children: [

@@ -5,6 +5,7 @@ import 'package:hulul/core/helper/extensions.dart';
 import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/constants/app_strings.dart';
 import 'package:hulul/core/config/global_cubit/general_cubit.dart';
+import 'package:hulul/core/utils/custom_toast.dart';
 import 'package:hulul/features/settings/presentation/cubit/payments/payments_cubit.dart';
 import 'package:hulul/features/settings/presentation/cubit/payments/payments_state.dart';
 
@@ -17,8 +18,8 @@ class PaymentWebViewScreen extends StatelessWidget {
     return BlocConsumer<PaymentsCubit, PaymentsState>(
       listener: (context, state) {
         if (state.isPaymentError && state.errorMessage != null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.errorMessage!)),
+          CustomToast.showFailure(
+            state.errorMessage ?? AppStrings.instance.tryAgain,
           );
         }
       },

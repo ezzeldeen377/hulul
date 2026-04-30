@@ -31,12 +31,24 @@ class LoginScreen extends StatelessWidget {
           context.showLoading();
         }
 
-        if (state.isSuccess || state.isError) {
+        if (state.isSuccess || state.isError || state.isRequiresOtp) {
           context.hideLoading();
 
           if (state.isSuccess) {
             await generalCubit.saveLoginToken(state.token!);
             context.pushNamedAndRemoveAll(AppRoutes.main);
+          }
+
+          if (state.isRequiresOtp) {
+            context.pushNamed(
+              AppRoutes.verify,
+              arguments: {
+                'nationalId': state.nationalId!,
+                'isFromActive': false,
+                'isFromLogin': true,
+                'rememberMe': state.rememberMe,
+              },
+            );
           }
 
           if (state.isError) {

@@ -9,6 +9,7 @@ import 'package:hulul/core/constants/app_strings.dart';
 import 'package:hulul/core/helper/navigator.dart';
 import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
+import 'package:hulul/core/widgets/custom_app_bar.dart';
 import 'package:hulul/features/settings/presentation/cubit/payments/payments_cubit.dart';
 import 'package:hulul/features/settings/presentation/cubit/payments/payments_state.dart';
 import 'package:hulul/features/settings/presentation/widgets/payments/payment_item.dart';
@@ -23,13 +24,9 @@ class PaymentsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.white,
 
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        title: Text(
-          AppStrings.instance.payment,
-          style: AppTextStyles.fontCairo22BlackMedium,
-        ),
-        centerTitle: true,
+      appBar: CustomAppBar.homeAppBar(
+        context,
+        title: AppStrings.instance.payment,
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 10.w),

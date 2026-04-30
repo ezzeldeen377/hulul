@@ -100,7 +100,7 @@ class _FinishOrderItemState extends State<FinishOrderItem> {
                                   ),
                                   SizedBox(width: 10.w),
                                   Text(
-                                    "${AppStrings.instance.employee} :${taskItem.users.firstOrNull?.name ?? ''}",
+                                    "${AppStrings.instance.employee} :${taskItem.users.firstOrNull?.name ?? AppStrings.instance.noEmployee}",
                                     style:
                                         AppTextStyles.fontCairo10DarkBlueMedium,
                                   ),
@@ -118,32 +118,33 @@ class _FinishOrderItemState extends State<FinishOrderItem> {
                                   ),
                                   SizedBox(width: 10.w),
                                   Text(
-                                    "${AppStrings.instance.phoneNumber} : ${taskItem.users.firstOrNull?.phone ?? ''} ",
+                                    "${AppStrings.instance.phoneNumber} : ${taskItem.users.firstOrNull?.phone ?? AppStrings.instance.noEmployee} ",
                                     style:
                                         AppTextStyles.fontCairo10DarkBlueMedium,
                                   ),
                                   SizedBox(width: 5.w),
-                                  GestureDetector(
-                                    onTap: () {
-                                      Clipboard.setData(
-                                        ClipboardData(
-                                          text:
-                                              taskItem
-                                                  .users
-                                                  .firstOrNull
-                                                  ?.phone ??
-                                              "",
-                                        ),
-                                      );
-                                      CustomToast.showSuccess(
-                                        AppStrings.instance.numberCopied,
-                                      );
-                                    },
-                                    child: const Icon(
-                                      Icons.copy,
-                                      color: AppColors.lightBlue,
+                                  if (taskItem.users.firstOrNull?.phone != null)
+                                    GestureDetector(
+                                      onTap: () {
+                                        Clipboard.setData(
+                                          ClipboardData(
+                                            text:
+                                                taskItem
+                                                    .users
+                                                    .firstOrNull
+                                                    ?.phone ??
+                                                "",
+                                          ),
+                                        );
+                                        CustomToast.showSuccess(
+                                          AppStrings.instance.numberCopied,
+                                        );
+                                      },
+                                      child: const Icon(
+                                        Icons.copy,
+                                        color: AppColors.lightBlue,
+                                      ),
                                     ),
-                                  ),
                                 ],
                               ),
                             ],

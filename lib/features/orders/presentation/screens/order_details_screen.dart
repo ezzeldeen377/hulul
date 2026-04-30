@@ -1,33 +1,39 @@
-import 'dart:convert';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hulul/core/constants/app_icons.dart';
 import 'package:hulul/core/constants/app_images.dart';
 import 'package:hulul/core/constants/app_strings.dart';
+import 'package:hulul/core/di/di.dart';
 import 'package:hulul/core/helper/navigator.dart';
 import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
-import 'package:hulul/core/utils/custom_toast.dart';
 import 'package:hulul/core/widgets/view_full_image.dart';
 import 'package:hulul/features/main/presentation/widgets/star_rating_show.dart';
-import 'package:hulul/features/orders/data/models/contract_model.dart';
-import 'package:hulul/features/orders/data/models/task_item_model.dart';
 import 'package:hulul/features/orders/data/models/tasks_response.dart';
 import 'package:hulul/features/orders/presentation/widgets/order_details/resources_contract_item.dart';
-import 'package:hulul/features/settings/data/models/undertaking_response.dart';
+import 'package:hulul/features/orders/presentation/widgets/order_details/task_info_sections.dart';
+import 'package:hulul/features/settings/presentation/cubit/contracts/contracts_cubit.dart';
 
-class OrderDetailsScreen extends StatelessWidget {
+class OrderDetailsScreen extends StatefulWidget {
   const OrderDetailsScreen({
     super.key,
     required this.taskItem,
     this.isFinish = false,
   });
+
   final TaskItem taskItem;
   final bool? isFinish;
+
+  @override
+  State<OrderDetailsScreen> createState() => _OrderDetailsScreenState();
+}
+
+class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
+  int? _selectedUndertakingId;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -36,7 +42,7 @@ class OrderDetailsScreen extends StatelessWidget {
         child: Column(
           children: [
             SizedBox(height: 40.h),
-            // Header with percentage and edit button
+            // Header
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
               child: Row(
@@ -52,7 +58,10 @@ class OrderDetailsScreen extends StatelessWidget {
                         shape: BoxShape.circle,
                         border: Border.all(color: AppColors.white, width: 1),
                       ),
-                      child: Icon(Icons.arrow_back_ios, color: AppColors.white),
+                      child: const Icon(
+                        Icons.arrow_back_ios,
+                        color: AppColors.white,
+                      ),
                     ),
                   ),
                   SizedBox(width: 10.w),
@@ -74,249 +83,216 @@ class OrderDetailsScreen extends StatelessWidget {
                     topRight: Radius.circular(50.r),
                   ),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      taskItem.type.name,
-                      style: AppTextStyles.fontCairo22DarkBlueBold,
-                    ),
-                    SizedBox(height: 14.h),
-                    Row(
-                      children: [
-                        SvgPicture.asset(AppIcons.person),
-                        SizedBox(width: 10.w),
-                        Text(
-                          "${AppStrings.instance.employee} :${taskItem.users.firstOrNull?.name ?? AppStrings.instance.noEmployee}",
-                          style: AppTextStyles.fontCairo14DarkBlueMedium,
+                child: SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      TaskHeaderSection(taskItem: widget.taskItem),
+                      SizedBox(height: 16.h),
+                      EmployeeInfoSection(taskItem: widget.taskItem),
+                      BuildingInfoSection(building: widget.taskItem.building),
+                      if (widget.taskItem.attachmentsBefore.isNotEmpty) ...[
+                        Row(
+                          children: [
+                            SvgPicture.asset(AppIcons.imageIcon),
+                            SizedBox(width: 10.w),
+                            Text(
+                              AppStrings.instance.imageBefore,
+                              style: AppTextStyles.fontCairo14DarkBlueMedium,
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                    SizedBox(height: 14.h),
-                    Row(
-                      children: [
-                        SvgPicture.asset(
-                          AppIcons.phoneColored,
-                          width: 16.w,
-                          height: 16.h,
-                        ),
-                        SizedBox(width: 10.w),
-                        Text(
-                          "${AppStrings.instance.phoneNumber} : ${taskItem.users.firstOrNull?.phone ?? AppStrings.instance.noEmployee}",
-                          style: AppTextStyles.fontCairo14DarkBlueMedium,
-                        ),
-                        SizedBox(width: 5.w),
-                        GestureDetector(
-                          onTap: () {
-                            // Copy phone number to clipboard
-
-                            if (taskItem.users.firstOrNull?.phone != null) {
-                              Clipboard.setData(
-                                ClipboardData(
-                                  text: taskItem.users.firstOrNull!.phone!,
-                                ),
-                              );
-                              CustomToast.showSuccess(
-                                AppStrings.instance.numberCopied,
-                              );
-                            } else {
-                              CustomToast.showFailure(
-                                AppStrings.instance.noEmployee,
-                              );
-                            }
-                          },
-                          child: Icon(Icons.copy, color: Color(0xff3B6066)),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 10.h),
-                    if (taskItem.attachmentsBefore.isNotEmpty)
-                      Column(
-                        children: [
-                          Row(
-                            children: [
-                              SvgPicture.asset(AppIcons.imageIcon),
-                              SizedBox(width: 10.w),
-                              Text(
-                                AppStrings.instance.imageBefore,
-                                style: AppTextStyles.fontCairo14DarkBlueMedium,
-                              ),
-                            ],
-                          ),
-                          SizedBox(height: 14.h),
-                          SizedBox(
-                            height: 80.h,
-                            child: ListView.separated(
-                              scrollDirection: Axis.horizontal,
-                              itemCount: taskItem.attachmentsBefore.length,
-                              separatorBuilder:
-                                  (context, index) => SizedBox(width: 10.w),
-                              itemBuilder:
-                                  (context, index) => GestureDetector(
+                        SizedBox(height: 14.h),
+                        SizedBox(
+                          height: 80.h,
+                          child: ListView.separated(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: widget.taskItem.attachmentsBefore.length,
+                            separatorBuilder:
+                                (context, index) => SizedBox(width: 10.w),
+                            itemBuilder:
+                                (context, index) => Hero(
+                                  tag: "image$index",
+                                  child: GestureDetector(
                                     onTap: () {
                                       context.push(
                                         ViewFullImage(
                                           imageUrl:
-                                              taskItem
+                                              widget
+                                                  .taskItem
                                                   .attachmentsBefore[index]
                                                   .fileUrl!,
                                           tag: "image$index",
                                         ),
                                       );
                                     },
-                                    child: Hero(
-                                      tag: "image$index",
-                                      child: Container(
-                                        width: 60.w,
-                                        height: 75.h,
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(
-                                            10.r,
-                                          ),
-                                          image: DecorationImage(
-                                            image:
-                                                taskItem
-                                                            .attachmentsBefore[index]
-                                                            .fileUrl !=
-                                                        null
-                                                    ? CachedNetworkImageProvider(
-                                                      taskItem
+                                    child: Container(
+                                      width: 60.w,
+                                      height: 75.h,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(
+                                          10.r,
+                                        ),
+                                        image: DecorationImage(
+                                          image:
+                                              widget
+                                                          .taskItem
                                                           .attachmentsBefore[index]
-                                                          .fileUrl!,
-                                                    )
-                                                    : const AssetImage(
-                                                          AppImages.placeholder,
-                                                        )
-                                                        as ImageProvider,
-                                            fit: BoxFit.cover,
-                                          ),
+                                                          .fileUrl !=
+                                                      null
+                                                  ? CachedNetworkImageProvider(
+                                                    widget
+                                                        .taskItem
+                                                        .attachmentsBefore[index]
+                                                        .fileUrl!,
+                                                  )
+                                                  : const AssetImage(
+                                                        AppImages.placeholder,
+                                                      )
+                                                      as ImageProvider,
+                                          fit: BoxFit.cover,
                                         ),
                                       ),
                                     ),
                                   ),
+                                ),
+                          ),
+                        ),
+                        SizedBox(height: 16.h),
+                      ],
+                      if (widget.isFinish! &&
+                          widget.taskItem.attachmentsAfter.isNotEmpty) ...[
+                        Row(
+                          children: [
+                            SvgPicture.asset(AppIcons.imageIcon),
+                            SizedBox(width: 10.w),
+                            Text(
+                              AppStrings.instance.imageAfter,
+                              style: AppTextStyles.fontCairo14DarkBlueMedium,
                             ),
-                          ),
-                        ],
-                      ),
-
-                    if (isFinish! && taskItem.attachmentsAfter.isNotEmpty)
-                      Column(
-                        children: [
-                          SizedBox(height: 10.h),
-
-                          Row(
-                            children: [
-                              SvgPicture.asset(AppIcons.imageIcon),
-                              SizedBox(width: 10.w),
-                              Text(
-                                AppStrings.instance.imageAfter,
-                                style: AppTextStyles.fontCairo14DarkBlueMedium,
-                              ),
-                            ],
-                          ),
-                          SizedBox(height: 14.h),
-                          SizedBox(
-                            height: 80.h,
-                            child: ListView.separated(
-                              scrollDirection: Axis.horizontal,
-                              itemCount: taskItem.attachmentsAfter.length,
-                              separatorBuilder:
-                                  (context, index) => SizedBox(width: 10.w),
-                              itemBuilder:
-                                  (context, index) => GestureDetector(
+                          ],
+                        ),
+                        SizedBox(height: 14.h),
+                        SizedBox(
+                          height: 80.h,
+                          child: ListView.separated(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: widget.taskItem.attachmentsAfter.length,
+                            separatorBuilder:
+                                (context, index) => SizedBox(width: 10.w),
+                            itemBuilder:
+                                (context, index) => Hero(
+                                  tag: "imageAfter$index",
+                                  child: GestureDetector(
                                     onTap: () {
                                       context.push(
                                         ViewFullImage(
                                           imageUrl:
-                                              taskItem
+                                              widget
+                                                  .taskItem
                                                   .attachmentsAfter[index]
                                                   .fileUrl!,
                                           tag: "imageAfter$index",
                                         ),
                                       );
                                     },
-                                    child: Hero(
-                                      tag: "imageAfter$index",
-                                      child: Container(
-                                        width: 60.w,
-                                        height: 75.h,
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(
-                                            10.r,
-                                          ),
-                                          image: DecorationImage(
-                                            image:
-                                                taskItem
-                                                            .attachmentsAfter[index]
-                                                            .fileUrl !=
-                                                        null
-                                                    ? CachedNetworkImageProvider(
-                                                      taskItem
+                                    child: Container(
+                                      width: 60.w,
+                                      height: 75.h,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(
+                                          10.r,
+                                        ),
+                                        image: DecorationImage(
+                                          image:
+                                              widget
+                                                          .taskItem
                                                           .attachmentsAfter[index]
-                                                          .fileUrl!,
-                                                    )
-                                                    : const AssetImage(
-                                                          AppImages.placeholder,
-                                                        )
-                                                        as ImageProvider,
-                                            fit: BoxFit.cover,
-                                          ),
+                                                          .fileUrl !=
+                                                      null
+                                                  ? CachedNetworkImageProvider(
+                                                    widget
+                                                        .taskItem
+                                                        .attachmentsAfter[index]
+                                                        .fileUrl!,
+                                                  )
+                                                  : const AssetImage(
+                                                        AppImages.placeholder,
+                                                      )
+                                                      as ImageProvider,
+                                          fit: BoxFit.cover,
                                         ),
                                       ),
                                     ),
                                   ),
-                            ),
+                                ),
                           ),
-                        ],
-                      ),
-                    SizedBox(height: 10.h),
-                    Divider(),
-                    SizedBox(height: 10.h),
-
-                    Text(
-                      "التعهد",
-                      style: AppTextStyles.fontCairo14DarkBlueMedium,
-                    ),
-                    SizedBox(height: 14.h),
-                    taskItem.undertakings.isEmpty ||
-                            taskItem.undertakings.first == null
-                        ? Center(
-                          child: Text(
-                            AppStrings.instance.noUndertakingsAvailable,
-                            style: AppTextStyles.fontCairo14DarkBlueMedium,
-                          ),
-                        )
-                        : ListView.builder(
-                          shrinkWrap: true,
-                          physics: NeverScrollableScrollPhysics(),
-                          itemCount: taskItem.undertakings.length,
-                          itemBuilder: (context, index) {
-                            return ResourcesContractItem(
-                              contract: taskItem.undertakings[index],
-                              isSelected: false,
-                            );
-                          },
                         ),
-                    SizedBox(height: 14.h),
-                    if (isFinish!)
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            AppStrings.instance.taskRating,
-                            style: AppTextStyles.fontCairo14DarkBlueMedium,
-                          ),
-                          SizedBox(height: 14.h),
-                          Center(
-                            child: StarRatingShow(
-                              rating: taskItem.rating,
-                              size: 36.r,
-                            ),
-                          ),
-                        ],
+                        SizedBox(height: 16.h),
+                      ],
+                      const Divider(),
+                      SizedBox(height: 10.h),
+                      Text(
+                        AppStrings.instance.underTakings,
+                        style: AppTextStyles.fontCairo14DarkBlueMedium,
                       ),
-                    SizedBox(height: 14.h),
-                  ],
+                      SizedBox(height: 14.h),
+                      widget.taskItem.undertakings.isEmpty
+                          ? Center(
+                            child: Text(
+                              AppStrings.instance.noUnderTakingsTillNow,
+                              style: AppTextStyles.fontCairo14DarkBlueMedium,
+                            ),
+                          )
+                          : ListView.builder(
+                            shrinkWrap: true,
+                            padding: EdgeInsets.zero,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemCount: widget.taskItem.undertakings.length,
+                            itemBuilder: (context, index) {
+                              final undertaking =
+                                  widget.taskItem.undertakings[index];
+                              return GestureDetector(
+                                onTap: () {
+                                  setState(() {
+                                    if (_selectedUndertakingId ==
+                                        undertaking.id) {
+                                      _selectedUndertakingId = null;
+                                    } else {
+                                      _selectedUndertakingId = undertaking.id;
+                                    }
+                                  });
+                                },
+                                child: BlocProvider(
+                                  create: (context) => getIt<ContractsCubit>(),
+                                  child: ResourcesContractItem(
+                                    contract: undertaking.toUndertakingModel(),
+                                    isSelected:
+                                        _selectedUndertakingId ==
+                                        undertaking.id,
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                      if (widget.isFinish!) ...[
+                        SizedBox(height: 24.h),
+                        Text(
+                          AppStrings.instance.taskRating,
+                          style: AppTextStyles.fontCairo14DarkBlueMedium,
+                        ),
+                        SizedBox(height: 14.h),
+                        Center(
+                          child: StarRatingShow(
+                            rating: widget.taskItem.rating,
+                            size: 36.r,
+                          ),
+                        ),
+                      ],
+                      SizedBox(height: 30.h),
+                    ],
+                  ),
                 ),
               ),
             ),

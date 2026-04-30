@@ -42,6 +42,16 @@ import '../../features/calender/presentation/cubit/calender_cubit.dart'
     as _i359;
 import '../../features/calender/presentation/cubit/tracking/tracking_cubit.dart'
     as _i969;
+import '../../features/complaints/data/datasources/complaint_remote_data_source.dart'
+    as _i377;
+import '../../features/complaints/data/repositories/complaint_repository.dart'
+    as _i8;
+import '../../features/complaints/presentation/cubit/complaint_details_cubit.dart'
+    as _i693;
+import '../../features/complaints/presentation/cubit/complaints_cubit.dart'
+    as _i626;
+import '../../features/complaints/presentation/cubit/create_complaint_cubit.dart'
+    as _i756;
 import '../../features/main/data/datasources/main_data_source.dart' as _i594;
 import '../../features/main/data/repositories/main_repository.dart' as _i1027;
 import '../../features/main/data/repositories/offer_repository.dart' as _i421;
@@ -109,6 +119,11 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i393.SettingsDataSource>(
       () => _i393.SettingsDataSourceImpl(gh<_i642.NetworkServices>()),
+    );
+    gh.factory<_i377.ComplaintRemoteDataSource>(
+      () => _i377.ComplaintRemoteDataSourceImpl(
+        networkServices: gh<_i642.NetworkServices>(),
+      ),
     );
     gh.factory<_i594.MainDataSource>(
       () => _i594.MainDataSourceImpl(
@@ -197,6 +212,11 @@ extension GetItInjectableX on _i174.GetIt {
         remoteDataSource: gh<_i1027.OrdersRemoteDataSource>(),
       ),
     );
+    gh.factory<_i8.ComplaintRepository>(
+      () => _i8.ComplaintRepositoryImpl(
+        dataSource: gh<_i377.ComplaintRemoteDataSource>(),
+      ),
+    );
     gh.factory<_i248.HomeCubit>(
       () => _i248.HomeCubit(
         gh<_i1043.OrdersRepository>(),
@@ -244,6 +264,15 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i801.GetWaitingOrdersUsecase(
         ordersRepository: gh<_i1043.OrdersRepository>(),
       ),
+    );
+    gh.factory<_i693.ComplaintDetailsCubit>(
+      () => _i693.ComplaintDetailsCubit(gh<_i8.ComplaintRepository>()),
+    );
+    gh.factory<_i626.ComplaintsCubit>(
+      () => _i626.ComplaintsCubit(gh<_i8.ComplaintRepository>()),
+    );
+    gh.factory<_i756.CreateComplaintCubit>(
+      () => _i756.CreateComplaintCubit(gh<_i8.ComplaintRepository>()),
     );
     gh.factory<_i684.OrdersCubit>(
       () => _i684.OrdersCubit(

@@ -29,14 +29,12 @@ class HomeResponse {
 class HomeData {
   final UserModel profile;
   final List<SliderModel> sliders;
-  final MasterData master;
   final List<TaskItem> completedTasks;
   final TaskItem? activeTask;
 
   HomeData({
     required this.profile,
     required this.sliders,
-    required this.master,
     required this.completedTasks,
     this.activeTask,
   });
@@ -46,7 +44,6 @@ class HomeData {
     sliders: List<SliderModel>.from(
       json["sliders"].map((x) => SliderModel.fromJson(x)),
     ),
-    master: MasterData.fromJson(json["master"]),
     completedTasks: List<TaskItem>.from(
       json["completed_tasks"].map((x) => TaskItem.fromJson(x)),
     ),
@@ -59,7 +56,6 @@ class HomeData {
   Map<String, dynamic> toJson() => {
     "profile": profile.toJson(),
     "sliders": List<dynamic>.from(sliders.map((x) => x.toJson())),
-    "master": master.toJson(),
     "completed_tasks": List<dynamic>.from(
       completedTasks.map((x) => x.toJson()),
     ),

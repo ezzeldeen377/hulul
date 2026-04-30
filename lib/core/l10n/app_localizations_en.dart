@@ -58,6 +58,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calendar => 'Calendar';
 
   @override
+  String get camera => 'Camera';
+
+  @override
+  String get chooseImageSource => 'Choose Image Source';
+
+  @override
+  String get gallery => 'Gallery';
+
+  @override
   String get callCenter => 'Customer Service';
 
   @override
@@ -631,4 +640,145 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get yourPassword => 'Your Password';
+
+  @override
+  String get buildingData => 'Building Data';
+
+  @override
+  String get buildingName => 'Building Name';
+
+  @override
+  String get buildingType => 'Building Type';
+
+  @override
+  String get cityDistrict => 'City / District';
+
+  @override
+  String get address => 'Address';
+
+  @override
+  String get complaints => 'Complaints';
+
+  @override
+  String get noComplaints => 'No complaints yet';
+
+  @override
+  String get createComplaint => 'Create New Complaint';
+
+  @override
+  String get subject => 'Subject';
+
+  @override
+  String get description => 'Description';
+
+  @override
+  String get ticketNumber => 'Ticket Number';
+
+  @override
+  String get priority => 'Priority';
+
+  @override
+  String get submit => 'Submit';
+
+  @override
+  String get reply => 'Reply';
+
+  @override
+  String get low => 'Low';
+
+  @override
+  String get medium => 'Medium';
+
+  @override
+  String get high => 'High';
+
+  @override
+  String get general => 'General';
+
+  @override
+  String get service => 'Service';
+
+  @override
+  String get rating => 'Rating';
+
+  @override
+  String get selectAttachment => 'Select Attachment';
+
+  @override
+  String get complaintCreated => 'Complaint created successfully';
+
+  @override
+  String get replySent => 'Reply sent successfully';
+
+  @override
+  String get adminResponse => 'Admin Response';
+
+  @override
+  String get complaintDetails => 'Complaint Details';
+
+  @override
+  String get urgent => 'Urgent';
+
+  @override
+  String get signatureAdded => 'Signature added';
+
+  @override
+  String get deleteSignature => 'Delete signature';
+
+  @override
+  String get viewUndertaking => 'View undertaking';
+
+  @override
+  String get acceptUndertaking => 'Accept undertaking';
+
+  @override
+  String get rejectUndertaking => 'Reject undertaking';
+
+  @override
+  String get pleaseSignFirst => 'Please sign first';
+
+  @override
+  String get confirmAcceptance => 'Confirm acceptance';
+
+  @override
+  String get confirmRejection => 'Confirm rejection';
+
+  @override
+  String get rejectionReason => 'Rejection reason';
+
+  @override
+  String get writeRejectionReason => 'Write rejection reason...';
+
+  @override
+  String get signatureAddedSuccessfully => 'Signature added successfully';
+
+  @override
+  String get errorAddingSignature => 'Error adding signature';
+
+  @override
+  String get tapToSignHint => 'Tap on the place where you want to sign';
+
+  @override
+  String get addYourSignature => 'Add your signature';
+
+  @override
+  String get drawYourSignature => 'Draw your signature in the space below';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get saveSignature => 'Save signature';
+
+  @override
+  String get undertakingAccepted => 'Accepted';
+
+  @override
+  String get undertakingRejected => 'Rejected';
+
+  @override
+  String get undertakingPending => 'Pending';
+
+  @override
+  String get undertakingCompleted => 'Completed';
 }

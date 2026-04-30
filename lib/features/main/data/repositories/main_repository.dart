@@ -4,6 +4,7 @@ import 'package:hulul/core/helper/try_catch.dart';
 import 'package:hulul/features/main/data/datasources/main_data_source.dart';
 import 'package:hulul/features/main/data/models/home_response.dart';
 import 'package:hulul/features/main/data/models/master_response.dart';
+import 'package:hulul/features/main/data/models/services_response.dart';
 import 'package:injectable/injectable.dart';
 
 abstract class MainRepository {
@@ -12,6 +13,7 @@ abstract class MainRepository {
     String token,
     String langCode,
   );
+  Future<Either<AppException, ServicesResponse>> getServices(String langCode);
 }
 
 @Injectable(as: MainRepository)
@@ -35,6 +37,14 @@ class MainRepositoryImpl implements MainRepository {
     return executeTryCatchRepo(() async {
       final response = await mainDataSource.getHomeData(token, langCode);
       return HomeResponse.fromJson(response);
+    });
+  }
+
+  @override
+  Future<Either<AppException, ServicesResponse>> getServices(String langCode) {
+    return executeTryCatchRepo(() async {
+      final response = await mainDataSource.getServices(langCode);
+      return ServicesResponse.fromJson(response);
     });
   }
 }

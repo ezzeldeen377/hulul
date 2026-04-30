@@ -39,7 +39,18 @@ class LoginCubit extends Cubit<LoginState> {
       (l) =>
           emit(state.copyWith(status: LoginStatus.error, message: l.message)),
       (r) {
-        emit(state.copyWith(status: LoginStatus.success, user: r.data,token: r.token));
+        if (r.requiresOtp) {
+          emit(state.copyWith(
+            status: LoginStatus.requiresOtp,
+            nationalId: idController.text.trim(),
+          ));
+        } else {
+          emit(state.copyWith(
+            status: LoginStatus.success,
+            user: r.data,
+            token: r.token,
+          ));
+        }
       },
     );
   }

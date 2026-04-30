@@ -8,6 +8,7 @@ import 'package:hulul/core/theme/app_text_styles.dart';
 import 'package:hulul/features/calender/presentation/cubit/calender_cubit.dart';
 import 'package:hulul/features/calender/presentation/widgets/calender_custom_tab_bar.dart';
 import 'package:hulul/features/calender/presentation/widgets/day_calender.dart';
+import 'package:hulul/core/widgets/custom_app_bar.dart';
 import 'package:hulul/features/calender/presentation/widgets/month_calender.dart';
 import 'package:hulul/features/calender/presentation/widgets/week_calender.dart';
 import 'package:hulul/features/orders/presentation/cubits/orders/orders_state.dart';
@@ -74,13 +75,9 @@ class _CalenderScreenState extends State<CalenderScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        title: Text(
-          AppStrings.instance.calendar,
-          style: AppTextStyles.fontCairo22BlackMedium,
-        ),
-        centerTitle: true,
+      appBar: CustomAppBar.homeAppBar(
+        context,
+        title: AppStrings.instance.calendar,
       ),
       body: Column(
         children: [

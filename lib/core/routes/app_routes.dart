@@ -26,6 +26,9 @@ class AppRoutes {
   static const String notifications = '/notifications';
   static const String paymentWebView = '/paymentWebView';
   static const String settings = '/settings';
+  static const String complaintsList = '/complaints-list';
+  static const String createComplaint = '/create-complaint';
+  static const String complaintDetails = '/complaint-details';
 
   // Add more routes as needed
 

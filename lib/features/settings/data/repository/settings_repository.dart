@@ -13,6 +13,24 @@ abstract class SettingsRepository {
     String token,
     String langCode,
   );
+  Future<Either<AppException, BaseResponse>> attachUndertakingSignature(
+    String token,
+    String langCode,
+    int taskId,
+    int undertakingId,
+    List<int> attachmentBytes,
+  );
+  Future<Either<AppException, BaseResponse>> acceptUndertaking(
+    String token,
+    String langCode,
+    int undertakingId,
+  );
+  Future<Either<AppException, BaseResponse>> rejectUndertaking(
+    String token,
+    String langCode,
+    int undertakingId,
+    String rejectionReason,
+  );
   Future<Either<AppException, PaymentResponse>> getPayments(
     String token,
     String langCode,
@@ -47,27 +65,98 @@ class SettingsRepositoryImpl implements SettingsRepository {
       return UndertakingResponse.fromJson(response);
     });
   }
-  
-  @override
-  Future<Either<AppException, PaymentResponse>> getPayments(String token, String langCode) {
-    return executeTryCatchRepo(() async {
-      final response=await  _settingsDataSource.getPayments(token, langCode);
-      return PaymentResponse.fromJson(response);
-    });
-  }
 
   @override
-  Future<Either<AppException, BaseResponse>> deactivateAccount(String token, String langCode) {
+  Future<Either<AppException, BaseResponse>> attachUndertakingSignature(
+    String token,
+    String langCode,
+    int taskId,
+    int undertakingId,
+    List<int> attachmentBytes,
+  ) async {
     return executeTryCatchRepo(() async {
-      final response = await _settingsDataSource.deactivateAccount(token, langCode);
+      final response = await _settingsDataSource.attachUndertakingSignature(
+        token,
+        langCode,
+        taskId,
+        undertakingId,
+        attachmentBytes,
+      );
       return BaseResponse.fromJson(response);
     });
   }
 
   @override
-  Future<Either<AppException, PaymentSessionResponse>> payInvoice(String token, String langCode, int paymentId) {
+  Future<Either<AppException, BaseResponse>> acceptUndertaking(
+    String token,
+    String langCode,
+    int undertakingId,
+  ) async {
     return executeTryCatchRepo(() async {
-      final response = await _settingsDataSource.payInvoice(token, langCode, paymentId);
+      final response = await _settingsDataSource.acceptUndertaking(
+        token,
+        langCode,
+        undertakingId,
+      );
+      return BaseResponse.fromJson(response);
+    });
+  }
+
+  @override
+  Future<Either<AppException, BaseResponse>> rejectUndertaking(
+    String token,
+    String langCode,
+    int undertakingId,
+    String rejectionReason,
+  ) async {
+    return executeTryCatchRepo(() async {
+      final response = await _settingsDataSource.rejectUndertaking(
+        token,
+        langCode,
+        undertakingId,
+        rejectionReason,
+      );
+      return BaseResponse.fromJson(response);
+    });
+  }
+
+  @override
+  Future<Either<AppException, PaymentResponse>> getPayments(
+    String token,
+    String langCode,
+  ) {
+    return executeTryCatchRepo(() async {
+      final response = await _settingsDataSource.getPayments(token, langCode);
+      return PaymentResponse.fromJson(response);
+    });
+  }
+
+  @override
+  Future<Either<AppException, BaseResponse>> deactivateAccount(
+    String token,
+    String langCode,
+  ) {
+    return executeTryCatchRepo(() async {
+      final response = await _settingsDataSource.deactivateAccount(
+        token,
+        langCode,
+      );
+      return BaseResponse.fromJson(response);
+    });
+  }
+
+  @override
+  Future<Either<AppException, PaymentSessionResponse>> payInvoice(
+    String token,
+    String langCode,
+    int paymentId,
+  ) {
+    return executeTryCatchRepo(() async {
+      final response = await _settingsDataSource.payInvoice(
+        token,
+        langCode,
+        paymentId,
+      );
       return PaymentSessionResponse.fromJson(response);
     });
   }

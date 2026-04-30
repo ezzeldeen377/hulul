@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'package:hulul/core/constants/app_strings.dart';
 import 'package:hulul/features/auth/data/models/login_response.dart';
 import 'package:hulul/features/main/data/models/master_response.dart';
+import 'package:hulul/features/settings/data/models/undertaking_response.dart';
 
 TasksResponse tasksResponseFromJson(String str) =>
     TasksResponse.fromJson(json.decode(str));
@@ -94,7 +95,7 @@ class TaskItem {
   final Building building;
   final List<Attachment> attachmentsBefore;
   final List<Attachment> attachmentsAfter;
-  final List<dynamic> undertakings;
+  final List<TaskUndertaking> undertakings;
   final String creator;
   final List<TaskUser> users;
   final DateTime createdAt;
@@ -207,7 +208,7 @@ class TaskItem {
     Building? building,
     List<Attachment>? attachmentsBefore,
     List<Attachment>? attachmentsAfter,
-    List<dynamic>? undertakings,
+    List<TaskUndertaking>? undertakings,
     String? creator,
     List<TaskUser>? users,
     DateTime? createdAt,
@@ -287,7 +288,9 @@ class TaskItem {
       attachmentsAfter: List<Attachment>.from(
         (json["attachments_after"] ?? []).map((x) => Attachment.fromJson(x)),
       ),
-      undertakings: List<dynamic>.from(json["undertakings"] ?? []),
+      undertakings: List<TaskUndertaking>.from(
+        (json["undertakings"] ?? []).map((x) => TaskUndertaking.fromJson(x)),
+      ),
       creator: json["creator"] ?? '',
       users: List<TaskUser>.from(
         (json["users"] ?? []).map((x) => TaskUser.fromJson(x)),
@@ -331,7 +334,7 @@ class TaskItem {
     "attachments_after": List<dynamic>.from(
       attachmentsAfter.map((x) => x.toJson()),
     ),
-    "undertakings": List<dynamic>.from(undertakings),
+    "undertakings": List<dynamic>.from(undertakings.map((x) => x.toJson())),
     "creator": creator,
     "users": List<dynamic>.from(users.map((x) => x.toJson())),
     "created_at": createdAt.toIso8601String(),
@@ -582,3 +585,59 @@ class TaskUser {
     "profile_photo_path": profilePhotoPath,
   };
 }
+
+class TaskUndertaking {
+  final int id;
+  final int taskId;
+  final String status;
+  final String? pdfView;
+  final String? pdfDownload;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
+
+  TaskUndertaking({
+    required this.id,
+    required this.taskId,
+    required this.status,
+    this.pdfView,
+    this.pdfDownload,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  UndertakingModel toUndertakingModel() => UndertakingModel(
+        id: id,
+        taskId: taskId,
+        status: status,
+        pdfView: pdfView,
+        pdfDownload: pdfDownload,
+      );
+
+  factory TaskUndertaking.fromJson(Map<String, dynamic> json) => TaskUndertaking(
+    id: json["id"] ?? 0,
+    taskId: json["task_id"] ?? 0,
+    status: json["status"] ?? "",
+    pdfView: json["pdf_view"],
+    pdfDownload: json["pdf_download"],
+    createdAt:
+        json["created_at"] != null ? DateTime.parse(json["created_at"]) : null,
+    updatedAt:
+        json["updated_at"] != null ? DateTime.parse(json["updated_at"]) : null,
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "task_id": taskId,
+    "status": status,
+    "pdf_view": pdfView,
+    "pdf_download": pdfDownload,
+    "created_at": createdAt?.toIso8601String(),
+    "updated_at": updatedAt?.toIso8601String(),
+  };
+
+  @override
+  String toString() {
+    return 'TaskUndertaking(id: $id, taskId: $taskId, status: $status, createdAt: $createdAt, updatedAt: $updatedAt)';
+  }
+}
+

@@ -22,7 +22,7 @@ import 'package:hulul/features/auth/presentation/pages/verify_screen.dart';
 import 'package:hulul/features/notifications/presentation/pages/notifications_screen.dart';
 import 'package:hulul/features/calender/presentation/cubit/tracking/tracking_cubit.dart';
 import 'package:hulul/features/calender/presentation/screens/track_task_screen.dart';
-import 'package:hulul/features/main/data/models/master_response.dart';
+import 'package:hulul/features/main/data/models/services_response.dart';
 import 'package:hulul/features/main/presentation/bloc/home/home_cubit.dart';
 import 'package:hulul/features/main/presentation/bloc/main/main_cubit.dart';
 import 'package:hulul/features/main/presentation/bloc/request_service/request_service_cubit.dart';
@@ -44,6 +44,12 @@ import 'package:hulul/features/settings/presentation/pages/payments_screen.dart'
 import 'package:hulul/features/settings/presentation/pages/personal_info_screen.dart';
 import 'package:hulul/features/settings/presentation/pages/payment_webview_screen.dart';
 import 'package:hulul/features/settings/presentation/pages/settings_screen.dart';
+import 'package:hulul/features/complaints/presentation/cubit/complaints_cubit.dart';
+import 'package:hulul/features/complaints/presentation/cubit/create_complaint_cubit.dart';
+import 'package:hulul/features/complaints/presentation/cubit/complaint_details_cubit.dart';
+import 'package:hulul/features/complaints/presentation/screens/complaints_list_screen.dart';
+import 'package:hulul/features/complaints/presentation/screens/create_complaint_screen.dart';
+import 'package:hulul/features/complaints/presentation/screens/complaint_details_screen.dart';
 import 'app_routes.dart';
 
 class RouteGenerator {
@@ -74,13 +80,23 @@ class RouteGenerator {
         );
       case AppRoutes.verify:
         final args = settings.arguments as Map<String, dynamic>;
+        final isFromLogin = args['isFromLogin'] == true;
 
         return SlidePageRoute(
           page: BlocProvider(
-            create:
-                (context) =>
-                    getIt<VerifyCubit>()
-                      ..init(args["nationalId"], args["isFromActive"]),
+            create: (context) {
+              final cubit = getIt<VerifyCubit>();
+              if (isFromLogin) {
+                cubit.initFromLogin(
+                  nationalId: args['nationalId'],
+                  isFromLogin: args['isFromLogin'],
+                  rememberMe: args['rememberMe'] ?? false,
+                );
+              } else {
+                cubit.init(args['nationalId'], args['isFromActive']);
+              }
+              return cubit;
+            },
             child: const VerifyScreen(),
           ),
         );
@@ -152,14 +168,15 @@ class RouteGenerator {
             create:
                 (context) =>
                     getIt<RequestServiceCubit>()
-                      ..updateServiceSelected(args["service"] as Service)
+                      ..updateServiceSelected(args["service"] as ServiceModel)
                       ..generateTimeIntervals(args["start"], args["end"])
-                      ..initialServices(args["services"]),
+                      ..initialServices(args["services"] as List<ServiceModel>),
             child: RequestServiceScreen(),
           ),
         );
       case AppRoutes.servicesDetails:
-        return SlidePageRoute(page: ServiceDetailsScreen());
+        final service = settings.arguments as ServiceModel;
+        return SlidePageRoute(page: ServiceDetailsScreen(service: service));
       case AppRoutes.orderDetails:
         if (settings.arguments is TaskItem) {
           return SlidePageRoute(
@@ -252,18 +269,53 @@ class RouteGenerator {
           page: BlocProvider(
             create: (context) {
               final generalCubit = context.read<GeneralCubit>();
-              return getIt<PaymentsCubit>()
-                ..payInvoice(
-                  settings.arguments as int,
-                  generalCubit.state.token!,
-                  generalCubit.currentLocale.languageCode,
-                );
+              return getIt<PaymentsCubit>()..payInvoice(
+                settings.arguments as int,
+                generalCubit.state.token!,
+                generalCubit.currentLocale.languageCode,
+              );
             },
             child: PaymentWebViewScreen(paymentId: settings.arguments as int),
           ),
         );
       case AppRoutes.settings:
         return SlidePageRoute(page: const SettingsScreen());
+      case AppRoutes.complaintsList:
+        return SlidePageRoute(
+          page: BlocProvider(
+            create: (context) {
+              final generalCubit = context.read<GeneralCubit>();
+              return getIt<ComplaintsCubit>()..fetchComplaints(
+                token: generalCubit.state.token!,
+                langCode: generalCubit.currentLocale.languageCode,
+              );
+            },
+            child: const ComplaintsListScreen(),
+          ),
+        );
+      case AppRoutes.createComplaint:
+        return SlidePageRoute(
+          page: BlocProvider(
+            create: (context) => getIt<CreateComplaintCubit>(),
+            child: const CreateComplaintScreen(),
+          ),
+        );
+      case AppRoutes.complaintDetails:
+        return SlidePageRoute(
+          page: BlocProvider(
+            create: (context) {
+              final generalCubit = context.read<GeneralCubit>();
+              return getIt<ComplaintDetailsCubit>()..fetchComplaintDetails(
+                id: settings.arguments as int,
+                token: generalCubit.state.token!,
+                langCode: generalCubit.currentLocale.languageCode,
+              );
+            },
+            child: ComplaintDetailsScreen(
+              complaintId: settings.arguments as int,
+            ),
+          ),
+        );
 
       default:
         // If there is no such named route in the switch statement

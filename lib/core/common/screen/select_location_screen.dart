@@ -4,6 +4,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:hulul/core/constants/app_strings.dart';
 import 'package:hulul/core/theme/app_colors.dart';
+import 'package:hulul/core/utils/custom_toast.dart';
 import 'package:hulul/features/main/presentation/bloc/request_service/request_service_cubit.dart';
 
 class SelectLocationScreen extends StatefulWidget {
@@ -73,9 +74,7 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
 
   void _showSnack(String message) {
     if (mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(message)));
+      CustomToast.showFailure(message);
     }
   }
 
@@ -116,15 +115,15 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                       ),
                     }
                     : {},
-                    
+
             myLocationEnabled: widget.onTap != null,
             myLocationButtonEnabled: widget.onTap != null,
             zoomControlsEnabled: widget.onTap != null,
             compassEnabled: widget.onTap != null,
-                    zoomGesturesEnabled: widget.onTap != null,
-                    rotateGesturesEnabled: widget.onTap != null,
-                    scrollGesturesEnabled: widget.onTap != null,
-                    tiltGesturesEnabled: widget.onTap != null,
+            zoomGesturesEnabled: widget.onTap != null,
+            rotateGesturesEnabled: widget.onTap != null,
+            scrollGesturesEnabled: widget.onTap != null,
+            tiltGesturesEnabled: widget.onTap != null,
           ),
           if (_isLoading) const Center(child: CircularProgressIndicator()),
         ],

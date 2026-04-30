@@ -1,5 +1,5 @@
 import 'package:hulul/core/common/models/work_interval.dart';
-import 'package:hulul/features/main/data/models/master_response.dart';
+import 'package:hulul/features/main/data/models/services_response.dart';
 import 'package:hulul/features/orders/data/models/tasks_response.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -8,8 +8,8 @@ enum RequestServiceStatus { initial, loading, success, error }
 
 class RequestServiceState {
   final RequestServiceStatus status;
-  final Service? selectedService;
-  final List<Service> services;
+  final ServiceModel? selectedService;
+  final List<ServiceModel> services;
   final String? errorMessage;
   final List<XFile>? selectedImages;
   final WorkInterval? selectedTime;
@@ -35,8 +35,8 @@ class RequestServiceState {
 
   RequestServiceState copyWith({
     RequestServiceStatus? status,
-    Service? selectedService,
-    List<Service>? services,
+    ServiceModel? selectedService,
+    List<ServiceModel>? services,
     String? errorMessage,
     List<XFile>? selectedImages,
     WorkInterval? selectedTime,

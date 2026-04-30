@@ -4,7 +4,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:hulul/core/common/models/work_interval.dart';
 import 'package:hulul/core/helper/date_helper.dart';
 import 'package:hulul/core/utils/image_pick_helper.dart';
-import 'package:hulul/features/main/data/models/master_response.dart';
+import 'package:hulul/features/main/data/models/services_response.dart';
 import 'package:hulul/features/main/data/models/request_order_model.dart';
 import 'package:hulul/features/main/presentation/bloc/request_service/request_service_state.dart';
 import 'package:hulul/features/orders/data/models/tasks_response.dart';
@@ -45,7 +45,7 @@ class RequestServiceCubit extends Cubit<RequestServiceState> {
     }
   }
 
-  void updateServiceSelected(Service? service) {
+  void updateServiceSelected(ServiceModel? service) {
     emit(state.copyWith(selectedService: service));
   }
 
@@ -65,11 +65,18 @@ class RequestServiceCubit extends Cubit<RequestServiceState> {
 
   bool _isPicking = false;
 
-  Future<void> pickAndAddImages() async {
+  Future<void> pickAndAddImages({required ImageSource source}) async {
     if (_isPicking) return;
     _isPicking = true;
 
-    final newImages = await ImagePickHelper.pickMultipleImages() ?? [];
+    List<XFile> newImages = [];
+    if (source == ImageSource.camera) {
+      final image = await ImagePickHelper.pickImageFromCamera();
+      if (image != null) newImages.add(image);
+    } else {
+      newImages = await ImagePickHelper.pickMultipleImages() ?? [];
+    }
+
     final updatedImages = <XFile>[
       ...(state.selectedImages ?? []),
       ...newImages,
@@ -92,7 +99,7 @@ class RequestServiceCubit extends Cubit<RequestServiceState> {
     emit(state.copyWith(selectedBuilding: building));
   }
 
-  void initialServices(List<Service> services) {
+  void initialServices(List<ServiceModel> services) {
     emit(state.copyWith(services: services));
   }
 

@@ -194,6 +194,24 @@ abstract class AppLocalizations {
   /// **'Calendar'**
   String get calendar;
 
+  /// No description provided for @camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get camera;
+
+  /// No description provided for @chooseImageSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Image Source'**
+  String get chooseImageSource;
+
+  /// No description provided for @gallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get gallery;
+
   /// No description provided for @callCenter.
   ///
   /// In en, this message translates to:
@@ -1297,6 +1315,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your Password'**
   String get yourPassword;
+
+  /// No description provided for @buildingData.
+  ///
+  /// In en, this message translates to:
+  /// **'Building Data'**
+  String get buildingData;
+
+  /// No description provided for @buildingName.
+  ///
+  /// In en, this message translates to:
+  /// **'Building Name'**
+  String get buildingName;
+
+  /// No description provided for @buildingType.
+  ///
+  /// In en, this message translates to:
+  /// **'Building Type'**
+  String get buildingType;
+
+  /// No description provided for @cityDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'City / District'**
+  String get cityDistrict;
+
+  /// No description provided for @address.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get address;
+
+  /// No description provided for @complaints.
+  ///
+  /// In en, this message translates to:
+  /// **'Complaints'**
+  String get complaints;
+
+  /// No description provided for @noComplaints.
+  ///
+  /// In en, this message translates to:
+  /// **'No complaints yet'**
+  String get noComplaints;
+
+  /// No description provided for @createComplaint.
+  ///
+  /// In en, this message translates to:
+  /// **'Create New Complaint'**
+  String get createComplaint;
+
+  /// No description provided for @subject.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get subject;
+
+  /// No description provided for @description.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get description;
+
+  /// No description provided for @ticketNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket Number'**
+  String get ticketNumber;
+
+  /// No description provided for @priority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get priority;
+
+  /// No description provided for @submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get submit;
+
+  /// No description provided for @reply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get reply;
+
+  /// No description provided for @low.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get low;
+
+  /// No description provided for @medium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get medium;
+
+  /// No description provided for @high.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get high;
+
+  /// No description provided for @general.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get general;
+
+  /// No description provided for @service.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get service;
+
+  /// No description provided for @rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get rating;
+
+  /// No description provided for @selectAttachment.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Attachment'**
+  String get selectAttachment;
+
+  /// No description provided for @complaintCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Complaint created successfully'**
+  String get complaintCreated;
+
+  /// No description provided for @replySent.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply sent successfully'**
+  String get replySent;
+
+  /// No description provided for @adminResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Response'**
+  String get adminResponse;
+
+  /// No description provided for @complaintDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Complaint Details'**
+  String get complaintDetails;
+
+  /// No description provided for @urgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get urgent;
+
+  /// No description provided for @signatureAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Signature added'**
+  String get signatureAdded;
+
+  /// No description provided for @deleteSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete signature'**
+  String get deleteSignature;
+
+  /// No description provided for @viewUndertaking.
+  ///
+  /// In en, this message translates to:
+  /// **'View undertaking'**
+  String get viewUndertaking;
+
+  /// No description provided for @acceptUndertaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept undertaking'**
+  String get acceptUndertaking;
+
+  /// No description provided for @rejectUndertaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject undertaking'**
+  String get rejectUndertaking;
+
+  /// No description provided for @pleaseSignFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign first'**
+  String get pleaseSignFirst;
+
+  /// No description provided for @confirmAcceptance.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm acceptance'**
+  String get confirmAcceptance;
+
+  /// No description provided for @confirmRejection.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm rejection'**
+  String get confirmRejection;
+
+  /// No description provided for @rejectionReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejection reason'**
+  String get rejectionReason;
+
+  /// No description provided for @writeRejectionReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Write rejection reason...'**
+  String get writeRejectionReason;
+
+  /// No description provided for @signatureAddedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Signature added successfully'**
+  String get signatureAddedSuccessfully;
+
+  /// No description provided for @errorAddingSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'Error adding signature'**
+  String get errorAddingSignature;
+
+  /// No description provided for @tapToSignHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap on the place where you want to sign'**
+  String get tapToSignHint;
+
+  /// No description provided for @addYourSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your signature'**
+  String get addYourSignature;
+
+  /// No description provided for @drawYourSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw your signature in the space below'**
+  String get drawYourSignature;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
+  /// No description provided for @saveSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'Save signature'**
+  String get saveSignature;
+
+  /// No description provided for @undertakingAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get undertakingAccepted;
+
+  /// No description provided for @undertakingRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get undertakingRejected;
+
+  /// No description provided for @undertakingPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get undertakingPending;
+
+  /// No description provided for @undertakingCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get undertakingCompleted;
 }
 
 class _AppLocalizationsDelegate

@@ -9,7 +9,8 @@ import 'package:hulul/core/routes/app_routes.dart';
 import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
 import 'package:hulul/core/utils/common_build_widgets.dart';
-import 'package:hulul/features/main/data/models/master_response.dart';
+import 'package:hulul/core/config/global_cubit/general_cubit.dart';
+import 'package:hulul/features/main/data/models/services_response.dart';
 import 'package:hulul/features/main/presentation/bloc/home/home_cubit.dart';
 import 'package:hulul/features/main/presentation/widgets/menu_bottom_sheet.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -22,10 +23,10 @@ class ServiceHomeItem extends StatelessWidget {
     this.sheetTitle,
     this.subServices,
   });
-  final Service service;
+  final ServiceModel service;
   final int index;
   final String? sheetTitle;
-  final List<Service>? subServices;
+  final List<ServiceModel>? subServices;
 
   @override
   Widget build(BuildContext context) {
@@ -38,18 +39,14 @@ class ServiceHomeItem extends StatelessWidget {
             child: BlocProvider.value(
               value: context.read<HomeCubit>(),
               child: MenuBottomSheet(
-                title: sheetTitle ?? service.name,
+                title: sheetTitle ?? service.nameAr,
                 services: subServices!,
               ),
             ),
           );
         } else if (index == 5) {
           final state = context.read<HomeCubit>().state;
-          final List<Service> allServices = [
-            ...state.masterData?.cleanServices ?? [],
-            ...state.masterData?.maintainServices ?? [],
-            ...state.masterData?.otherServices ?? [],
-          ];
+          final List<ServiceModel> allServices = state.services;
           showCustomBottomSheet(
             context: context,
             child: BlocProvider.value(
@@ -64,79 +61,87 @@ class ServiceHomeItem extends StatelessWidget {
           context.pushNamed(
             AppRoutes.requestServices,
             arguments: {
-              "services": <Service>[
-                ...context.read<HomeCubit>().state.masterData?.cleanServices ??
-                    [],
-                ...context
-                        .read<HomeCubit>()
-                        .state
-                        .masterData
-                        ?.maintainServices ??
-                    [],
-                ...context.read<HomeCubit>().state.masterData?.otherServices ??
-                    [],
-              ],
+              "services": context.read<HomeCubit>().state.services,
               "service": service,
-              "start":
-                  context.read<HomeCubit>().state.masterData?.workStartTime ??
-                  "08:00",
-              "end":
-                  context.read<HomeCubit>().state.masterData?.workEndTime ??
-                  "08:00",
+              "start": "08:00", // Needs dynamic value if workStartTime moved?
+              "end": "18:00", // Needs dynamic value if workEndTime moved?
             },
           );
         }
       },
       child: Container(
+        clipBehavior: Clip.hardEdge,
         decoration: BoxDecoration(
           color: index == 5 ? null : service.color,
-          borderRadius: BorderRadius.circular(20.r),
+          borderRadius: BorderRadius.circular(12.r),
           border: index == 5 ? Border.all(color: AppColors.greenSuccess) : null,
         ),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            service.image != null && service.image!.isNotEmpty
-                ? (service.image!.endsWith('.svg')
-                    ? Skeleton.ignore(
-                      child: SvgPicture.network(
-                        service.image!,
-                        width: 55.w,
-                        height: 55.h,
-                        placeholderBuilder:
-                            (_) => SvgPicture.asset(
+            Expanded(
+              child: SizedBox(
+                width: double.infinity,
+                child:
+                    service.image != null && service.image!.isNotEmpty
+                        ? (service.image!.endsWith('.svg')
+                            ? Skeleton.ignore(
+                              child: SvgPicture.network(
+                                service.image!,
+                                fit: BoxFit.cover,
+                                placeholderBuilder:
+                                    (_) => Center(
+                                      child: SvgPicture.asset(
+                                        service.icon,
+                                        width: 30.w,
+                                        height: 30.h,
+                                      ),
+                                    ),
+                              ),
+                            )
+                            : Skeleton.ignore(
+                              child: CachedNetworkImage(
+                                imageUrl: service.image!,
+                                fit: BoxFit.cover,
+                                errorWidget:
+                                    (context, error, stackTrace) => Center(
+                                      child: SvgPicture.asset(
+                                        service.icon,
+                                        width: 30.w,
+                                        height: 30.h,
+                                      ),
+                                    ),
+                              ),
+                            ))
+                        : Skeleton.ignore(
+                          child: Center(
+                            child: SvgPicture.asset(
                               service.icon,
-                              width: 55.w,
-                              height: 55.h,
+                              width: 30.w,
+                              height: 30.h,
                             ),
-                      ),
-                    )
-                    : Skeleton.ignore(
-                      child: CachedNetworkImage(
-                        imageUrl: service.image!,
-                        width: 55.w,
-                        height: 55.h,
-                        fit: BoxFit.contain,
-                        errorWidget:
-                            (context, error, stackTrace) => SvgPicture.asset(
-                              service.icon,
-                              width: 55.w,
-                              height: 55.h,
-                            ),
-                      ),
-                    ))
-                : Skeleton.ignore(
-                  child: SvgPicture.asset(
-                    service.icon,
-                    width: 55.w,
-                    height: 55.h,
-                  ),
+                          ),
+                        ),
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 6.h),
+              child: Text(
+                index == 5
+                    ? AppStrings.instance.more
+                    : (context
+                                .read<GeneralCubit>()
+                                .currentLocale
+                                .languageCode ==
+                            'ar'
+                        ? service.nameAr
+                        : service.nameEn),
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.fontCairo12BlackMedium.copyWith(
+                  height: 1.2,
                 ),
-            SizedBox(height: 10.h),
-            Text(
-              index == 5 ? AppStrings.instance.more : service.name,
-              textAlign: TextAlign.center,
-              style: AppTextStyles.fontCairo12BlackMedium,
+              ),
             ),
           ],
         ),

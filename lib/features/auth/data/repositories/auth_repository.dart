@@ -61,6 +61,11 @@ abstract class AuthRepository {
     String token,
     String langCode,
   );
+  Future<Either<AppException, LoginResponse>> verifyAfterLogin(
+    String nationalId,
+    String code,
+    String langCode,
+  );
 }
 
 @Injectable(as: AuthRepository)
@@ -217,6 +222,22 @@ class AuthRepositoryImpl extends AuthRepository {
         langCode,
       );
       return BaseResponse.fromJson(response);
+    });
+  }
+
+  @override
+  Future<Either<AppException, LoginResponse>> verifyAfterLogin(
+    String nationalId,
+    String code,
+    String langCode,
+  ) {
+    return executeTryCatchRepo(() async {
+      final response = await dataSource.verifyAfterLogin(
+        nationalId,
+        code,
+        langCode,
+      );
+      return LoginResponse.fromJson(response);
     });
   }
 }

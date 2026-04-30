@@ -7,6 +7,12 @@ import 'package:hulul/core/helper/navigator.dart';
 import 'package:hulul/core/routes/app_routes.dart';
 import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:hulul/core/constants/app_images.dart';
+import 'package:hulul/core/constants/app_strings.dart';
+import 'package:hulul/core/config/global_cubit/general_cubit.dart';
+import 'package:hulul/core/config/global_cubit/general_state.dart';
+import 'package:hulul/features/notifications/presentation/cubit/notifications_cubit.dart';
 import 'package:hulul/features/main/presentation/bloc/request_service/request_service_cubit.dart';
 import 'package:hulul/features/main/presentation/bloc/request_service/request_service_state.dart';
 
@@ -75,19 +81,105 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       ),
       title: BlocBuilder<RequestServiceCubit, RequestServiceState>(
         builder: (context, state) {
-          return Text(
-            state.selectedService?.name ?? "",
-            style: AppTextStyles.fontCairo22BlackMedium,
+          return FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              state.selectedService?.nameAr ?? "",
+              style: AppTextStyles.fontCairo22BlackMedium,
+            ),
           );
         },
       ),
       actionsPadding: EdgeInsets.symmetric(horizontal: 12.w),
       actions: [
-        InkWell(
-          onTap: () {
-            context.pushNamed(AppRoutes.servicesDetails);
+        BlocBuilder<RequestServiceCubit, RequestServiceState>(
+          builder: (context, state) {
+            return InkWell(
+              onTap: () {
+                if (state.selectedService != null) {
+                  context.pushNamed(
+                    AppRoutes.servicesDetails,
+                    arguments: state.selectedService,
+                  );
+                }
+              },
+              child: SvgPicture.asset(AppIcons.detailsIcon),
+            );
           },
-          child: SvgPicture.asset(AppIcons.detailsIcon),
+        ),
+      ],
+    );
+  }
+
+  static PreferredSizeWidget homeAppBar(BuildContext context, {String? title}) {
+    final generalCubit = context.read<GeneralCubit>();
+    return AppBar(
+      centerTitle: title != null,
+      actionsPadding: EdgeInsets.symmetric(horizontal: 12.w),
+      backgroundColor: AppColors.white,
+      surfaceTintColor: AppColors.white,
+      leading: InkWell(
+        onTap: () => context.pushNamed(AppRoutes.settings),
+        child: Container(
+          width: 40.w,
+          height: 40.w,
+          margin: EdgeInsets.all(2.r),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            image: DecorationImage(
+              image:
+                  generalCubit.state.user?.profilePhoto == null
+                      ? const AssetImage(AppImages.defaultProfilePicture)
+                      : CachedNetworkImageProvider(
+                            generalCubit.state.user!.profilePhoto!,
+                          )
+                          as ImageProvider,
+              fit: BoxFit.fill,
+            ),
+            border: Border.all(
+              color: AppColors.primaryOrange,
+              width: 2.w,
+            ),
+          ),
+        ),
+      ),
+      title:
+          title != null
+              ? Text(title, style: AppTextStyles.fontCairo22BlackMedium)
+              : BlocBuilder<GeneralCubit, GeneralState>(
+                builder: (context, state) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        AppStrings.instance.goodMorning,
+                        style: AppTextStyles.fontCairo14GreyRegular,
+                      ),
+                      Text(
+                        state.user?.name ?? '',
+                        style: AppTextStyles.fontCairo14DarkBlackMedium,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  );
+                },
+              ),
+      actions: [
+        BlocBuilder<NotificationsCubit, NotificationsState>(
+          builder: (context, state) {
+            return InkWell(
+              onTap: () => context.pushNamed(AppRoutes.notifications),
+              child: Badge.count(
+                alignment: AlignmentDirectional.topEnd,
+                textColor: AppColors.white,
+                isLabelVisible: state.unreadCount > 0,
+                count: state.unreadCount,
+                backgroundColor: AppColors.primaryOrange,
+                child: SvgPicture.asset(AppIcons.notification),
+              ),
+            );
+          },
         ),
       ],
     );

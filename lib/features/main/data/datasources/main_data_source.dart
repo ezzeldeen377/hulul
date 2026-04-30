@@ -8,6 +8,7 @@ import 'package:injectable/injectable.dart';
 abstract class MainDataSource {
   Future<Map<String, dynamic>> getMasterData(String langCode);
   Future<Map<String, dynamic>> getHomeData(String token, String langCode);
+  Future<Map<String, dynamic>> getServices(String langCode);
 }
 
 @Injectable(as: MainDataSource)
@@ -40,6 +41,18 @@ class MainDataSourceImpl implements MainDataSource {
           "lang": langCode,
           "Authorization": "Bearer $token",
         },
+      );
+
+      return jsonDecode(response.body);
+    });
+  }
+
+  @override
+  Future<Map<String, dynamic>> getServices(String langCode) async {
+    return executeTryCatchData(() async {
+      final response = await networkServices.get(
+        ApiConstants.servicesEndpoint,
+        headers: {"Accept": "application/json", "lang": langCode},
       );
 
       return jsonDecode(response.body);

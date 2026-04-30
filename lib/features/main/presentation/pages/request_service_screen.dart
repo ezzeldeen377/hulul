@@ -45,11 +45,10 @@ class RequestServiceScreen extends StatelessWidget {
               AppStrings.instance.orderSendSuccessfully,
             ),
           );
-        
         }
-          if (state.isError) {
-            CustomToast.showFailure(state.errorMessage ?? "");
-          }
+        if (state.isError) {
+          CustomToast.showFailure(state.errorMessage ?? "");
+        }
       },
       child: Scaffold(
         backgroundColor: AppColors.white,
@@ -75,7 +74,7 @@ class RequestServiceScreen extends StatelessWidget {
                   buildTitle(AppStrings.instance.type, isRequired: true),
                   SizedBox(height: 10.h),
 
-                 BlocBuilder<RequestServiceCubit, RequestServiceState>(
+                  BlocBuilder<RequestServiceCubit, RequestServiceState>(
                     builder: (context, state) {
                       return CustomDropdownMenu(
                         value: state.selectedService,
@@ -86,12 +85,20 @@ class RequestServiceScreen extends StatelessWidget {
                         backgroundColor: AppColors.white,
                         items:
                             context.read<RequestServiceCubit>().state.services,
-                        itemToString: (p0) => p0.name,
+                        itemToString:
+                            (p0) =>
+                                context
+                                            .read<GeneralCubit>()
+                                            .currentLocale
+                                            .languageCode ==
+                                        'ar'
+                                    ? p0.nameAr
+                                    : p0.nameEn,
                         horizontalPadding: 24,
                       );
                     },
                   ),
-                                    SizedBox(height: 10.h),
+                  SizedBox(height: 10.h),
 
                   buildTitle(AppStrings.instance.orderDetails),
                   SizedBox(height: 10.h),
@@ -104,9 +111,7 @@ class RequestServiceScreen extends StatelessWidget {
                     verticalPadding: 12,
                     horizontalPadding: 10,
                   ),
-                
 
-                 
                   SizedBox(height: 10.h),
                   buildTitle(AppStrings.instance.orderImages),
                   SizedBox(height: 10.h),
@@ -124,7 +129,6 @@ class RequestServiceScreen extends StatelessWidget {
                   SizedBox(height: 10.h),
                   LocationSelectorSection(),
                   SizedBox(height: 10.h),
-                
                 ],
               ),
             ),

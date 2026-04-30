@@ -1,29 +1,61 @@
 import 'package:hulul/features/auth/data/models/base_response.dart';
 import 'package:hulul/features/orders/data/models/tasks_response.dart';
 
+class OtpChannels {
+  final bool email;
+  final bool whatsapp;
+
+  const OtpChannels({required this.email, required this.whatsapp});
+
+  factory OtpChannels.fromJson(Map<String, dynamic> json) {
+    return OtpChannels(
+      email: json['email'] ?? false,
+      whatsapp: json['whatsapp'] ?? false,
+    );
+  }
+}
+
 class LoginResponse extends BaseResponse {
-  final UserModel data;
-  final String token;
+  final UserModel? data;
+  final String? token;
+  final bool requiresOtp;
+  final OtpChannels? channels;
 
   LoginResponse({
     required super.success,
     required super.message,
-    required this.data,
-    required this.token,
+    this.data,
+    this.token,
+    this.requiresOtp = false,
+    this.channels,
   });
 
   factory LoginResponse.fromJson(Map<String, dynamic> json) {
+    final requiresOtp = json['requires_otp'] == true;
     return LoginResponse(
       success: json['success'],
       message: json['message'],
-      data: UserModel.fromJson(json['data']),
+      requiresOtp: requiresOtp,
+      channels:
+          (json['data'] is Map && json['data']['channels'] != null)
+              ? OtpChannels.fromJson(json['data']['channels'])
+              : null,
+      data:
+          (!requiresOtp && json['data'] is Map && json['data']['id'] != null)
+              ? UserModel.fromJson(json['data'])
+              : null,
       token: json['token'],
     );
   }
 
   @override
   Map<String, dynamic> toJson() {
-    return {...super.toJson(), 'data': data.toJson(), 'token': token};
+    return {
+      ...super.toJson(),
+      'data': data?.toJson(),
+      'token': token,
+      'requires_otp': requiresOtp,
+    };
   }
 }
 

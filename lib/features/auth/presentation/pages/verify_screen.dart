@@ -18,14 +18,12 @@ class VerifyScreen extends StatelessWidget {
         surfaceTintColor: AppColors.white,
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios, color: AppColors.darkBlack),
-          onPressed: () => Navigator.of(context).pop(
-            
-          )
+          onPressed: () => Navigator.of(context).pop(),
         ),
       ),
       body: GestureDetector(
-         behavior: HitTestBehavior.translucent,
-  onTap: () => FocusScope.of(context).unfocus(),
+        behavior: HitTestBehavior.translucent,
+        onTap: () => FocusScope.of(context).unfocus(),
         child: SafeArea(
           child: SingleChildScrollView(
             child: Padding(
@@ -33,24 +31,24 @@ class VerifyScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                 
-        
                   SizedBox(height: 37.h),
                   Text(
-                    AppStrings.instance.verificationTitle, // e.g. "Verify Your Account"
+                    AppStrings
+                        .instance
+                        .verificationTitle, // e.g. "Verify Your Account"
                     style: AppTextStyles.fontNotoSans31DarkBlackBold,
                     textAlign: TextAlign.center,
                   ),
                   SizedBox(height: 20.h),
                   Text(
-                    AppStrings.instance.verficationDescription, // e.g. "Enter the code sent to your phone"
+                    AppStrings
+                        .instance
+                        .verficationDescription, // e.g. "Enter the code sent to your phone"
                     style: AppTextStyles.fontNotoSans13DeepGreyRegular,
                     textAlign: TextAlign.center,
                   ),
                   SizedBox(height: 24.h),
-               RoundedWithCustomCursor(),
-                
-                 
+                  RoundedWithCustomCursor(),
                 ],
               ),
             ),

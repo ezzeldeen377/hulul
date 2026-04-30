@@ -9,8 +9,10 @@ import 'package:hulul/core/helper/navigator.dart';
 import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
 import 'package:hulul/core/widgets/view_full_image.dart';
+import 'package:hulul/core/widgets/image_source_bottom_sheet.dart';
 import 'package:hulul/features/main/presentation/bloc/request_service/request_service_cubit.dart';
 import 'package:hulul/features/main/presentation/bloc/request_service/request_service_state.dart';
+import 'package:image_picker/image_picker.dart';
 
 class ImageSection extends StatelessWidget {
   const ImageSection({super.key});
@@ -63,7 +65,17 @@ class ImageSection extends StatelessWidget {
                   padding: EdgeInsets.zero,
                   dashPattern: const [5, 2],
                   child: GestureDetector(
-                    onTap: () => context.read<RequestServiceCubit>().pickAndAddImages(),
+                    onTap: () {
+                      showModalBottomSheet(
+                        context: context,
+                        backgroundColor: Colors.transparent,
+                        builder: (_) => ImageSourceBottomSheet(
+                          onSourceSelected: (ImageSource source) {
+                            context.read<RequestServiceCubit>().pickAndAddImages(source: source);
+                          },
+                        ),
+                      );
+                    },
                     child: Container(
                       width: 80.w,
                       height: 80.h,

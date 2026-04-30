@@ -6,6 +6,7 @@ import 'package:hulul/core/constants/app_strings.dart';
 import 'package:hulul/core/di/di.dart';
 import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
+import 'package:hulul/core/widgets/custom_app_bar.dart';
 import 'package:hulul/features/main/presentation/bloc/offer/offer_cubit.dart';
 import 'package:hulul/features/main/presentation/bloc/offer/offer_state.dart';
 import 'package:hulul/features/main/presentation/widgets/offer_card.dart';
@@ -23,13 +24,9 @@ class OfferScreen extends StatelessWidget {
               getIt<OfferCubit>()..getOffers(AppStrings.instance.languageCode),
       child: Scaffold(
         backgroundColor: AppColors.white,
-        appBar: AppBar(
-          backgroundColor: AppColors.white,
-          title: Text(
-            AppStrings.instance.offers,
-            style: AppTextStyles.fontCairo22BlackMedium,
-          ),
-          centerTitle: true,
+        appBar: CustomAppBar.homeAppBar(
+          context,
+          title: AppStrings.instance.offers,
         ),
         body: BlocBuilder<OfferCubit, OfferState>(
           builder: (context, state) {
