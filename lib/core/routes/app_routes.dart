@@ -29,6 +29,7 @@ class AppRoutes {
   static const String complaintsList = '/complaints-list';
   static const String createComplaint = '/create-complaint';
   static const String complaintDetails = '/complaint-details';
+  static const String pdfViewer = '/pdf-viewer';
 
   // Add more routes as needed
 

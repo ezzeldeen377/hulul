@@ -13,7 +13,10 @@ abstract class MainRepository {
     String token,
     String langCode,
   );
-  Future<Either<AppException, ServicesResponse>> getServices(String langCode);
+  Future<Either<AppException, ServicesResponse>> getServices(
+    String langCode, {
+    String? token,
+  });
 }
 
 @Injectable(as: MainRepository)
@@ -41,9 +44,12 @@ class MainRepositoryImpl implements MainRepository {
   }
 
   @override
-  Future<Either<AppException, ServicesResponse>> getServices(String langCode) {
+  Future<Either<AppException, ServicesResponse>> getServices(
+    String langCode, {
+    String? token,
+  }) {
     return executeTryCatchRepo(() async {
-      final response = await mainDataSource.getServices(langCode);
+      final response = await mainDataSource.getServices(langCode, token: token);
       return ServicesResponse.fromJson(response);
     });
   }

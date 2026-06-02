@@ -7,6 +7,7 @@ import 'package:injectable/injectable.dart';
 abstract class NotificationsRemoteDataSource {
   Future<Map<String, dynamic>> getUnreadCount(String token, String langCode);
   Future<Map<String, dynamic>> getNotifications(String token, String langCode);
+  Future<Map<String, dynamic>> getTasks(String token, String langCode);
 }
 
 @Injectable(as: NotificationsRemoteDataSource)
@@ -32,6 +33,23 @@ class NotificationsRemoteDataSourceImpl extends NotificationsRemoteDataSource {
       final response = await networkServices.get(
         ApiConstants.notificationsEndpoint,
         headers: {'Authorization': 'Bearer $token', 'lang': langCode},
+      );
+      return jsonDecode(response.body) as Map<String, dynamic>;
+    });
+  }
+
+  @override
+  Future<Map<String, dynamic>> getTasks(String token, String langCode) {
+    return executeTryCatchData(() async {
+      final response = await networkServices.post(
+        ApiConstants.tasksEndpoint,
+        {
+          "status": [],
+          "start_date": null,
+          "end_date": null,
+          "sort": "desc"
+        },
+        headers: {'token': token, 'lang': langCode},
       );
       return jsonDecode(response.body) as Map<String, dynamic>;
     });

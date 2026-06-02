@@ -35,6 +35,7 @@ class MenuBottomSheet extends StatelessWidget {
                 (context, index) => MenuItem(
                   service: services[index],
                   index: index,
+                  parentName: title,
                 ),
           ),
         ],

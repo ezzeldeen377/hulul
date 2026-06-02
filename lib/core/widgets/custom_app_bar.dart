@@ -123,7 +123,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         child: Container(
           width: 40.w,
           height: 40.w,
-          margin: EdgeInsets.all(2.r),
+          margin: EdgeInsets.all(5.r),
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             image: DecorationImage(
@@ -176,7 +176,13 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 isLabelVisible: state.unreadCount > 0,
                 count: state.unreadCount,
                 backgroundColor: AppColors.primaryOrange,
-                child: SvgPicture.asset(AppIcons.notification),
+                child: SvgPicture.asset(
+                  AppIcons.notification,
+                  colorFilter: ColorFilter.mode(
+                    AppColors.primaryOrange,
+                    BlendMode.srcIn,
+                  ),
+                ),
               ),
             );
           },

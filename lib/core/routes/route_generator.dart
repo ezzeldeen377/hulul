@@ -23,6 +23,7 @@ import 'package:hulul/features/notifications/presentation/pages/notifications_sc
 import 'package:hulul/features/calender/presentation/cubit/tracking/tracking_cubit.dart';
 import 'package:hulul/features/calender/presentation/screens/track_task_screen.dart';
 import 'package:hulul/features/main/data/models/services_response.dart';
+import 'package:hulul/core/widgets/pdf_viewer_screen.dart';
 import 'package:hulul/features/main/presentation/bloc/home/home_cubit.dart';
 import 'package:hulul/features/main/presentation/bloc/main/main_cubit.dart';
 import 'package:hulul/features/main/presentation/bloc/request_service/request_service_cubit.dart';
@@ -314,6 +315,14 @@ class RouteGenerator {
             child: ComplaintDetailsScreen(
               complaintId: settings.arguments as int,
             ),
+          ),
+        );
+      case AppRoutes.pdfViewer:
+        final args = settings.arguments as Map<String, dynamic>;
+        return SlidePageRoute(
+          page: PDFViewerScreen(
+            url: args['url'] as String,
+            title: args['title'] as String,
           ),
         );
 

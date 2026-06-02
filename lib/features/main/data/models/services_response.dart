@@ -34,10 +34,12 @@ class ServiceModel {
   final int id;
   final int? parentId;
   final String nameAr;
-  final String nameEn;
+  final String? nameEn;
   final String? descriptionAr;
   final String? descriptionEn;
   final String? image;
+  final String? icon;
+  final bool? isActive;
   final bool isFeatured;
   final List<ServiceModel> children;
 
@@ -45,22 +47,26 @@ class ServiceModel {
     required this.id,
     this.parentId,
     required this.nameAr,
-    required this.nameEn,
+    this.nameEn,
     this.descriptionAr,
     this.descriptionEn,
     this.image,
+    this.icon,
+    this.isActive,
     required this.isFeatured,
     required this.children,
   });
 
   factory ServiceModel.fromJson(Map<String, dynamic> json) => ServiceModel(
         id: json["id"] ?? 0,
-        parentId: json["parent_id"],
+        parentId: json["parent_id"] ?? json["category_id"],
         nameAr: json["name_ar"] ?? "",
         nameEn: json["name_en"] ?? "",
         descriptionAr: json["description_ar"],
         descriptionEn: json["description_en"],
         image: json["image"],
+        icon: json["icon"],
+        isActive: json["is_active"],
         isFeatured: json["is_featured"] ?? false,
         children: json["children"] == null
             ? []
@@ -76,6 +82,8 @@ class ServiceModel {
         "description_ar": descriptionAr,
         "description_en": descriptionEn,
         "image": image,
+        "icon": icon,
+        "is_active": isActive,
         "is_featured": isFeatured,
         "children": List<dynamic>.from(children.map((x) => x.toJson())),
       };
@@ -96,7 +104,7 @@ extension ServiceModelExtension on ServiceModel {
     return serviceColors[id % serviceColors.length];
   }
 
-  String get icon {
+  String get defaultIconAsset {
     switch (id) {
       case 1: // Cleaning
         return AppIcons.ac;

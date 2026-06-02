@@ -16,6 +16,10 @@ import 'package:hulul/features/orders/data/models/tasks_response.dart';
 import 'package:hulul/features/orders/presentation/widgets/order_details/resources_contract_item.dart';
 import 'package:hulul/features/orders/presentation/widgets/order_details/task_info_sections.dart';
 import 'package:hulul/features/settings/presentation/cubit/contracts/contracts_cubit.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:hulul/core/config/global_cubit/general_cubit.dart';
+import 'package:hulul/features/settings/data/models/undertaking_response.dart';
+import 'package:hulul/core/routes/app_routes.dart';
 
 class OrderDetailsScreen extends StatefulWidget {
   const OrderDetailsScreen({
@@ -276,6 +280,62 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                               );
                             },
                           ),
+                      if (widget.taskItem.manualReports.isNotEmpty) ...[
+                        const Divider(),
+                        SizedBox(height: 10.h),
+                        Text(
+                          AppStrings.instance.manualReports,
+                          style: AppTextStyles.fontCairo14DarkBlueMedium,
+                        ),
+                        SizedBox(height: 14.h),
+                        ListView.builder(
+                          shrinkWrap: true,
+                          padding: EdgeInsets.zero,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: widget.taskItem.manualReports.length,
+                          itemBuilder: (context, index) {
+                            final report = widget.taskItem.manualReports[index];
+                            return Card(
+                              margin: EdgeInsets.symmetric(vertical: 6.h),
+                              elevation: 2,
+                              color: AppColors.white,
+                              shadowColor: AppColors.grey.withOpacity(0.1),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12.r),
+                              ),
+                              child: ListTile(
+                                leading: Icon(
+                                  Icons.picture_as_pdf_rounded,
+                                  color: AppColors.orange,
+                                  size: 28.r,
+                                ),
+                                title: Text(
+                                  report.title,
+                                  style:
+                                      AppTextStyles.fontCairo14DarkBlueMedium,
+                                ),
+                                trailing: const Icon(
+                                  Icons.arrow_forward_ios_rounded,
+                                  color: AppColors.grey,
+                                  size: 16,
+                                ),
+                                onTap: () {
+                                  Navigator.pushNamed(
+                                    context,
+                                    AppRoutes.pdfViewer,
+                                    arguments: {
+                                      'url': report.downloadUrl ??
+                                          report.viewUrl ??
+                                          "",
+                                      'title': report.title,
+                                    },
+                                  );
+                                },
+                              ),
+                            );
+                          },
+                        ),
+                      ],
                       if (widget.isFinish!) ...[
                         SizedBox(height: 24.h),
                         Text(

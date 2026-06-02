@@ -55,7 +55,7 @@ class ServiceDetailsScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               sectionTitle(isArabic ? "عنوان الخدمة:" : "Service Title:"),
-              sectionText(title.isNotEmpty ? title : "---"),
+              sectionText(title!.isNotEmpty ? title : "---"),
               space(),
 
               if (description != null && description.isNotEmpty) ...[

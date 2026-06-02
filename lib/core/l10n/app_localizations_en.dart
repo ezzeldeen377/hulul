@@ -15,6 +15,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acceptConditions => 'Accept Conditions';
 
   @override
+  String get acceptUndertaking => 'Accept undertaking';
+
+  @override
   String get activateYourAccount => 'Activate Your Account';
 
   @override
@@ -22,6 +25,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addImage => 'Add Image';
+
+  @override
+  String get address => 'Address';
+
+  @override
+  String get addYourSignature => 'Add your signature';
+
+  @override
+  String get adminResponse => 'Admin Response';
 
   @override
   String get alreadyHaveAccount => 'Already have an account?';
@@ -46,28 +58,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bad => 'Bad';
 
   @override
-  String get dueDate => 'Due Date';
-
-  @override
-  String get overdue => '(Overdue!)';
-
-  @override
   String get browse => 'Browse';
+
+  @override
+  String get buildingData => 'Building Data';
+
+  @override
+  String get buildingName => 'Building Name';
+
+  @override
+  String get buildingType => 'Building Type';
 
   @override
   String get calendar => 'Calendar';
 
   @override
-  String get camera => 'Camera';
-
-  @override
-  String get chooseImageSource => 'Choose Image Source';
-
-  @override
-  String get gallery => 'Gallery';
-
-  @override
   String get callCenter => 'Customer Service';
+
+  @override
+  String get camera => 'Camera';
 
   @override
   String get cancel => 'Cancel';
@@ -76,13 +85,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get changePassword => 'Change Password ';
 
   @override
+  String get chooseImageSource => 'Choose Image Source';
+
+  @override
   String get chooseInterval => 'Choose repair interval';
 
   @override
   String get chooseOrderLocation => 'Choose service location';
 
   @override
+  String get cityDistrict => 'City / District';
+
+  @override
   String get cleaningServices => 'Cleaning Services';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get complaintCreated => 'Complaint created successfully';
+
+  @override
+  String get complaintDetails => 'Complaint Details';
+
+  @override
+  String get complaints => 'Complaints';
 
   @override
   String get complete => 'Completed Orders';
@@ -92,6 +119,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get confirm => 'Confirm';
+
+  @override
+  String get confirmAcceptance => 'Confirm acceptance';
+
+  @override
+  String get confirmRejection => 'Confirm rejection';
 
   @override
   String get contiune => 'contiune';
@@ -106,6 +139,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get createAccount => 'Create Account';
+
+  @override
+  String get createComplaint => 'Create New Complaint';
 
   @override
   String get createPasswordSubtitle =>
@@ -127,10 +163,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteAccount => 'Delete Account';
 
   @override
+  String get deleteSignature => 'Delete signature';
+
+  @override
+  String get description => 'Description';
+
+  @override
   String get done => 'Done';
 
   @override
   String get dontHaveAnAccount => 'Don\'t have an account?';
+
+  @override
+  String get drawYourSignature => 'Draw your signature in the space below';
+
+  @override
+  String get dueDate => 'Due Date';
 
   @override
   String get editProfileTitle => 'Edit Profile';
@@ -175,6 +223,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterVerificationCode => 'Enter code';
 
   @override
+  String get errorAddingSignature => 'Error adding signature';
+
+  @override
   String get fingerPrint => 'Fingerprint';
 
   @override
@@ -190,6 +241,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fullNameHint => 'Enter your full name';
 
   @override
+  String get gallery => 'Gallery';
+
+  @override
+  String get general => 'General';
+
+  @override
   String get good => 'Good';
 
   @override
@@ -197,6 +254,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hey => 'Hey,';
+
+  @override
+  String get high => 'High';
 
   @override
   String get home => 'Home';
@@ -236,10 +296,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logout => 'Log Out';
 
   @override
+  String get low => 'Low';
+
+  @override
   String get maintanceOffers => 'Free Maintenance Offer';
 
   @override
   String get maintenanceServices => 'Maintenance Services';
+
+  @override
+  String get manualReports => 'Manual Reports';
+
+  @override
+  String get medium => 'Medium';
 
   @override
   String get min => 'Min';
@@ -270,6 +339,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noCalendarThisDay => 'There are no appointments today';
+
+  @override
+  String get noComplaints => 'No complaints yet';
 
   @override
   String get noEmployee => 'No Employee';
@@ -363,6 +435,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get otpIsIncorrect => 'OTP is incorrect';
 
   @override
+  String get overdue => '(Overdue!)';
+
+  @override
   String get paid => 'Paid';
 
   @override
@@ -420,6 +495,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pleaseEnterPassword => 'Please enter a password';
 
   @override
+  String get pleaseSignFirst => 'Please sign first';
+
+  @override
+  String get priority => 'Priority';
+
+  @override
   String get privacyPolicy => 'Privacy Policy';
 
   @override
@@ -429,13 +510,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rateService => 'Rate the service';
 
   @override
+  String get rating => 'Rating';
+
+  @override
+  String get rejectionReason => 'Rejection reason';
+
+  @override
+  String get rejectUndertaking => 'Reject undertaking';
+
+  @override
   String get rememberMe => 'Remember Me';
+
+  @override
+  String get reply => 'Reply';
+
+  @override
+  String get replySent => 'Reply sent successfully';
 
   @override
   String get requestedTask => 'Task requested';
 
   @override
-  String get requestService => 'Request Service';
+  String get requestService => 'Request your service now';
 
   @override
   String get resendCode => 'Resend Code';
@@ -462,10 +558,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saveNewPassword => 'Save New Password';
 
   @override
+  String get saveSignature => 'Save signature';
+
+  @override
+  String get selectAttachment => 'Select Attachment';
+
+  @override
   String get selectLanguage => 'select Language';
 
   @override
   String get selectLocation => 'Please select the service location';
+
+  @override
+  String get service => 'Service';
 
   @override
   String get serviceDetails => 'Service Information';
@@ -480,10 +585,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get showDetails => 'Show Details';
 
   @override
+  String get signatureAdded => 'Signature added';
+
+  @override
+  String get signatureAddedSuccessfully => 'Signature added successfully';
+
+  @override
   String get signIn => 'Sign In';
 
   @override
   String get signUpAgreement => 'By signing up you agree to our';
+
+  @override
+  String get subject => 'Subject';
+
+  @override
+  String get submit => 'Submit';
+
+  @override
+  String get tapToSignHint => 'Tap on the place where you want to sign';
 
   @override
   String get task_arrived => 'Arrived';
@@ -553,6 +673,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get thereIsNoPaymentsHistory => 'There is no payments history';
 
   @override
+  String get ticketNumber => 'Ticket Number';
+
+  @override
   String get to => 'to';
 
   @override
@@ -574,6 +697,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get type => 'Type';
 
   @override
+  String get undertakingAccepted => 'Accepted';
+
+  @override
+  String get undertakingCompleted => 'Completed';
+
+  @override
+  String get undertakingPending => 'Pending';
+
+  @override
+  String get undertakingRejected => 'Rejected';
+
+  @override
   String get underTakings => 'Undertakings';
 
   @override
@@ -587,6 +722,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updatePersonalInfo => 'Update Personal Information';
+
+  @override
+  String get urgent => 'Urgent';
 
   @override
   String get validatorEmptyField => 'This field cannot be empty.';
@@ -624,6 +762,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get verify => 'Verify';
 
   @override
+  String get viewUndertaking => 'View undertaking';
+
+  @override
   String get visitationCancel => 'Visit has been cancelled';
 
   @override
@@ -633,6 +774,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get week => 'Week';
 
   @override
+  String get writeRejectionReason => 'Write rejection reason...';
+
+  @override
   String get youAreOutOfInsurance => 'You are out of insurance';
 
   @override
@@ -640,145 +784,4 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get yourPassword => 'Your Password';
-
-  @override
-  String get buildingData => 'Building Data';
-
-  @override
-  String get buildingName => 'Building Name';
-
-  @override
-  String get buildingType => 'Building Type';
-
-  @override
-  String get cityDistrict => 'City / District';
-
-  @override
-  String get address => 'Address';
-
-  @override
-  String get complaints => 'Complaints';
-
-  @override
-  String get noComplaints => 'No complaints yet';
-
-  @override
-  String get createComplaint => 'Create New Complaint';
-
-  @override
-  String get subject => 'Subject';
-
-  @override
-  String get description => 'Description';
-
-  @override
-  String get ticketNumber => 'Ticket Number';
-
-  @override
-  String get priority => 'Priority';
-
-  @override
-  String get submit => 'Submit';
-
-  @override
-  String get reply => 'Reply';
-
-  @override
-  String get low => 'Low';
-
-  @override
-  String get medium => 'Medium';
-
-  @override
-  String get high => 'High';
-
-  @override
-  String get general => 'General';
-
-  @override
-  String get service => 'Service';
-
-  @override
-  String get rating => 'Rating';
-
-  @override
-  String get selectAttachment => 'Select Attachment';
-
-  @override
-  String get complaintCreated => 'Complaint created successfully';
-
-  @override
-  String get replySent => 'Reply sent successfully';
-
-  @override
-  String get adminResponse => 'Admin Response';
-
-  @override
-  String get complaintDetails => 'Complaint Details';
-
-  @override
-  String get urgent => 'Urgent';
-
-  @override
-  String get signatureAdded => 'Signature added';
-
-  @override
-  String get deleteSignature => 'Delete signature';
-
-  @override
-  String get viewUndertaking => 'View undertaking';
-
-  @override
-  String get acceptUndertaking => 'Accept undertaking';
-
-  @override
-  String get rejectUndertaking => 'Reject undertaking';
-
-  @override
-  String get pleaseSignFirst => 'Please sign first';
-
-  @override
-  String get confirmAcceptance => 'Confirm acceptance';
-
-  @override
-  String get confirmRejection => 'Confirm rejection';
-
-  @override
-  String get rejectionReason => 'Rejection reason';
-
-  @override
-  String get writeRejectionReason => 'Write rejection reason...';
-
-  @override
-  String get signatureAddedSuccessfully => 'Signature added successfully';
-
-  @override
-  String get errorAddingSignature => 'Error adding signature';
-
-  @override
-  String get tapToSignHint => 'Tap on the place where you want to sign';
-
-  @override
-  String get addYourSignature => 'Add your signature';
-
-  @override
-  String get drawYourSignature => 'Draw your signature in the space below';
-
-  @override
-  String get clear => 'Clear';
-
-  @override
-  String get saveSignature => 'Save signature';
-
-  @override
-  String get undertakingAccepted => 'Accepted';
-
-  @override
-  String get undertakingRejected => 'Rejected';
-
-  @override
-  String get undertakingPending => 'Pending';
-
-  @override
-  String get undertakingCompleted => 'Completed';
 }

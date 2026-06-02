@@ -76,25 +76,57 @@ class RequestServiceScreen extends StatelessWidget {
 
                   BlocBuilder<RequestServiceCubit, RequestServiceState>(
                     builder: (context, state) {
-                      return CustomDropdownMenu(
-                        value: state.selectedService,
-                        hint: AppStrings.instance.enterServiceType,
-                        onChanged: (p0) {
-                          cubit.updateServiceSelected(p0);
-                        },
-                        backgroundColor: AppColors.white,
-                        items:
-                            context.read<RequestServiceCubit>().state.services,
-                        itemToString:
-                            (p0) =>
-                                context
-                                            .read<GeneralCubit>()
-                                            .currentLocale
-                                            .languageCode ==
-                                        'ar'
-                                    ? p0.nameAr
-                                    : p0.nameEn,
-                        horizontalPadding: 24,
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          CustomDropdownMenu(
+                            value: state.selectedService,
+                            hint: AppStrings.instance.enterServiceType,
+                            onChanged: (p0) {
+                              cubit.updateServiceSelected(p0);
+                            },
+                            backgroundColor: AppColors.white,
+                            items: state.services,
+                            itemToString:
+                                (p0) =>
+                                    context
+                                                .read<GeneralCubit>()
+                                                .currentLocale
+                                                .languageCode ==
+                                            'ar'
+                                        ? p0.nameAr
+                                        : p0.nameEn!,
+                            horizontalPadding: 24,
+                          ),
+                          if (state.selectedService != null &&
+                              state.selectedService!.children.isNotEmpty) ...[
+                            SizedBox(height: 10.h),
+                            buildTitle(
+                              AppStrings.instance.service,
+                              isRequired: true,
+                            ),
+                            SizedBox(height: 10.h),
+                            CustomDropdownMenu(
+                              value: state.selectedSubService,
+                              hint: AppStrings.instance.enterServiceType,
+                              onChanged: (p0) {
+                                cubit.updateSubServiceSelected(p0);
+                              },
+                              backgroundColor: AppColors.white,
+                              items: state.selectedService!.children,
+                              itemToString:
+                                  (p0) =>
+                                      context
+                                                  .read<GeneralCubit>()
+                                                  .currentLocale
+                                                  .languageCode ==
+                                              'ar'
+                                          ? p0.nameAr
+                                          : p0.nameEn!,
+                              horizontalPadding: 24,
+                            ),
+                          ],
+                        ],
                       );
                     },
                   ),
@@ -162,6 +194,18 @@ class RequestServiceScreen extends StatelessWidget {
                               if (cubit.state.selectedBuilding == null) {
                                 CustomToast.showFailure(
                                   AppStrings.instance.selectLocation,
+                                );
+                                return;
+                              }
+                              if (cubit.state.selectedService != null &&
+                                  cubit
+                                      .state
+                                      .selectedService!
+                                      .children
+                                      .isNotEmpty &&
+                                  cubit.state.selectedSubService == null) {
+                                CustomToast.showFailure(
+                                  AppStrings.instance.enterServiceType,
                                 );
                                 return;
                               }

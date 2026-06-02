@@ -12,11 +12,13 @@ import 'package:hulul/core/config/global_cubit/general_cubit.dart';
 import 'package:hulul/features/main/data/models/services_response.dart';
 import 'package:hulul/features/main/presentation/bloc/home/home_cubit.dart';
 import 'package:hulul/features/main/presentation/widgets/menu_bottom_sheet.dart';
+import 'package:hulul/features/main/presentation/widgets/service_image.dart';
 
 class MenuItem extends StatelessWidget {
-  const MenuItem({super.key, required this.index, required this.service});
+  const MenuItem({super.key, required this.index, required this.service, this.parentName});
   final ServiceModel service;
   final int index;
+  final String? parentName;
 
   @override
   Widget build(BuildContext context) {
@@ -43,42 +45,9 @@ class MenuItem extends StatelessWidget {
         child: Column(
           children: [
             Expanded(
-              child: SizedBox(
-                width: double.infinity,
-                child:
-                    service.image != null && service.image!.isNotEmpty
-                        ? (service.image!.endsWith('.svg')
-                            ? SvgPicture.network(
-                              service.image!,
-                              fit: BoxFit.cover,
-                              placeholderBuilder:
-                                  (_) => Center(
-                                    child: SvgPicture.asset(
-                                      service.icon,
-                                      width: 30.w,
-                                      height: 30.h,
-                                    ),
-                                  ),
-                            )
-                            : CachedNetworkImage(
-                              imageUrl: service.image!,
-                              fit: BoxFit.cover,
-                              errorWidget:
-                                  (context, error, stackTrace) => Center(
-                                    child: SvgPicture.asset(
-                                      service.icon,
-                                      width: 30.w,
-                                      height: 30.h,
-                                    ),
-                                  ),
-                            ))
-                        : Center(
-                          child: SvgPicture.asset(
-                            service.icon,
-                            width: 30.w,
-                            height: 30.h,
-                          ),
-                        ),
+              child: ServiceImage(
+                service: service,
+                parentName: parentName,
               ),
             ),
             Padding(
@@ -86,7 +55,7 @@ class MenuItem extends StatelessWidget {
               child: Text(
                 context.read<GeneralCubit>().currentLocale.languageCode == 'ar'
                     ? service.nameAr
-                    : service.nameEn,
+                    : service.nameEn ?? service.nameAr,
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,

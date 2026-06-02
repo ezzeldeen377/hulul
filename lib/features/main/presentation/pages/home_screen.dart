@@ -52,7 +52,10 @@ class _HomeScreenState extends State<HomeScreen> {
       generalCubit.state.token!,
       generalCubit.currentLocale.languageCode,
     );
-    homeCubit.getServices(generalCubit.currentLocale.languageCode);
+    homeCubit.getServices(
+      generalCubit.currentLocale.languageCode,
+      token: generalCubit.state.token,
+    );
     await generalCubit.getTasks(
       generalCubit.state.token!,
       generalCubit.currentLocale.languageCode,
@@ -79,6 +82,7 @@ class _HomeScreenState extends State<HomeScreen> {
       );
       context.read<HomeCubit>().getServices(
         generalCubit.currentLocale.languageCode,
+        token: generalCubit.state.token,
       );
     });
   }
@@ -196,10 +200,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                       shrinkWrap: true,
                                       physics:
                                           const NeverScrollableScrollPhysics(),
-                                      crossAxisCount: 3,
+                                      crossAxisCount: 2,
                                       mainAxisSpacing: 16.h,
                                       crossAxisSpacing: 12.w,
-                                      childAspectRatio: 105.w / 100.h,
+                                      childAspectRatio: 137.w / 120.h,
                                       children:
                                           state.isLoading
                                               ? List.generate(
@@ -227,7 +231,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                                                   .languageCode ==
                                                               'ar'
                                                           ? service.nameAr
-                                                          : service.nameEn,
+                                                          : service.nameEn ??
+                                                              service.nameAr,
                                                   subServices: service.children,
                                                 );
                                               }).toList(),

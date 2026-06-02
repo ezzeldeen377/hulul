@@ -46,7 +46,11 @@ class RequestServiceCubit extends Cubit<RequestServiceState> {
   }
 
   void updateServiceSelected(ServiceModel? service) {
-    emit(state.copyWith(selectedService: service));
+    emit(state.copyWith(selectedService: service, selectedSubService: null));
+  }
+
+  void updateSubServiceSelected(ServiceModel? subService) {
+    emit(state.copyWith(selectedSubService: subService));
   }
 
   void updateLocation(LatLng location) {
@@ -100,7 +104,27 @@ class RequestServiceCubit extends Cubit<RequestServiceState> {
   }
 
   void initialServices(List<ServiceModel> services) {
-    emit(state.copyWith(services: services));
+    ServiceModel? currentService = state.selectedService;
+    ServiceModel? currentSubService = state.selectedSubService;
+
+    if (currentService != null && currentService.parentId != null) {
+      final parent = services.firstWhere(
+        (element) => element.id == currentService!.parentId,
+        orElse: () => currentService!,
+      );
+      if (parent != currentService) {
+        currentSubService = currentService;
+        currentService = parent;
+      }
+    }
+
+    emit(
+      state.copyWith(
+        services: services,
+        selectedService: currentService,
+        selectedSubService: currentSubService,
+      ),
+    );
   }
 
   void changeSelectedLocation(LatLng? location) {
@@ -135,7 +159,7 @@ class RequestServiceCubit extends Cubit<RequestServiceState> {
     return RequestOrderModel(
       clientId: userId,
       details: descriptionController.text,
-      typeId: state.selectedService?.id ?? 8,
+      typeId: state.selectedSubService?.id ?? state.selectedService?.id ?? 8,
       buildingId: state.selectedBuilding!.id,
       taskBuildingAddress: state.selectedBuilding?.address ?? "",
       startDate: state.selectedDate ?? DateTime.now(),

@@ -15,6 +15,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get acceptConditions => 'قبول الشروط';
 
   @override
+  String get acceptUndertaking => 'قبول التعهد';
+
+  @override
   String get activateYourAccount => 'تفعيل حسابك';
 
   @override
@@ -22,6 +25,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get addImage => 'اضف صور';
+
+  @override
+  String get address => 'العنوان';
+
+  @override
+  String get addYourSignature => 'أضف توقيعك';
+
+  @override
+  String get adminResponse => 'رد الإدارة';
 
   @override
   String get alreadyHaveAccount => 'لديك حساب بالفعل؟';
@@ -45,28 +57,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bad => 'سيء';
 
   @override
-  String get dueDate => 'تاريخ الاستحقاق';
-
-  @override
-  String get overdue => '(متأخر!)';
-
-  @override
   String get browse => 'تصفح';
+
+  @override
+  String get buildingData => 'بيانات العقار';
+
+  @override
+  String get buildingName => 'اسم المبنى';
+
+  @override
+  String get buildingType => 'نوع المبنى';
 
   @override
   String get calendar => 'المواعيد';
 
   @override
-  String get camera => 'الكاميرا';
-
-  @override
-  String get chooseImageSource => 'اختر مصدر الصور';
-
-  @override
-  String get gallery => 'المعرض';
-
-  @override
   String get callCenter => 'خدمة العملاء';
+
+  @override
+  String get camera => 'الكاميرا';
 
   @override
   String get cancel => 'الغاء';
@@ -75,13 +84,31 @@ class AppLocalizationsAr extends AppLocalizations {
   String get changePassword => 'تغيير كلمة المرور';
 
   @override
+  String get chooseImageSource => 'اختر مصدر الصور';
+
+  @override
   String get chooseInterval => 'اختر فترة الاصلاح';
 
   @override
   String get chooseOrderLocation => 'اختر موقع الخدمة';
 
   @override
+  String get cityDistrict => 'المدينة / الحي';
+
+  @override
   String get cleaningServices => 'خدمات التنظيف';
+
+  @override
+  String get clear => 'مسح';
+
+  @override
+  String get complaintCreated => 'تم إنشاء الشكوى بنجاح';
+
+  @override
+  String get complaintDetails => 'تفاصيل الشكوى';
+
+  @override
+  String get complaints => 'الشكاوى';
 
   @override
   String get complete => 'طلبات تمت';
@@ -91,6 +118,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get confirm => 'تأكيد';
+
+  @override
+  String get confirmAcceptance => 'تأكيد القبول';
+
+  @override
+  String get confirmRejection => 'تأكيد الرفض';
 
   @override
   String get contiune => 'متابعة';
@@ -105,6 +138,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get createAccount => 'إنشاء حساب';
+
+  @override
+  String get createComplaint => 'إنشاء شكوى جديدة';
 
   @override
   String get createPasswordSubtitle =>
@@ -126,10 +162,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deleteAccount => 'حذف الحساب';
 
   @override
+  String get deleteSignature => 'حذف التوقيع';
+
+  @override
+  String get description => 'الوصف';
+
+  @override
   String get done => 'تم';
 
   @override
   String get dontHaveAnAccount => 'ليس لديك حساب؟';
+
+  @override
+  String get drawYourSignature => 'ارسم توقيعك في المساحة أدناه';
+
+  @override
+  String get dueDate => 'تاريخ الاستحقاق';
 
   @override
   String get editProfileTitle => 'تعديل الملف الشخصي';
@@ -174,6 +222,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get enterVerificationCode => 'أدخل الرمز';
 
   @override
+  String get errorAddingSignature => 'حدث خطأ أثناء إضافة التوقيع';
+
+  @override
   String get fingerPrint => 'بصمة الإصبع';
 
   @override
@@ -189,6 +240,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fullNameHint => 'أدخل اسمك الكامل';
 
   @override
+  String get gallery => 'المعرض';
+
+  @override
+  String get general => 'عام';
+
+  @override
   String get good => 'جيد';
 
   @override
@@ -196,6 +253,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hey => 'مرحباً،';
+
+  @override
+  String get high => 'عالي';
 
   @override
   String get home => 'الرئيسية';
@@ -235,10 +295,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get logout => 'تسجيل الخروج';
 
   @override
+  String get low => 'منخفض';
+
+  @override
   String get maintanceOffers => 'عرض الصيانة المجانية';
 
   @override
   String get maintenanceServices => 'خدمات الصيانة';
+
+  @override
+  String get manualReports => 'التقارير اليدوية';
+
+  @override
+  String get medium => 'متوسط';
 
   @override
   String get min => 'دقيقة';
@@ -269,6 +338,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noCalendarThisDay => 'لا يوجد اي مواعيد اليوم';
+
+  @override
+  String get noComplaints => 'لا توجد شكاوى حتى الآن';
 
   @override
   String get noEmployee => 'لا يوجد موظفين';
@@ -362,6 +434,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get otpIsIncorrect => 'رمز التحقق غير صحيح';
 
   @override
+  String get overdue => '(متأخر!)';
+
+  @override
   String get paid => 'تم الدفع';
 
   @override
@@ -419,6 +494,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pleaseEnterPassword => 'يرجى إدخال كلمة المرور';
 
   @override
+  String get pleaseSignFirst => 'يرجى التوقيع أولاً';
+
+  @override
+  String get priority => 'الأولوية';
+
+  @override
   String get privacyPolicy => 'سياسة الخصوصية';
 
   @override
@@ -428,13 +509,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rateService => 'قيم الخدمة';
 
   @override
+  String get rating => 'التقييم';
+
+  @override
+  String get rejectionReason => 'سبب الرفض';
+
+  @override
+  String get rejectUndertaking => 'رفض التعهد';
+
+  @override
   String get rememberMe => 'تذكرني';
+
+  @override
+  String get reply => 'رد';
+
+  @override
+  String get replySent => 'تم إرسال الرد بنجاح';
 
   @override
   String get requestedTask => 'طلب المهمة';
 
   @override
-  String get requestService => 'طلب خدمة';
+  String get requestService => 'اطلب خدمتك الان';
 
   @override
   String get resendCode => 'إعادة إرسال الرمز';
@@ -461,10 +557,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get saveNewPassword => 'حفظ كلمة المرور الجديدة';
 
   @override
+  String get saveSignature => 'حفظ التوقيع';
+
+  @override
+  String get selectAttachment => 'اختر مرفق';
+
+  @override
   String get selectLanguage => 'اختر اللغة';
 
   @override
   String get selectLocation => 'برجاء اختيار موقع الخدمة';
+
+  @override
+  String get service => 'خدمة';
 
   @override
   String get serviceDetails => 'معلومات عن الخدمة';
@@ -479,10 +584,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get showDetails => 'عرض التفاصيل';
 
   @override
+  String get signatureAdded => 'تم إضافة التوقيع';
+
+  @override
+  String get signatureAddedSuccessfully => 'تم إضافة التوقيع بنجاح';
+
+  @override
   String get signIn => 'تسجيل الدخول ';
 
   @override
   String get signUpAgreement => 'بالتسجيل أنت توافق على ';
+
+  @override
+  String get subject => 'العنوان';
+
+  @override
+  String get submit => 'إرسال';
+
+  @override
+  String get tapToSignHint => 'اضغط على المكان المراد التوقيع فيه';
 
   @override
   String get task_arrived => 'تم الوصول';
@@ -552,6 +672,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get thereIsNoPaymentsHistory => 'لا يوجد سجل مدفوعات';
 
   @override
+  String get ticketNumber => 'رقم التذكرة';
+
+  @override
   String get to => 'الي';
 
   @override
@@ -573,6 +696,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get type => 'النوع';
 
   @override
+  String get undertakingAccepted => 'تم القبول';
+
+  @override
+  String get undertakingCompleted => 'مكتمل';
+
+  @override
+  String get undertakingPending => 'قيد الانتظار';
+
+  @override
+  String get undertakingRejected => 'تم الرفض';
+
+  @override
   String get underTakings => 'التعهدات';
 
   @override
@@ -586,6 +721,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get updatePersonalInfo => 'تعديل البيانات الشخصية';
+
+  @override
+  String get urgent => 'عاجل';
 
   @override
   String get validatorEmptyField => 'هذا الحقل لا يمكن أن يكون فارغًا.';
@@ -623,6 +761,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get verify => 'تحقق';
 
   @override
+  String get viewUndertaking => 'عرض التعهد';
+
+  @override
   String get visitationCancel => 'تم الغاء الزيارة';
 
   @override
@@ -632,6 +773,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get week => 'اسبوع';
 
   @override
+  String get writeRejectionReason => 'اكتب سبب رفض التعهد...';
+
+  @override
   String get youAreOutOfInsurance => 'انت خارج التامين';
 
   @override
@@ -639,145 +783,4 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get yourPassword => 'كلمة المرور';
-
-  @override
-  String get buildingData => 'بيانات العقار';
-
-  @override
-  String get buildingName => 'اسم المبنى';
-
-  @override
-  String get buildingType => 'نوع المبنى';
-
-  @override
-  String get cityDistrict => 'المدينة / الحي';
-
-  @override
-  String get address => 'العنوان';
-
-  @override
-  String get complaints => 'الشكاوى';
-
-  @override
-  String get noComplaints => 'لا توجد شكاوى حتى الآن';
-
-  @override
-  String get createComplaint => 'إنشاء شكوى جديدة';
-
-  @override
-  String get subject => 'العنوان';
-
-  @override
-  String get description => 'الوصف';
-
-  @override
-  String get ticketNumber => 'رقم التذكرة';
-
-  @override
-  String get priority => 'الأولوية';
-
-  @override
-  String get submit => 'إرسال';
-
-  @override
-  String get reply => 'رد';
-
-  @override
-  String get low => 'منخفض';
-
-  @override
-  String get medium => 'متوسط';
-
-  @override
-  String get high => 'عالي';
-
-  @override
-  String get general => 'عام';
-
-  @override
-  String get service => 'خدمة';
-
-  @override
-  String get rating => 'التقييم';
-
-  @override
-  String get selectAttachment => 'اختر مرفق';
-
-  @override
-  String get complaintCreated => 'تم إنشاء الشكوى بنجاح';
-
-  @override
-  String get replySent => 'تم إرسال الرد بنجاح';
-
-  @override
-  String get adminResponse => 'رد الإدارة';
-
-  @override
-  String get complaintDetails => 'تفاصيل الشكوى';
-
-  @override
-  String get urgent => 'عاجل';
-
-  @override
-  String get signatureAdded => 'تم إضافة التوقيع';
-
-  @override
-  String get deleteSignature => 'حذف التوقيع';
-
-  @override
-  String get viewUndertaking => 'عرض التعهد';
-
-  @override
-  String get acceptUndertaking => 'قبول التعهد';
-
-  @override
-  String get rejectUndertaking => 'رفض التعهد';
-
-  @override
-  String get pleaseSignFirst => 'يرجى التوقيع أولاً';
-
-  @override
-  String get confirmAcceptance => 'تأكيد القبول';
-
-  @override
-  String get confirmRejection => 'تأكيد الرفض';
-
-  @override
-  String get rejectionReason => 'سبب الرفض';
-
-  @override
-  String get writeRejectionReason => 'اكتب سبب رفض التعهد...';
-
-  @override
-  String get signatureAddedSuccessfully => 'تم إضافة التوقيع بنجاح';
-
-  @override
-  String get errorAddingSignature => 'حدث خطأ أثناء إضافة التوقيع';
-
-  @override
-  String get tapToSignHint => 'اضغط على المكان المراد التوقيع فيه';
-
-  @override
-  String get addYourSignature => 'أضف توقيعك';
-
-  @override
-  String get drawYourSignature => 'ارسم توقيعك في المساحة أدناه';
-
-  @override
-  String get clear => 'مسح';
-
-  @override
-  String get saveSignature => 'حفظ التوقيع';
-
-  @override
-  String get undertakingAccepted => 'تم القبول';
-
-  @override
-  String get undertakingRejected => 'تم الرفض';
-
-  @override
-  String get undertakingPending => 'قيد الانتظار';
-
-  @override
-  String get undertakingCompleted => 'مكتمل';
 }

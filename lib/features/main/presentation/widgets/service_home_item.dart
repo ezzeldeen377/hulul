@@ -13,6 +13,7 @@ import 'package:hulul/core/config/global_cubit/general_cubit.dart';
 import 'package:hulul/features/main/data/models/services_response.dart';
 import 'package:hulul/features/main/presentation/bloc/home/home_cubit.dart';
 import 'package:hulul/features/main/presentation/widgets/menu_bottom_sheet.dart';
+import 'package:hulul/features/main/presentation/widgets/service_image.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class ServiceHomeItem extends StatelessWidget {
@@ -79,49 +80,7 @@ class ServiceHomeItem extends StatelessWidget {
         child: Column(
           children: [
             Expanded(
-              child: SizedBox(
-                width: double.infinity,
-                child:
-                    service.image != null && service.image!.isNotEmpty
-                        ? (service.image!.endsWith('.svg')
-                            ? Skeleton.ignore(
-                              child: SvgPicture.network(
-                                service.image!,
-                                fit: BoxFit.cover,
-                                placeholderBuilder:
-                                    (_) => Center(
-                                      child: SvgPicture.asset(
-                                        service.icon,
-                                        width: 30.w,
-                                        height: 30.h,
-                                      ),
-                                    ),
-                              ),
-                            )
-                            : Skeleton.ignore(
-                              child: CachedNetworkImage(
-                                imageUrl: service.image!,
-                                fit: BoxFit.cover,
-                                errorWidget:
-                                    (context, error, stackTrace) => Center(
-                                      child: SvgPicture.asset(
-                                        service.icon,
-                                        width: 30.w,
-                                        height: 30.h,
-                                      ),
-                                    ),
-                              ),
-                            ))
-                        : Skeleton.ignore(
-                          child: Center(
-                            child: SvgPicture.asset(
-                              service.icon,
-                              width: 30.w,
-                              height: 30.h,
-                            ),
-                          ),
-                        ),
-              ),
+              child: ServiceImage(service: service),
             ),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 6.h),
@@ -134,7 +93,7 @@ class ServiceHomeItem extends StatelessWidget {
                                 .languageCode ==
                             'ar'
                         ? service.nameAr
-                        : service.nameEn),
+                        : service.nameEn ?? service.nameAr),
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,

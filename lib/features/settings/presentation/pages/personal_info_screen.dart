@@ -198,6 +198,54 @@ class PersonalInfoScreen extends StatelessWidget {
                     },
                   ),
 
+                if (generalCubit.state.user?.contract.pdfDownloadUrl != null) ...[
+                  SizedBox(height: 10.h),
+                  buildTitle(
+                    generalCubit.currentLocale.languageCode == 'ar'
+                        ? "عقد العميل"
+                        : "Client Contract",
+                  ),
+                  SizedBox(height: 10.h),
+                  Card(
+                    elevation: 2,
+                    color: AppColors.white,
+                    shadowColor: AppColors.grey.withOpacity(0.1),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12.r),
+                    ),
+                    child: ListTile(
+                      leading: Icon(
+                        Icons.picture_as_pdf_rounded,
+                        color: AppColors.orange,
+                        size: 28.r,
+                      ),
+                      title: Text(
+                        generalCubit.currentLocale.languageCode == 'ar'
+                            ? "عرض العقد"
+                            : "View Contract",
+                        style: AppTextStyles.fontCairo14DarkBlueMedium,
+                      ),
+                      trailing: const Icon(
+                        Icons.arrow_forward_ios_rounded,
+                        color: AppColors.grey,
+                        size: 16,
+                      ),
+                      onTap: () {
+                        Navigator.pushNamed(
+                          context,
+                          AppRoutes.pdfViewer,
+                          arguments: {
+                            'url': generalCubit.state.user!.contract.pdfDownloadUrl!,
+                            'title': generalCubit.currentLocale.languageCode == 'ar'
+                                ? "عرض العقد"
+                                : "View Contract",
+                          },
+                        );
+                      },
+                    ),
+                  ),
+                ],
+
                 SizedBox(height: 40.h),
               ],
             ),

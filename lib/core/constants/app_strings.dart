@@ -168,6 +168,7 @@ class AppStrings {
   String get location => _l10n.location;
   String get logout => _l10n.logout;
   String get maintenanceServices => _l10n.maintenanceServices;
+  String get manualReports => _l10n.manualReports;
   String get notificationActivate => _l10n.notificationActivate;
   String get notificationNotActivate => _l10n.notificationNotActivate;
   String get notifications => _l10n.notifications;

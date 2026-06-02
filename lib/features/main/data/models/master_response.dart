@@ -119,12 +119,11 @@ class Service {
 
   Service({required this.id, required this.name, this.image});
 
-  Service copyWith({int? id, String? name, String? image}) =>
-      Service(
-        id: id ?? this.id,
-        name: name ?? this.name,
-        image: image ?? this.image,
-      );
+  Service copyWith({int? id, String? name, String? image}) => Service(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    image: image ?? this.image,
+  );
 
   factory Service.fromJson(Map<String, dynamic> json) => Service(
     id: json["id"],
@@ -133,8 +132,8 @@ class Service {
   );
 
   Map<String, dynamic> toJson() => {
-    "id": id, 
-    "name": name, 
+    "id": id,
+    "name": name,
     "image": image,
   };
 

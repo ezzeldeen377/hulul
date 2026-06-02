@@ -11,6 +11,10 @@ import 'package:skeletonizer/skeletonizer.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hulul/core/constants/app_icons.dart';
+import 'package:hulul/core/routes/app_routes.dart';
+import 'package:hulul/features/orders/data/models/tasks_response.dart';
+import 'package:hulul/features/auth/data/models/login_response.dart';
+import 'package:hulul/features/main/data/models/master_response.dart';
 
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
@@ -133,100 +137,181 @@ class _NotificationTile extends StatelessWidget {
 
   const _NotificationTile({required this.notification});
 
+  Color _getNotificationColor(String? color) {
+    switch (color) {
+      case 'primary':
+        return AppColors.orange;
+      case 'warning':
+        return AppColors.yellow;
+      case 'success':
+        return AppColors.greenSuccess;
+      case 'danger':
+        return Colors.red;
+      default:
+        return AppColors.orange;
+    }
+  }
+
+  String _getNotificationIcon(String? type) {
+    if (type == null) return AppIcons.notification;
+    if (type.contains('Complaint')) return AppIcons.detailsIcon;
+    if (type.contains('TaskCompleted')) return AppIcons.success;
+    if (type.contains('TaskDeleted')) return AppIcons.trash;
+    if (type.contains('TaskCreated')) return AppIcons.requested;
+    return AppIcons.notification;
+  }
+
   @override
   Widget build(BuildContext context) {
     final bool isRead = notification.readAt != null;
+    final Color themeColor = _getNotificationColor(notification.color);
+    final String iconPath = _getNotificationIcon(notification.type);
 
-    return Container(
-      padding: EdgeInsets.all(12.w),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(16.r),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.grey.withOpacity(0.06),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-        border: !isRead
-            ? Border.all(color: AppColors.orange.withOpacity(0.3), width: 1.2)
-            : Border.all(color: AppColors.lightGrey.withOpacity(0.4), width: 1),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Left Icon Circle
-          Container(
-            padding: EdgeInsets.all(10.w),
-            decoration: BoxDecoration(
-              color: isRead
-                  ? AppColors.lighterGrey.withOpacity(0.8)
-                  : AppColors.orange.withOpacity(0.1),
-              shape: BoxShape.circle,
+    final bool isClickable =
+        notification.dataType != NotificationDataType.unknown &&
+        notification.dataId != null;
+
+    return InkWell(
+      onTap: isClickable
+          ? () async {
+              if (notification.dataType == NotificationDataType.complaint) {
+                Navigator.of(context).pushNamed(
+                  AppRoutes.complaintDetails,
+                  arguments: notification.dataId,
+                );
+              } else if (notification.dataType == NotificationDataType.task) {
+                showDialog(
+                  context: context,
+                  barrierDismissible: false,
+                  builder: (context) => const Center(
+                    child: CircularProgressIndicator(),
+                  ),
+                );
+                try {
+                  final generalCubit = context.read<GeneralCubit>();
+                  final task = await context.read<NotificationsCubit>().getTaskDetails(
+                    notification.dataId!,
+                    generalCubit.state.token!,
+                    generalCubit.currentLocale.languageCode,
+                  );
+
+                  if (context.mounted) {
+                    Navigator.of(context).pop(); // Dismiss loading
+                  }
+
+                  if (task != null && context.mounted) {
+                    Navigator.of(context).pushNamed(
+                      AppRoutes.orderDetails,
+                      arguments: task,
+                    );
+                  }
+                } catch (e) {
+                  if (context.mounted) {
+                    Navigator.of(context).pop(); // Dismiss loading
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(e.toString().replaceAll('Exception: ', ''))),
+                    );
+                  }
+                }
+              }
+            }
+          : null,
+      borderRadius: BorderRadius.circular(16.r),
+      child: Container(
+        padding: EdgeInsets.all(12.w),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(16.r),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.grey.withOpacity(0.06),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
             ),
-            child: SvgPicture.asset(
-              AppIcons.notification,
-              width: 18.w,
-              height: 18.w,
-              colorFilter: ColorFilter.mode(
-                isRead ? AppColors.grey : AppColors.orange,
-                BlendMode.srcIn,
+          ],
+          border: !isRead
+              ? Border.all(color: themeColor.withOpacity(0.3), width: 1.2)
+              : Border.all(color: AppColors.lightGrey.withOpacity(0.4), width: 1),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Left Icon Circle
+            Container(
+              padding: EdgeInsets.all(10.w),
+              decoration: BoxDecoration(
+                color: isRead
+                    ? AppColors.lighterGrey.withOpacity(0.8)
+                    : themeColor.withOpacity(0.1),
+                shape: BoxShape.circle,
+              ),
+              child: SvgPicture.asset(
+                iconPath,
+                width: 18.w,
+                height: 18.w,
+                colorFilter: ColorFilter.mode(
+                  isRead ? AppColors.grey : themeColor,
+                  BlendMode.srcIn,
+                ),
               ),
             ),
-          ),
-          SizedBox(width: 12.w),
-          // Content Right
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        notification.title,
-                        style: isRead
-                            ? AppTextStyles.fontCairo14DarkBlackMedium
-                            : AppTextStyles.fontNotoSans14DarkBlackBold,
-                      ),
-                    ),
-                    if (!isRead)
-                      Container(
-                        width: 7.w,
-                        height: 7.w,
-                        decoration: const BoxDecoration(
-                          color: AppColors.orange,
-                          shape: BoxShape.circle,
+            SizedBox(width: 12.w),
+            // Content Right
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          notification.title,
+                          style: isRead
+                              ? AppTextStyles.fontCairo14DarkBlackMedium
+                              : AppTextStyles.fontNotoSans14DarkBlackBold,
                         ),
                       ),
-                  ],
-                ),
-                SizedBox(height: 5.h),
-                Text(
-                  notification.body,
-                  style: AppTextStyles.fontCairo12SemiBlackMedium.copyWith(
-                    fontWeight: FontWeight.normal,
-                    color: AppColors.semiBlack.withOpacity(0.8),
+                      if (!isRead)
+                        Container(
+                          width: 7.w,
+                          height: 7.w,
+                          decoration: BoxDecoration(
+                            color: themeColor,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                    ],
                   ),
-                ),
-                SizedBox(height: 8.h),
-                if (notification.createdAt != null)
-                  Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: Text(
-                      DateFormat.yMMMd().add_jm().format(notification.createdAt!),
-                      style: AppTextStyles.fontCairo10DarkBlueMedium.copyWith(
-                        color: AppColors.grey,
-                        fontSize: 9.sp,
-                      ),
+                  SizedBox(height: 5.h),
+                  Text(
+                    notification.message ?? notification.body,
+                    style: AppTextStyles.fontCairo12SemiBlackMedium.copyWith(
+                      fontWeight: FontWeight.normal,
+                      color: AppColors.semiBlack.withOpacity(0.8),
                     ),
                   ),
-              ],
+                  SizedBox(height: 8.h),
+                  if (notification.createdAtHuman != null ||
+                      notification.createdAt != null)
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: Text(
+                        notification.createdAtHuman ??
+                            DateFormat.yMMMd()
+                                .add_jm()
+                                .format(notification.createdAt!),
+                        style: AppTextStyles.fontCairo10DarkBlueMedium.copyWith(
+                          color: AppColors.grey,
+                          fontSize: 9.sp,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

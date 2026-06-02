@@ -100,6 +100,7 @@ class TaskItem {
   final List<TaskUser> users;
   final DateTime createdAt;
   final DateTime updatedAt;
+  final List<ManualReport> manualReports;
 
   TaskItem({
     required this.id,
@@ -130,6 +131,7 @@ class TaskItem {
     required this.users,
     required this.createdAt,
     required this.updatedAt,
+    required this.manualReports,
   });
 
   // Static fake data object
@@ -182,6 +184,7 @@ class TaskItem {
     users: [],
     createdAt: DateTime.now(),
     updatedAt: DateTime.now(),
+    manualReports: [],
   );
 
   TaskItem copyWith({
@@ -213,6 +216,7 @@ class TaskItem {
     List<TaskUser>? users,
     DateTime? createdAt,
     DateTime? updatedAt,
+    List<ManualReport>? manualReports,
   }) => TaskItem(
     id: id ?? this.id,
     title: title ?? this.title,
@@ -242,6 +246,7 @@ class TaskItem {
     users: users ?? this.users,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
+    manualReports: manualReports ?? this.manualReports,
   );
 
   factory TaskItem.fromJson(Map<String, dynamic> json) {
@@ -303,6 +308,9 @@ class TaskItem {
           json["updated_at"] != null
               ? DateTime.parse(json["updated_at"])
               : DateTime.now(),
+      manualReports: List<ManualReport>.from(
+        (json["manual_reports"] ?? []).map((x) => ManualReport.fromJson(x)),
+      ),
     );
   }
   Map<String, dynamic> toJson() => {
@@ -339,6 +347,7 @@ class TaskItem {
     "users": List<dynamic>.from(users.map((x) => x.toJson())),
     "created_at": createdAt.toIso8601String(),
     "updated_at": updatedAt.toIso8601String(),
+    "manual_reports": List<dynamic>.from(manualReports.map((x) => x.toJson())),
   };
 }
 
@@ -639,5 +648,109 @@ class TaskUndertaking {
   String toString() {
     return 'TaskUndertaking(id: $id, taskId: $taskId, status: $status, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
+}
+
+class ManualReport {
+  final int id;
+  final String? titleAr;
+  final String? titleEn;
+  final String title;
+  final String? descriptionAr;
+  final String? descriptionEn;
+  final String? description;
+  final String? reportPeriod;
+  final String? reportPeriodText;
+  final String? reportDate;
+  final String? reportContentAr;
+  final String? reportContentEn;
+  final String? reportContent;
+  final String? status;
+  final String? reportType;
+  final bool? isPublic;
+  final String? publicToken;
+  final String? publicUrl;
+  final String? viewUrl;
+  final String? downloadUrl;
+  final String? generatedAt;
+  final String? createdAt;
+  final String? updatedAt;
+
+  ManualReport({
+    required this.id,
+    this.titleAr,
+    this.titleEn,
+    required this.title,
+    this.descriptionAr,
+    this.descriptionEn,
+    this.description,
+    this.reportPeriod,
+    this.reportPeriodText,
+    this.reportDate,
+    this.reportContentAr,
+    this.reportContentEn,
+    this.reportContent,
+    this.status,
+    this.reportType,
+    this.isPublic,
+    this.publicToken,
+    this.publicUrl,
+    this.viewUrl,
+    this.downloadUrl,
+    this.generatedAt,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  factory ManualReport.fromJson(Map<String, dynamic> json) => ManualReport(
+    id: json["id"] ?? 0,
+    titleAr: json["title_ar"],
+    titleEn: json["title_en"],
+    title: json["title"] ?? json["title_ar"] ?? json["title_en"] ?? "",
+    descriptionAr: json["description_ar"],
+    descriptionEn: json["description_en"],
+    description: json["description"],
+    reportPeriod: json["report_period"],
+    reportPeriodText: json["report_period_text"],
+    reportDate: json["report_date"],
+    reportContentAr: json["report_content_ar"],
+    reportContentEn: json["report_content_en"],
+    reportContent: json["report_content"],
+    status: json["status"],
+    reportType: json["report_type"],
+    isPublic: json["is_public"],
+    publicToken: json["public_token"],
+    publicUrl: json["public_url"],
+    viewUrl: json["view_url"],
+    downloadUrl: json["download_url"],
+    generatedAt: json["generated_at"],
+    createdAt: json["created_at"],
+    updatedAt: json["updated_at"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "title_ar": titleAr,
+    "title_en": titleEn,
+    "title": title,
+    "description_ar": descriptionAr,
+    "description_en": descriptionEn,
+    "description": description,
+    "report_period": reportPeriod,
+    "report_period_text": reportPeriodText,
+    "report_date": reportDate,
+    "report_content_ar": reportContentAr,
+    "report_content_en": reportContentEn,
+    "report_content": reportContent,
+    "status": status,
+    "report_type": reportType,
+    "is_public": isPublic,
+    "public_token": publicToken,
+    "public_url": publicUrl,
+    "view_url": viewUrl,
+    "download_url": downloadUrl,
+    "generated_at": generatedAt,
+    "created_at": createdAt,
+    "updated_at": updatedAt,
+  };
 }
 

@@ -9,6 +9,7 @@ enum RequestServiceStatus { initial, loading, success, error }
 class RequestServiceState {
   final RequestServiceStatus status;
   final ServiceModel? selectedService;
+  final ServiceModel? selectedSubService;
   final List<ServiceModel> services;
   final String? errorMessage;
   final List<XFile>? selectedImages;
@@ -21,6 +22,7 @@ class RequestServiceState {
   const RequestServiceState({
     this.status = RequestServiceStatus.initial,
     this.selectedService,
+    this.selectedSubService,
     this.services = const [],
     this.errorMessage,
     this.selectedImages,
@@ -36,6 +38,7 @@ class RequestServiceState {
   RequestServiceState copyWith({
     RequestServiceStatus? status,
     ServiceModel? selectedService,
+    ServiceModel? selectedSubService,
     List<ServiceModel>? services,
     String? errorMessage,
     List<XFile>? selectedImages,
@@ -48,6 +51,7 @@ class RequestServiceState {
     return RequestServiceState(
       status: status ?? this.status,
       selectedService: selectedService ?? this.selectedService,
+      selectedSubService: selectedSubService ?? this.selectedSubService,
       services: services ?? this.services,
       errorMessage: errorMessage ?? this.errorMessage,
       selectedImages: selectedImages ?? this.selectedImages,

@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hulul/features/notifications/data/models/notifications_response.dart';
 import 'package:hulul/features/notifications/data/repository/notifications_repository.dart';
+import 'package:hulul/features/orders/data/models/tasks_response.dart';
 import 'package:injectable/injectable.dart';
 
 part 'notifications_state.dart';
@@ -47,6 +48,19 @@ class NotificationsCubit extends Cubit<NotificationsState> {
             ),
           );
         }
+      },
+    );
+  }
+
+  Future<TaskItem?> getTaskDetails(int id, String token, String langCode) async {
+    final result = await repository.getTasks(token, langCode);
+    return result.fold(
+      (l) => throw Exception(l.message),
+      (r) {
+        return r.data.firstWhere(
+          (element) => element.id == id,
+          orElse: () => throw Exception('Task not found'),
+        );
       },
     );
   }

@@ -184,6 +184,7 @@ class Contract {
   final int contractDurationMonths;
   final int monthsBetweenPayments;
   final DateTime? nextPaymentDate;
+  final String? pdfDownloadUrl;
 
   Contract({
     required this.id,
@@ -200,6 +201,7 @@ class Contract {
     required this.contractDurationMonths,
     required this.monthsBetweenPayments,
     required this.nextPaymentDate,
+    this.pdfDownloadUrl,
   });
 
   Contract copyWith({
@@ -217,6 +219,7 @@ class Contract {
     int? contractDurationMonths,
     int? monthsBetweenPayments,
     DateTime? nextPaymentDate,
+    String? pdfDownloadUrl,
   }) => Contract(
     id: id ?? this.id,
     contractNumber: contractNumber ?? this.contractNumber,
@@ -233,6 +236,7 @@ class Contract {
         contractDurationMonths ?? this.contractDurationMonths,
     monthsBetweenPayments: monthsBetweenPayments ?? this.monthsBetweenPayments,
     nextPaymentDate: nextPaymentDate ?? this.nextPaymentDate,
+    pdfDownloadUrl: pdfDownloadUrl ?? this.pdfDownloadUrl,
   );
 
   factory Contract.fromJson(Map<String, dynamic> json) => Contract(
@@ -253,6 +257,7 @@ class Contract {
         json["next_payment_date"] == null
             ? null
             : DateTime.parse(json["next_payment_date"]),
+    pdfDownloadUrl: json["pdf_download_url"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -273,6 +278,7 @@ class Contract {
         nextPaymentDate == null
             ? null
             : "${nextPaymentDate!.year.toString().padLeft(4, '0')}-${nextPaymentDate!.month.toString().padLeft(2, '0')}-${nextPaymentDate!.day.toString().padLeft(2, '0')}",
+    "pdf_download_url": pdfDownloadUrl,
   };
 
   @override

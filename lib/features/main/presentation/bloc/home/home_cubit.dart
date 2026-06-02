@@ -34,9 +34,9 @@ class HomeCubit extends Cubit<HomeState> {
     );
   }
 
-  void getServices(String langCode) async {
+  void getServices(String langCode, {String? token}) async {
     _safeEmit(state.copyWith(status: HomeStatus.loading));
-    final response = await mainRepository.getServices(langCode);
+    final response = await mainRepository.getServices(langCode, token: token);
     response.fold(
       (l) => _safeEmit(
         state.copyWith(status: HomeStatus.failure, message: l.message),

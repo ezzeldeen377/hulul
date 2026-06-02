@@ -45,34 +45,75 @@ class NotificationData {
 
 class NotificationItem {
   final String id;
+  final String? type;
   final String title;
+  final String? message;
   final String body;
+  final String? color;
+  final String? priority;
+  final String? url;
+  final String? actionUrl;
   final DateTime? createdAt;
+  final String? createdAtHuman;
   final DateTime? readAt;
   final Map<String, dynamic>? data;
 
   NotificationItem({
     required this.id,
+    this.type,
     required this.title,
+    this.message,
     required this.body,
+    this.color,
+    this.priority,
+    this.url,
+    this.actionUrl,
     this.createdAt,
+    this.createdAtHuman,
     this.readAt,
     this.data,
   });
 
+  NotificationDataType get dataType {
+    final typeStr = data?['type']?.toString().toLowerCase();
+    if (typeStr == 'task') return NotificationDataType.task;
+    if (typeStr == 'complaint') return NotificationDataType.complaint;
+    return NotificationDataType.unknown;
+  }
+
+  int? get dataId {
+    final idVal = data?['id'];
+    if (idVal == null) return null;
+    if (idVal is int) return idVal;
+    return int.tryParse(idVal.toString());
+  }
+
   factory NotificationItem.fromJson(Map<String, dynamic> json) {
     return NotificationItem(
       id: json['id']?.toString() ?? '',
+      type: json['type'],
       title: json['title'] ?? json['data']?['title'] ?? '',
-      body: json['body'] ?? json['data']?['body'] ?? '',
+      message: json['message'] ?? json['data']?['message'],
+      body: json['body'] ?? json['message'] ?? json['data']?['body'] ?? '',
+      color: json['color'],
+      priority: json['priority'],
+      url: json['url'],
+      actionUrl: json['action_url'],
       createdAt:
           json['created_at'] == null
               ? null
-              : DateTime.parse(json['created_at']),
-      readAt: json['read_at'] == null ? null : DateTime.parse(json['read_at']),
+              : DateTime.tryParse(json['created_at']),
+      createdAtHuman: json['created_at_human'],
+      readAt: json['read_at'] == null ? null : DateTime.tryParse(json['read_at']),
       data: json['data'] is Map<String, dynamic> ? json['data'] : null,
     );
   }
+}
+
+enum NotificationDataType {
+  task,
+  complaint,
+  unknown,
 }
 
 class Links {
