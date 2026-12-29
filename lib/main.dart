@@ -8,6 +8,7 @@ import 'package:hulul/features/notifications/presentation/cubit/notifications_cu
 import 'package:hulul/core/config/global_cubit/general_state.dart';
 import 'package:hulul/core/constants/app_strings.dart';
 import 'package:hulul/core/di/di.dart';
+import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/l10n/app_localizations.dart';
 import 'package:hulul/custom_sphlash.dart';
 import 'package:hulul/firebase_options.dart';
@@ -51,8 +52,13 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    final designSize =
+        width >= 600
+            ? const Size(768, 1024) // Tablet/iPad design size
+            : const Size(390, 963);
     return ScreenUtilInit(
-      designSize: const Size(375, 812),
+      designSize: designSize,
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {
@@ -66,7 +72,9 @@ class MyApp extends StatelessWidget {
               supportedLocales: AppLocalizations.supportedLocales,
               locale: context.read<GeneralCubit>().currentLocale,
               theme: ThemeData(
-                colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+                colorScheme: ColorScheme.fromSeed(
+                  seedColor: AppColors.primaryOrange,
+                ),
                 useMaterial3: true,
               ),
               builder: (context, child) {

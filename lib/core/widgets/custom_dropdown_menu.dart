@@ -49,12 +49,12 @@ class CustomDropdownMenu<T> extends StatelessWidget {
       textStyle: AppTextStyles.fontCairo14DarkBlueMedium,
       menuStyle: MenuStyle(
         elevation: WidgetStatePropertyAll(4),
-        backgroundColor: const WidgetStatePropertyAll(Colors.white),
+        backgroundColor: const WidgetStatePropertyAll(AppColors.white),
         shape: WidgetStatePropertyAll(
           RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
         ),
         side: WidgetStatePropertyAll(
-          BorderSide(color: Colors.grey.shade300, width: 1.w),
+          BorderSide(color: AppColors.lightGrey, width: 1.w),
         ),
         padding: WidgetStatePropertyAll(EdgeInsets.all(10.r)),
         // Ensure the menu takes full width

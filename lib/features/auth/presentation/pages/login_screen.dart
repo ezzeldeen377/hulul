@@ -82,6 +82,7 @@ class LoginScreen extends StatelessWidget {
                           AppImages.logoRed,
                           height: 100.h,
                           width: 150.w,
+                          color: AppColors.primaryOrange,
                         ),
                         SvgPicture.asset(AppIcons.signInLogo),
                         SizedBox(height: 37.h),

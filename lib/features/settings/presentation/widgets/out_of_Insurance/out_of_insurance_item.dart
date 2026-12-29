@@ -100,7 +100,7 @@ class OutOfInsuranceItem extends StatelessWidget {
                     vertical: 5.h,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE0E4E8),
+                    color: AppColors.borderGrey,
                     borderRadius: BorderRadius.circular(20.r),
                   ),
                   child: Row(
@@ -124,33 +124,20 @@ class OutOfInsuranceItem extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      elevation: 0,
-                      backgroundColor: AppColors.white,
-                      side: BorderSide(color: AppColors.orange2, width: 1),
-                    ),
+                  child: CustomButton(
+                    text: AppStrings.instance.cancel,
                     onPressed: () {},
-                    child: Text(
-                      AppStrings.instance.cancel,
-                      style: AppTextStyles.fontCairo14GreyRegular.copyWith(
-                        color: AppColors.orange2,
-                      ),
-                    ),
+                    isActive: false,
+                    height: 40.h,
                   ),
                 ),
                 SizedBox(width: 24.w),
                 Expanded(
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      elevation: 0,
-                      backgroundColor: AppColors.orange2,
-                    ),
+                  child: CustomButton(
+                    text: AppStrings.instance.callCenter,
                     onPressed: () {},
-                    child: Text(
-                      AppStrings.instance.callCenter,
-                      style: AppTextStyles.fontCairo12WhiteRegular,
-                    ),
+                    gradientColors: AppColors.primaryGradient,
+                    height: 40.h,
                   ),
                 ),
               ],

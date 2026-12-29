@@ -120,12 +120,12 @@ class CreateComplaintScreen extends StatelessWidget {
                                         // Actually, let's keep it simple for now.
                                       },
                                       child: const CircleAvatar(
-                                        backgroundColor: Colors.red,
+                                        backgroundColor: AppColors.error,
                                         radius: 12,
                                         child: Icon(
                                           Icons.close,
                                           size: 16,
-                                          color: Colors.white,
+                        color: AppColors.white,
                                         ),
                                       ),
                                     ),

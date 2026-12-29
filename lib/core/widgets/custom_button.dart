@@ -40,7 +40,7 @@ class CustomButton extends StatelessWidget {
             )
             : BoxDecoration(
               gradient: gradientColors,
-              color: gradientColors == null ? const Color(0xFFE84C3D) : null,
+              color: gradientColors == null ? AppColors.primaryOrange : null,
               borderRadius: borderRadius ?? BorderRadius.circular(10.r),
             );
 
@@ -51,26 +51,26 @@ class CustomButton extends StatelessWidget {
             )
             : AppTextStyles.fontNotoSans14WhiteSemiBold;
 
-    return SizedBox(
+    return Container(
       width: width ?? double.infinity,
       height: height,
-      child: InkWell(
-        onTap: disabled ? null : onPressed,
-        borderRadius: borderRadius ?? BorderRadius.circular(10.r),
-        child: Ink(
-          decoration: decoration,
+      decoration: decoration,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: disabled ? null : onPressed,
+          borderRadius: borderRadius ?? BorderRadius.circular(10.r),
           child: Center(
-            child:
-                isLoading
-                    ?  SizedBox(
-                      width: 24.w,
-                      height: 24.h,
-                      child: CircularProgressIndicator(
-                        color: Colors.white,
-                        strokeWidth: 2,
-                      ),
-                    )
-                    : Text(text, style: textStyle),
+            child: isLoading
+                ? SizedBox(
+                    width: 24.w,
+                    height: 24.h,
+                    child: CircularProgressIndicator(
+                      color: AppColors.white,
+                      strokeWidth: 2,
+                    ),
+                  )
+                : Text(text, style: textStyle),
           ),
         ),
       ),

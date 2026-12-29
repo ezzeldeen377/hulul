@@ -7,6 +7,7 @@ import 'package:hulul/core/di/di.dart';
 import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
 import 'package:hulul/core/widgets/custom_app_bar.dart';
+import 'package:hulul/core/widgets/custom_button.dart';
 import 'package:hulul/features/main/presentation/bloc/offer/offer_cubit.dart';
 import 'package:hulul/features/main/presentation/bloc/offer/offer_state.dart';
 import 'package:hulul/features/main/presentation/widgets/offer_card.dart';
@@ -39,12 +40,15 @@ class OfferScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(state.errorMessage ?? "An error occurred"),
-                      ElevatedButton(
+                      CustomButton(
+                        text: AppStrings.instance.tryAgain,
                         onPressed:
                             () => context.read<OfferCubit>().getOffers(
                               AppStrings.instance.languageCode,
                             ),
-                        child: Text(AppStrings.instance.tryAgain),
+                        gradientColors: AppColors.primaryGradient,
+                        width: 200.w,
+                        height: 40.h,
                       ),
                     ],
                   ),

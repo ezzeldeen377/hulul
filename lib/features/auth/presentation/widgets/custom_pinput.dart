@@ -28,7 +28,7 @@ class RoundedWithCustomCursor extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppColors.lightOrange.withAlpha(100)),
+        border: Border.all(color: AppColors.primaryOrange.withAlpha(100)),
       ),
     );
     final cubit = context.read<VerifyCubit>();
@@ -99,7 +99,7 @@ class RoundedWithCustomCursor extends StatelessWidget {
                           margin: const EdgeInsets.only(bottom: 9),
                           width: 22,
                           height: 1,
-                          color: AppColors.lightOrange,
+                          color: AppColors.primaryOrange,
                         ),
                       ],
                     ),
@@ -107,7 +107,7 @@ class RoundedWithCustomCursor extends StatelessWidget {
                       decoration: defaultPinTheme.decoration!.copyWith(
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(
-                          color: AppColors.lightOrange,
+                          color: AppColors.primaryOrange,
                           width: 1.5,
                         ),
                       ),
@@ -117,13 +117,13 @@ class RoundedWithCustomCursor extends StatelessWidget {
                         color: AppColors.white,
                         borderRadius: BorderRadius.circular(19),
                         border: Border.all(
-                          color: AppColors.lightOrange,
+                          color: AppColors.primaryOrange,
                           width: 1.5,
                         ),
                       ),
                     ),
                     errorPinTheme: defaultPinTheme.copyBorderWith(
-                      border: Border.all(color: Colors.redAccent, width: 1.5),
+                      border: Border.all(color: AppColors.error, width: 1.5),
                     ),
                   ),
                 );

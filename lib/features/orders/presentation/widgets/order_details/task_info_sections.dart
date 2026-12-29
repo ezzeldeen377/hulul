@@ -93,7 +93,7 @@ class BuildingInfoSection extends StatelessWidget {
         border: Border.all(color: AppColors.lightGrey.withOpacity(0.5)),
       ),
       child: Theme(
-        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+        data: Theme.of(context).copyWith(dividerColor: AppColors.transparent),
         child: ExpansionTile(
           tilePadding: EdgeInsets.symmetric(horizontal: 16.w),
           leading: Icon(Icons.business, color: AppColors.orange, size: 20.r),
@@ -215,7 +215,7 @@ class EmployeeInfoSection extends StatelessWidget {
                     );
                   }
                 },
-                child: const Icon(Icons.copy, color: Color(0xff3B6066)),
+                child: const Icon(Icons.copy, color: AppColors.lightTeal),
               ),
           ],
         ),

@@ -60,6 +60,7 @@ class ResetPasswordScreen extends StatelessWidget {
                             AppImages.logoRed,
                             height: 100.h,
                             width: 150.w,
+                            color: AppColors.primaryOrange,
                           ),
                           SizedBox(height: 20.h),
 

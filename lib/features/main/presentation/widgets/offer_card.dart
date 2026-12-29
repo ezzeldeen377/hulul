@@ -32,7 +32,7 @@ class OfferCard extends StatelessWidget {
           border: Border.all(color: AppColors.grey2, width: 0.5.w),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+                color: AppColors.subtleOverlay,
               blurRadius: 10,
               offset: const Offset(0, 5),
             ),

@@ -58,18 +58,17 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyDiWuNvvRXe6yRmGSBEsanv7BKG0WIec98',
-    appId: '1:1056901454241:android:6ac1b6f361fcd93d54d3e0',
+    appId: '1:1056901454241:android:beb4e33d06766b0154d3e0',
     messagingSenderId: '1056901454241',
     projectId: 'hulul-2d4ba',
     storageBucket: 'hulul-2d4ba.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyCUQgn5R_uEFO8UdvSKiLeLA9Pq8Jh9mrE',
-    appId: '1:1056901454241:ios:649700ff24809de354d3e0',
+    appId: '1:1056901454241:ios:34ec07e058f215b854d3e0',
     messagingSenderId: '1056901454241',
     projectId: 'hulul-2d4ba',
     storageBucket: 'hulul-2d4ba.firebasestorage.app',
-    iosBundleId: 'com.example.hulul',
+    iosBundleId: 'com.hululksa.user',
   );
 }

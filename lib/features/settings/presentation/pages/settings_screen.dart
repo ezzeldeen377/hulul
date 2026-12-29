@@ -16,6 +16,7 @@ import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
 import 'package:hulul/core/utils/custom_toast.dart';
 import 'package:hulul/core/widgets/custom_app_bar.dart';
+import 'package:hulul/core/widgets/custom_button.dart';
 import 'package:hulul/features/main/presentation/widgets/out_of_insurance_dialog.dart';
 import 'package:hulul/features/settings/presentation/widgets/settings/choose_language_bottom_sheet.dart';
 import 'package:hulul/features/settings/presentation/widgets/settings/confirm_delete_account_dialog.dart';
@@ -118,7 +119,7 @@ class SettingsScreen extends StatelessWidget {
                 Divider(color: AppColors.lightGrey, thickness: 1),
                 _buildSettingItem(
                   icon: AppIcons.contract,
-                  backgroundColor: Color(0xffFFDDCE),
+                  backgroundColor: AppColors.orangeLightBg,
                   title: AppStrings.instance.underTakings,
                   onTap: () {
                     context.pushNamed(AppRoutes.contracts);
@@ -136,7 +137,7 @@ class SettingsScreen extends StatelessWidget {
                 Divider(color: AppColors.lightGrey, thickness: 1),
                 _buildSettingItem(
                   icon: AppIcons.danger,
-                  backgroundColor: Colors.red.withOpacity(0.1),
+                  backgroundColor: AppColors.error.withOpacity(0.1),
                   title: AppStrings.instance.complaints,
                   onTap: () {
                     context.pushNamed(AppRoutes.complaintsList);
@@ -155,7 +156,7 @@ class SettingsScreen extends StatelessWidget {
                 // Divider(color: AppColors.lightGrey, thickness: 1),
                 _buildSettingItem(
                   icon: AppIcons.trash,
-                  backgroundColor: Color(0xffFEEEF1),
+                  backgroundColor: AppColors.redLight,
                   title: AppStrings.instance.deleteAccount,
                   onTap: () {
                     showDialog(
@@ -169,7 +170,8 @@ class SettingsScreen extends StatelessWidget {
 
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: 20.h),
-                  child: ElevatedButton(
+                  child: CustomButton(
+                    text: AppStrings.instance.logout,
                     onPressed: () {
                       showDialog(
                         context: context,
@@ -181,29 +183,9 @@ class SettingsScreen extends StatelessWidget {
                             ),
                       );
                     },
-                    style: ElevatedButton.styleFrom(
-                      padding: EdgeInsets.symmetric(
-                        vertical: 13.h,
-                        horizontal: 16.w,
-                      ),
-                      backgroundColor: AppColors.gradientOrangeLight,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(25.r),
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          AppStrings.instance.logout,
-                          style: AppTextStyles.fontCairo16WhiteRegular,
-                        ),
-                        SizedBox(width: 10.w),
-
-                        SvgPicture.asset('assets/icons/logout.svg'),
-                      ],
-                    ),
+                    gradientColors: AppColors.primaryGradient,
+                    height: 48.h,
+                    borderRadius: BorderRadius.circular(25.r),
                   ),
                 ),
               ],

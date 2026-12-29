@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hulul/core/config/global_cubit/general_cubit.dart';
 import 'package:hulul/core/constants/app_strings.dart';
 import 'package:hulul/core/theme/app_colors.dart';
+import 'package:hulul/core/widgets/custom_button.dart';
 import 'package:hulul/features/orders/data/models/task_item_model.dart';
 import 'package:hulul/features/orders/presentation/cubits/orders/orders_cubit.dart';
 import 'package:hulul/features/orders/presentation/cubits/orders/orders_state.dart';
@@ -40,14 +41,17 @@ class FinishOrdersList extends StatelessWidget {
               children: [
                 Text(state.message),
                 const SizedBox(height: 16),
-                TextButton(
+                CustomButton(
+                  text: AppStrings.instance.tryAgain,
                   onPressed: () {
                     cubit.getCompleteOrders(
                       generalCubit.state.token!,
-                      generalCubit.currentLocale.languageCode,SortType.dec.name
+                      generalCubit.currentLocale.languageCode, SortType.dec.name,
                     );
                   },
-                  child:  Text(AppStrings.instance.tryAgain),
+                  gradientColors: AppColors.primaryGradient,
+                  width: 200.w,
+                  height: 40.h,
                 ),
               ],
             ),

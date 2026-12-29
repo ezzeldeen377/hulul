@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:hulul/core/helper/extensions.dart';
 import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/constants/app_strings.dart';
 import 'package:hulul/core/config/global_cubit/general_cubit.dart';
 import 'package:hulul/core/utils/custom_toast.dart';
+import 'package:hulul/core/widgets/custom_button.dart';
 import 'package:hulul/features/settings/presentation/cubit/payments/payments_cubit.dart';
 import 'package:hulul/features/settings/presentation/cubit/payments/payments_state.dart';
 
@@ -31,7 +33,7 @@ class PaymentWebViewScreen extends StatelessWidget {
             surfaceTintColor: AppColors.white,
             title: Text(
               context.l10n.payment,
-              style: const TextStyle(color: Colors.black),
+              style: const TextStyle(color: AppColors.black),
             ),
             centerTitle: true,
             elevation: 0,
@@ -66,10 +68,11 @@ class PaymentWebViewScreen extends StatelessWidget {
           children: [
             Text(
               state.errorMessage ?? "Failed to create payment session",
-              style: const TextStyle(color: Colors.red),
+              style: const TextStyle(color: AppColors.error),
             ),
             const SizedBox(height: 16),
-            TextButton(
+            CustomButton(
+              text: AppStrings.instance.tryAgain,
               onPressed: () {
                 final generalCubit = context.read<GeneralCubit>();
                 context.read<PaymentsCubit>().payInvoice(
@@ -78,7 +81,9 @@ class PaymentWebViewScreen extends StatelessWidget {
                   generalCubit.currentLocale.languageCode,
                 );
               },
-              child: Text(AppStrings.instance.tryAgain),
+              gradientColors: AppColors.primaryGradient,
+              width: 200.w,
+              height: 40.h,
             ),
           ],
         ),

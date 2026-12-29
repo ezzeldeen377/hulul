@@ -77,7 +77,7 @@ class CalenderTaskItem extends StatelessWidget {
                         vertical: 5.h,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFE0E4E8),
+                        color: AppColors.borderGrey,
                         borderRadius: BorderRadius.circular(20.r),
                       ),
                       child: Row(

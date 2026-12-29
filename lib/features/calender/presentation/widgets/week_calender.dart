@@ -5,6 +5,7 @@ import 'package:hulul/core/config/global_cubit/general_cubit.dart';
 import 'package:hulul/core/constants/app_strings.dart';
 import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
+import 'package:hulul/core/widgets/custom_button.dart';
 import 'package:hulul/features/calender/presentation/cubit/calender_cubit.dart';
 import 'package:hulul/features/calender/presentation/cubit/calender_state.dart';
 import 'package:hulul/features/calender/presentation/widgets/calender_task_item.dart';
@@ -142,7 +143,8 @@ class WeekCalender extends StatelessWidget {
                     children: [
                       Text(state.message ?? 'حدث خطأ ما'),
                       const SizedBox(height: 16),
-                      TextButton(
+                      CustomButton(
+                        text: AppStrings.instance.tryAgain,
                         onPressed: () {
                           cubit.getWeekTasks(
                             DateTime.now(),
@@ -151,7 +153,9 @@ class WeekCalender extends StatelessWidget {
                             SortType.asc.name,
                           );
                         },
-                        child: Text(AppStrings.instance.tryAgain),
+                        gradientColors: AppColors.primaryGradient,
+                        width: 200.w,
+                        height: 40.h,
                       ),
                     ],
                   ),

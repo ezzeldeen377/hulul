@@ -164,7 +164,7 @@ class _MainPage extends State<MainPage> {
                           width: 60.w,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: Colors.deepOrange,
+                            color: AppColors.primaryOrange,
                             boxShadow: [
                               BoxShadow(
                                 color: AppColors.gradientOrangeDark.withAlpha(
@@ -178,7 +178,7 @@ class _MainPage extends State<MainPage> {
                           ),
                           child: ColorFiltered(
                             colorFilter: const ColorFilter.mode(
-                              Colors.white,
+                              AppColors.white,
                               BlendMode.srcIn,
                             ),
                             child: Lottie.asset(
@@ -216,27 +216,32 @@ class _MainPage extends State<MainPage> {
         onTap: () => _onItemTapped(index),
         child: Container(
           color: AppColors.transparent,
-          child: Column(
-            mainAxisSize: MainAxisSize.max,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              SvgPicture.asset(
-                iconPath,
-                width: isSelected ? 28.w : 24.w,
-                height: isSelected ? 28.h : 24.h,
-                colorFilter: ColorFilter.mode(
-                  isSelected ? Colors.red : Colors.grey,
-                  BlendMode.srcIn,
-                ),
+          child: Center(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  SvgPicture.asset(
+                    iconPath,
+                    width: isSelected ? 28.w : 24.w,
+                    height: isSelected ? 28.h : 24.h,
+                    colorFilter: ColorFilter.mode(
+                      isSelected ? AppColors.orange : AppColors.grey,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                  SizedBox(height: 4.h),
+                  Text(
+                    label,
+                    style: AppTextStyles.fontCairo12TextGreyRegular.copyWith(
+                      color: isSelected ? AppColors.gradientOrangeDark : null,
+                    ),
+                  ),
+                ],
               ),
-              SizedBox(height: 4.h),
-              Text(
-                label,
-                style: AppTextStyles.fontCairo12TextGreyRegular.copyWith(
-                  color: isSelected ? AppColors.gradientOrangeDark : null,
-                ),
-              ),
-            ],
+            ),
           ),
         ),
       ),

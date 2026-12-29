@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hulul/core/constants/app_strings.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
+import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/features/complaints/data/models/complaint_model.dart';
 
 class ComplaintCard extends StatelessWidget {
@@ -22,11 +23,11 @@ class ComplaintCard extends StatelessWidget {
         margin: EdgeInsets.only(bottom: 16.h),
         padding: EdgeInsets.all(16.r),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.white,
           borderRadius: BorderRadius.circular(12.r),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: AppColors.subtleOverlay,
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -105,15 +106,15 @@ class ComplaintCard extends StatelessWidget {
   Color _getPriorityColor(String priority) {
     switch (priority.toLowerCase()) {
       case 'low':
-        return Colors.green;
+        return AppColors.success;
       case 'medium':
-        return Colors.orange;
+        return AppColors.orange;
       case 'high':
-        return Colors.red;
+        return AppColors.error;
       case 'urgent':
-        return const Color(0xFFB71C1C); // Dark Red
+        return AppColors.error;
       default:
-        return Colors.grey;
+        return AppColors.grey;
     }
   }
 }

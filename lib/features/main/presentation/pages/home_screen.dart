@@ -15,6 +15,7 @@ import 'package:hulul/core/routes/app_routes.dart';
 import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
 import 'package:hulul/core/utils/common_build_widgets.dart';
+import 'package:hulul/core/widgets/custom_button.dart';
 import 'package:hulul/features/main/data/models/services_response.dart';
 import 'package:hulul/features/main/presentation/bloc/home/home_cubit.dart';
 import 'package:hulul/features/main/presentation/widgets/feature_slider.dart';
@@ -194,7 +195,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                                   return Skeletonizer(
                                     enabled: state.isLoading,
-                                    containersColor: Colors.grey[100],
+                                    containersColor: AppColors.lighterGrey,
                                     child: GridView.count(
                                       padding: EdgeInsets.zero,
                                       shrinkWrap: true,
@@ -261,7 +262,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                         children: [
                                           Text(state.message),
                                           const SizedBox(height: 16),
-                                          TextButton(
+                                          CustomButton(
+                                            text: AppStrings.instance.tryAgain,
                                             onPressed: () {
                                               cubit.getCompleteOrders(
                                                 generalCubit.state.token!,
@@ -271,9 +273,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                                 SortType.dec.name,
                                               );
                                             },
-                                            child: Text(
-                                              AppStrings.instance.tryAgain,
-                                            ),
+                                            gradientColors: AppColors.primaryGradient,
+                                            width: 200.w,
+                                            height: 40.h,
                                           ),
                                         ],
                                       ),
@@ -316,7 +318,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                                   return Skeletonizer(
                                     enabled: state.isLoading,
-                                    containersColor: Colors.grey[100],
+                                    containersColor: AppColors.lighterGrey,
                                     child: ListView.separated(
                                       padding: EdgeInsets.symmetric(
                                         vertical: 10.h,

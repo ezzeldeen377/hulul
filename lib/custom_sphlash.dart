@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hulul/core/constants/app_strings.dart';
+import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/utils/custom_toast.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
@@ -93,8 +94,8 @@ class _LottieScreenState extends State<LottieScreen> {
           Expanded(
             child: SfSignaturePad(
               key: _signaturePadKey,
-              backgroundColor: Colors.grey[200],
-              strokeColor: Colors.black,
+              backgroundColor: AppColors.lighterGrey,
+              strokeColor: AppColors.black,
               minimumStrokeWidth: 1.0,
               maximumStrokeWidth: 4.0,
             ),
@@ -105,7 +106,7 @@ class _LottieScreenState extends State<LottieScreen> {
               child: Container(
                 height: 100,
                 decoration: BoxDecoration(
-                  border: Border.all(color: Colors.grey),
+                  border: Border.all(color: AppColors.grey),
                 ),
                 child: Image.memory(_signatureImageBytes!),
               ),

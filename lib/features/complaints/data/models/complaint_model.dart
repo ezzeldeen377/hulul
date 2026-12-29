@@ -61,14 +61,14 @@ class Complaint {
   Color get statusColor {
     switch (status.toLowerCase()) {
       case 'open':
-        return Colors.blue;
+        return AppColors.info;
       case 'in_progress':
-        return Colors.orange;
+        return AppColors.orange;
       case 'resolved':
       case 'closed':
         return AppColors.greenSuccess;
       default:
-        return Colors.grey;
+        return AppColors.grey;
     }
   }
 

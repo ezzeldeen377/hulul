@@ -39,7 +39,7 @@ class FeatureSliderItem extends StatelessWidget {
                   borderRadius: BorderRadius.circular(14.r),
                 ),
                 child: const Center(
-                  child: CircularProgressIndicator(color: Colors.white),
+                  child: CircularProgressIndicator(color: AppColors.white),
                 ),
               ),
           errorWidget:
@@ -109,7 +109,7 @@ class FeatureSliderItem extends StatelessWidget {
             ),
             child: Text(
               AppStrings.instance.browse,
-              style: TextStyle(color: Colors.white, fontSize: 14.sp),
+              style: TextStyle(color: AppColors.white, fontSize: 14.sp),
             ),
           ),
         ),

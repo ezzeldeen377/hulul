@@ -394,19 +394,19 @@ extension TaskStatusExtension on TaskStatus {
   Color get color {
     switch (this) {
       case TaskStatus.pending:
-        return Colors.orange;
+        return AppColors.orange;
       case TaskStatus.waiting:
-        return Colors.amber;
+        return AppColors.warning;
       case TaskStatus.onTheWay:
-        return Colors.blue;
+        return AppColors.info;
       case TaskStatus.arrived:
         return AppColors.greenSuccess;
       case TaskStatus.inProgress:
-        return Colors.purple;
+        return AppColors.purple;
       case TaskStatus.completed:
         return AppColors.greenSuccess;
       case TaskStatus.onHold:
-        return Colors.grey;
+        return AppColors.grey;
       case TaskStatus.cancelled:
         return AppColors.gradientOrangeDark;
       case TaskStatus.late:

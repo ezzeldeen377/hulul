@@ -10,6 +10,7 @@ import 'package:hulul/core/helper/navigator.dart';
 import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
 import 'package:hulul/core/widgets/custom_app_bar.dart';
+import 'package:hulul/core/widgets/custom_button.dart';
 import 'package:hulul/features/settings/presentation/cubit/payments/payments_cubit.dart';
 import 'package:hulul/features/settings/presentation/cubit/payments/payments_state.dart';
 import 'package:hulul/features/settings/presentation/widgets/payments/payment_item.dart';
@@ -48,14 +49,17 @@ class PaymentsScreen extends StatelessWidget {
                   children: [
                     Text(state.errorMessage!),
                     const SizedBox(height: 16),
-                    TextButton(
+                    CustomButton(
+                      text: AppStrings.instance.tryAgain,
                       onPressed: () {
                         cubit.getPayments(
                           generalCubit.state.token!,
                           generalCubit.currentLocale.languageCode,
                         );
                       },
-                      child: Text(AppStrings.instance.tryAgain),
+                      gradientColors: AppColors.primaryGradient,
+                      width: 200.w,
+                      height: 40.h,
                     ),
                   ],
                 ),

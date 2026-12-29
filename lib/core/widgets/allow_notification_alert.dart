@@ -52,7 +52,7 @@ class _AllowNotificationAlertState extends State<AllowNotificationAlert> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      backgroundColor: Colors.transparent,
+              backgroundColor: AppColors.transparent,
       insetPadding: EdgeInsets.symmetric(horizontal: 24.w),
       child: Container(
         padding: EdgeInsets.all(24.w),

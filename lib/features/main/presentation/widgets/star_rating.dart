@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hulul/core/config/global_cubit/general_cubit.dart';
 import 'package:hulul/core/constants/app_strings.dart';
+import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/widgets/custom_button.dart';
 import 'package:hulul/features/orders/data/models/tasks_response.dart';
 import 'package:hulul/features/orders/presentation/cubits/orders/orders_cubit.dart';
@@ -47,7 +48,7 @@ class _StarRatingState extends State<StarRating> {
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 child: Icon(
                   starValue <= _selectedRating ? Icons.star : Icons.star_border,
-                  color: Colors.amber,
+                  color: AppColors.warning,
                   size: 35, // Larger stars
                 ),
               ),
@@ -71,12 +72,12 @@ class _StarRatingState extends State<StarRating> {
                     index == 0
                         ? Text(
                           AppStrings.instance.bad,
-                          style: TextStyle(color: Colors.red),
+                          style: TextStyle(color: AppColors.error),
                         )
                         : index == widget.maxRating - 1
                         ? Text(
                           AppStrings.instance.good,
-                          style: TextStyle(color: Colors.green),
+                          style: TextStyle(color: AppColors.success),
                         )
                         : const SizedBox.shrink(),
               ),

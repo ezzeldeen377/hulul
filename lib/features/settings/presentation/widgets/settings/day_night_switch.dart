@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hulul/core/constants/app_icons.dart';
+import 'package:hulul/core/theme/app_colors.dart';
 
 class DayNightSwitch extends StatefulWidget {
   final bool initialValue;
@@ -22,8 +23,8 @@ class DayNightSwitch extends StatefulWidget {
     this.height = 28.0,
     this.thumbSize = 20.0,
     this.animationDuration = const Duration(milliseconds: 300),
-    this.activeTrackColor = const Color(0xFF87CEEB),
-    this.inactiveTrackColor = const Color(0xFF2C3E50),
+    this.activeTrackColor = AppColors.skyBlue,
+    this.inactiveTrackColor = AppColors.deepGreyBlue,
   });
 
   @override

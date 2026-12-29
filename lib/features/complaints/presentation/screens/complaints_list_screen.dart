@@ -94,7 +94,7 @@ class ComplaintsListScreen extends StatelessWidget {
         decoration: BoxDecoration(
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: AppColors.subtleOverlay,
               blurRadius: 10,
               offset: const Offset(0, -4),
             ),

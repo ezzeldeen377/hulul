@@ -6,6 +6,7 @@ import 'package:hulul/core/constants/app_strings.dart';
 import 'package:hulul/core/helper/navigator.dart';
 import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
+import 'package:hulul/core/widgets/custom_button.dart';
 import 'package:hulul/features/orders/data/models/contract_model.dart';
 import 'package:hulul/features/orders/presentation/widgets/order_details/resources_contract_item.dart';
 import 'package:hulul/features/settings/presentation/cubit/contracts/contracts_cubit.dart';
@@ -58,14 +59,17 @@ class _ContractsScreenState extends State<ContractsScreen> {
               children: [
                 Text(state.message),
                 const SizedBox(height: 16),
-                TextButton(
+                CustomButton(
+                  text: AppStrings.instance.tryAgain,
                   onPressed: () {
                     cubit.getUnderTakings(
                       generalCubit.state.token!,
                       generalCubit.currentLocale.languageCode,
                     );
                   },
-                  child:  Text(AppStrings.instance.tryAgain),
+                  gradientColors: AppColors.primaryGradient,
+                  width: 200.w,
+                  height: 40.h,
                 ),
               ],
             ),

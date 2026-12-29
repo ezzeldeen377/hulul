@@ -10,6 +10,7 @@ import 'package:hulul/core/constants/app_strings.dart';
 import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
 import 'package:hulul/core/widgets/inapp_notification.dart';
+import 'package:hulul/core/widgets/custom_button.dart';
 import 'package:hulul/features/orders/presentation/widgets/order_details/custom_component.dart';
 import 'package:hulul/features/settings/data/models/undertaking_response.dart';
 import 'package:hulul/features/settings/presentation/cubit/contracts/contracts_cubit.dart';
@@ -341,41 +342,20 @@ class _ResourcesContractItemState extends State<ResourcesContractItem> {
     final isAccept = _action == _UndertakingAction.accepted;
     final canConfirm = !isAccept || _hasSignature;
 
-    return SizedBox(
-      width: double.infinity,
+    return CustomButton(
+      text: !canConfirm && isAccept
+          ? "يجب التوقيع أولاً"
+          : _action == _UndertakingAction.accepted
+              ? "موافق"
+              : _action == _UndertakingAction.declined
+                  ? "رفض"
+                  : "...",
+      onPressed: (_isLoading || !canConfirm) ? null : _handleConfirm,
+      gradientColors: isAccept ? AppColors.successGradient : AppColors.primaryGradient,
+      isLoading: _isLoading,
+      isActive: canConfirm && !_isLoading,
       height: 42.h,
-      child: ElevatedButton(
-        onPressed: (_isLoading || !canConfirm) ? null : _handleConfirm,
-        style: ElevatedButton.styleFrom(
-          backgroundColor:
-              isAccept ? AppColors.greenSuccess : AppColors.gradientOrangeDark,
-          disabledBackgroundColor: AppColors.lightGrey,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8.r),
-          ),
-          elevation: 0,
-        ),
-        child:
-            _isLoading
-                ? SizedBox(
-                  width: 20.r,
-                  height: 20.r,
-                  child: const CircularProgressIndicator(
-                    color: AppColors.white,
-                    strokeWidth: 2,
-                  ),
-                )
-                : Text(
-                  !canConfirm && isAccept
-                      ? AppStrings.instance.pleaseSignFirst
-                      : (isAccept
-                          ? AppStrings.instance.confirmAcceptance
-                          : AppStrings.instance.confirmRejection),
-                  style: AppTextStyles.fontCairo16WhiteRegular.copyWith(
-                    fontSize: 14.sp,
-                  ),
-                ),
-      ),
+      borderRadius: BorderRadius.circular(8.r),
     );
   }
 
@@ -483,39 +463,25 @@ class _ResourcesContractItemState extends State<ResourcesContractItem> {
                   Row(
                     children: [
                       Expanded(
-                        child: OutlinedButton(
+                        child: CustomButton(
+                          text: AppStrings.instance.cancel,
                           onPressed: () => Navigator.pop(ctx),
-                          style: OutlinedButton.styleFrom(
-                            side: const BorderSide(color: AppColors.lightGrey),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8.r),
-                            ),
-                          ),
-                          child: Text(
-                            AppStrings.instance.cancel,
-                            style: AppTextStyles.fontCairo14DarkBlueMedium,
-                          ),
+                          isActive: false,
+                          height: 42.h,
+                          borderRadius: BorderRadius.circular(8.r),
                         ),
                       ),
                       SizedBox(width: 10.w),
                       Expanded(
-                        child: ElevatedButton(
+                        child: CustomButton(
+                          text: AppStrings.instance.confirm,
                           onPressed: () {
                             if (controller.text.trim().isEmpty) return;
                             Navigator.pop(ctx, controller.text.trim());
                           },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.gradientOrangeDark,
-                            elevation: 0,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8.r),
-                            ),
-                          ),
-                          child: Text(
-                            AppStrings.instance.confirm,
-                            style: AppTextStyles.fontCairo16WhiteRegular
-                                .copyWith(fontSize: 14.sp),
-                          ),
+                          gradientColors: AppColors.primaryGradient,
+                          height: 42.h,
+                          borderRadius: BorderRadius.circular(8.r),
                         ),
                       ),
                     ],
@@ -785,7 +751,7 @@ class _SignatureDialogState extends State<_SignatureDialog> {
                 borderRadius: BorderRadius.circular(12.r),
                 child: SfSignaturePad(
                   key: _padKey,
-                  backgroundColor: Colors.transparent,
+                  backgroundColor: AppColors.transparent,
                   strokeColor: AppColors.darkBlack,
                   minimumStrokeWidth: 1.5,
                   maximumStrokeWidth: 4.0,

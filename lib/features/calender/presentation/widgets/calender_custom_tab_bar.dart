@@ -40,7 +40,7 @@ class CalenderCustomTabBar extends StatelessWidget {
         ),
         Tab(child: FittedBox(fit: BoxFit.scaleDown, child: Text(AppStrings.instance.month))),
       ],
-      unselectedLabelColor: Colors.grey,
+      unselectedLabelColor: AppColors.grey,
     );
   }
 }

@@ -5,6 +5,7 @@ import 'package:hulul/core/config/global_cubit/general_cubit.dart';
 import 'package:hulul/core/constants/app_strings.dart';
 import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
+import 'package:hulul/core/widgets/custom_button.dart';
 import 'package:hulul/features/notifications/data/models/notifications_response.dart';
 import 'package:hulul/features/notifications/presentation/cubit/notifications_cubit.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -71,7 +72,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 children: [
                   Text(state.errorMessage ?? 'Error'),
                   SizedBox(height: 16.h),
-                  ElevatedButton(
+                  CustomButton(
+                    text: AppStrings.instance.tryAgain,
                     onPressed: () {
                       final generalCubit = context.read<GeneralCubit>();
                       context.read<NotificationsCubit>().getNotifications(
@@ -79,7 +81,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                         generalCubit.currentLocale.languageCode,
                       );
                     },
-                    child: Text(AppStrings.instance.tryAgain),
+                    gradientColors: AppColors.primaryGradient,
+                    width: 200.w,
+                    height: 40.h,
                   ),
                 ],
               ),
@@ -146,7 +150,7 @@ class _NotificationTile extends StatelessWidget {
       case 'success':
         return AppColors.greenSuccess;
       case 'danger':
-        return Colors.red;
+        return AppColors.error;
       default:
         return AppColors.orange;
     }
@@ -331,11 +335,11 @@ class _NotificationTilePlaceholder extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(width: 150.w, height: 14.h, color: Colors.white),
-          SizedBox(height: 8.h),
-          Container(width: double.infinity, height: 12.h, color: Colors.white),
-          SizedBox(height: 4.h),
-          Container(width: 200.w, height: 12.h, color: Colors.white),
+  Container(width: 150.w, height: 14.h, color: AppColors.white),
+  SizedBox(height: 8.h),
+  Container(width: double.infinity, height: 12.h, color: AppColors.white),
+  SizedBox(height: 4.h),
+  Container(width: 200.w, height: 12.h, color: AppColors.white),
         ],
       ),
     );

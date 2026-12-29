@@ -138,7 +138,7 @@ class _HeaderSection extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.white,
         borderRadius: BorderRadius.circular(12.r),
       ),
       child: Column(
@@ -175,7 +175,7 @@ class _HeaderSection extends StatelessWidget {
           Text(
             complaint.descriptionAr,
             style: AppTextStyles.fontCairo14DarkBlueMedium.copyWith(
-              color: Colors.black54,
+              color: AppColors.black54,
             ),
           ),
           if (complaint.attachments.isNotEmpty) ...[
@@ -250,7 +250,7 @@ class _SatisfactionSection extends StatelessWidget {
                     index < (complaint.satisfactionRating ?? 0)
                         ? Icons.star_rounded
                         : Icons.star_outline_rounded,
-                    color: Colors.amber,
+                    color: AppColors.warning,
                     size: 20.r,
                   ),
                 ),
@@ -350,10 +350,10 @@ class _ReplySection extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: AppColors.subtleOverlay,
             offset: const Offset(0, -4),
             blurRadius: 10,
           ),
@@ -375,7 +375,7 @@ class _ReplySection extends StatelessWidget {
                     hintText: AppStrings.instance.reply,
                     border: InputBorder.none,
                     hintStyle: AppTextStyles.fontCairo14DarkBlueMedium.copyWith(
-                      color: Colors.grey,
+                      color: AppColors.grey,
                     ),
                   ),
                   maxLines: 4,
@@ -399,12 +399,12 @@ class _ReplySection extends StatelessWidget {
                           height: 20.r,
                           child: const CircularProgressIndicator(
                             strokeWidth: 2,
-                            color: Colors.white,
+                            color: AppColors.white,
                           ),
                         )
                         : Icon(
                           Icons.send_rounded,
-                          color: Colors.white,
+                          color: AppColors.white,
                           size: 20.r,
                         ),
               ),

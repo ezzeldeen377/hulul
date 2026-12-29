@@ -145,17 +145,7 @@ class Service {
 
 extension ServiceExtension on Service {
   Color get color {
-    const serviceColors = [
-      Color(0xFFFFEEDB), // Soft Peach Orange
-      Color(0xFFFFF7CD), // Lemon Cream Light
-      Color(0xFFFDEBD0), // Soft Apricot
-      Color(0xFFFEF5E7), // Creamy Butter
-      Color(0xFFFDF3E1), // Light Amber Blush
-      Color(0xFFFAD7A1), // Soft Mustard Gold
-      Color(0xFFFFE4C4), // Bisque Warm
-      Color(0xFFFFF5EE), // Seashell Warm
-    ];
-    return serviceColors[id % serviceColors.length];
+    return AppColors.serviceColors[id % AppColors.serviceColors.length];
   }
 
   String get icon {

@@ -68,7 +68,7 @@ class ImageSection extends StatelessWidget {
                     onTap: () {
                       showModalBottomSheet(
                         context: context,
-                        backgroundColor: Colors.transparent,
+                        backgroundColor: AppColors.transparent,
                         builder: (_) => ImageSourceBottomSheet(
                           onSourceSelected: (ImageSource source) {
                             context.read<RequestServiceCubit>().pickAndAddImages(source: source);

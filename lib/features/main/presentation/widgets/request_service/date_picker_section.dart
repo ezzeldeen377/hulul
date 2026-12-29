@@ -38,8 +38,8 @@ class DatePickerSection extends StatelessWidget {
                   data: Theme.of(context).copyWith(
                     colorScheme: ColorScheme.light(
                       primary: AppColors.gradientOrangeDark,
-                      onPrimary: Colors.white,
-                      onSurface: Colors.black,
+                        onPrimary: AppColors.white,
+                        onSurface: AppColors.black,
                     ),
                     textButtonTheme: TextButtonThemeData(
                       style: TextButton.styleFrom(

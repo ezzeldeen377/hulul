@@ -9,6 +9,7 @@ import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
 import 'package:hulul/core/utils/image_pick_helper.dart';
 import 'package:hulul/core/widgets/view_full_image.dart';
+import 'package:hulul/core/widgets/custom_button.dart';
 import 'package:image_picker/image_picker.dart';
 
 class ContractDialog extends StatefulWidget {
@@ -43,7 +44,7 @@ class _ContractDialogState extends State<ContractDialog> {
             maxLines: 3,
             decoration: InputDecoration(
               filled: true,
-              fillColor: Color(0xFFF5F5F5),
+              fillColor: AppColors.lightFill,
               hintText: "امضاء قبول التعهد",
               hintStyle: AppTextStyles.fontCairo12GreyMedium,
               border: OutlineInputBorder(
@@ -125,49 +126,28 @@ class _ContractDialogState extends State<ContractDialog> {
 
           SizedBox(
             width: double.infinity,
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                padding: EdgeInsets.symmetric(vertical: 12.5.h),
-                backgroundColor: AppColors.gradientOrangeDark,
-                disabledBackgroundColor: AppColors.gradientOrangeDark.withAlpha(
-                  100,
-                ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(50.r),
-                ),
-              ),
-              onPressed:
-                  images.isEmpty
-                      ? null
-                      : () {
-                        widget.onSubmit?.call();
-                        context.pop();
-                      },
-              child: Text(
-                widget.buttonText?? "ارسال",
-                style: AppTextStyles.fontCairo16WhiteRegular,
-              ),
+            child: CustomButton(
+              text: widget.buttonText ?? "ارسال",
+              onPressed: images.isEmpty
+                  ? null
+                  : () {
+                      widget.onSubmit?.call();
+                      context.pop();
+                    },
+              gradientColors: AppColors.primaryGradient,
+              isActive: images.isNotEmpty,
+              borderRadius: BorderRadius.circular(50.r),
             ),
           ),
           if (widget.cancelEnable!) ...[
             SizedBox(height: 10.h),
             SizedBox(
               width: double.infinity,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  padding: EdgeInsets.symmetric(vertical: 12.5.h),
-                  backgroundColor: AppColors.white,
-                  side: BorderSide(color: AppColors.gradientOrangeDark),
-
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(50.r),
-                  ),
-                ),
-                onPressed: ()=> context.pop(),
-                child: Text(
-             "رفض",
-                  style: AppTextStyles.fontCairo16DarkDeepOrangeSemiBold,
-                ),
+              child: CustomButton(
+                text: "رفض",
+                onPressed: () => context.pop(),
+                isActive: false,
+                borderRadius: BorderRadius.circular(50.r),
               ),
             ),
           ],

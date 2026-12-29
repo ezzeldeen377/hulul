@@ -2,7 +2,7 @@ import 'package:hulul/features/auth/data/models/base_response.dart';
 
 enum PaymentStatus {
   paid('paid'),
-  unpaid('un-paid');
+  unpaid('unpaid');
 
   final String value;
   const PaymentStatus(this.value);
@@ -20,7 +20,7 @@ enum PaymentStatus {
 
 class PaymentResponse extends BaseResponse {
   final PaymentData data;
-  
+
   PaymentResponse({
     required super.message,
     required super.success,
@@ -43,7 +43,6 @@ class PaymentResponse extends BaseResponse {
   }
 }
 
-
 class PaymentData {
   final double totalPaid;
   final double remainingAmount;
@@ -57,7 +56,8 @@ class PaymentData {
     print(json);
     return PaymentData(
       totalPaid: double.tryParse(json['total_paid']?.toString() ?? '') ?? 0.0,
-      remainingAmount: double.tryParse(json['remaining_amount']?.toString() ?? '') ?? 0.0,
+      remainingAmount:
+          double.tryParse(json['remaining_amount']?.toString() ?? '') ?? 0.0,
       paymentHistory:
           (json['payment_history'] as List<dynamic>?)
               ?.map((e) => PaymentModel.fromJson(e as Map<String, dynamic>))
@@ -107,13 +107,17 @@ class PaymentModel {
       id: json['id'] as int? ?? 0,
       paymentNumber: json['payment_number'] as int? ?? 0,
       dueDate: json['due_date'] as String? ?? '',
-      paymentAmount: double.tryParse(json['payment_amount']?.toString() ?? '') ?? 0.0,
+      paymentAmount:
+          double.tryParse(json['payment_amount']?.toString() ?? '') ?? 0.0,
       paidAmount: double.tryParse(json['paid_amount']?.toString() ?? '') ?? 0.0,
-      remainingAmount: double.tryParse(json['remaining_amount']?.toString() ?? '') ?? 0.0,
+      remainingAmount:
+          double.tryParse(json['remaining_amount']?.toString() ?? '') ?? 0.0,
       status: PaymentStatus.fromString(json['status'] as String? ?? ''),
       paymentOption: json['payment_option'] as String? ?? '',
       paidAt: json['paid_at'] as String?,
-      paidDate: DateTime.tryParse(json['paid_date'] as String? ?? '') ?? DateTime.now(),
+      paidDate:
+          DateTime.tryParse(json['paid_date'] as String? ?? '') ??
+          DateTime.now(),
       notes: json['notes'] as String?,
     );
   }

@@ -11,6 +11,7 @@ import 'package:hulul/features/settings/data/models/payment_response.dart';
 import 'package:intl/intl.dart';
 import 'package:hulul/core/routes/app_routes.dart';
 import 'package:hulul/core/helper/navigator.dart';
+import 'package:hulul/core/widgets/custom_button.dart';
 import 'package:hulul/features/settings/presentation/cubit/payments/payments_cubit.dart';
 
 class PaymentItem extends StatelessWidget {
@@ -38,127 +39,126 @@ class PaymentItem extends StatelessWidget {
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.end,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          vertical: 4.5.h,
-                          horizontal: 8.w,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                            vertical: 4.5.h,
+                            horizontal: 8.w,
+                          ),
+                          decoration: BoxDecoration(
+                            gradient: AppColors.dateBackground,
+                            borderRadius: BorderRadius.circular(10.r),
+                          ),
+                          child: Column(
+                            children: [
+                              Text(
+                                payment.paidDate.day.toString(),
+                                style: AppTextStyles.fontInter7WhiteRegular,
+                              ),
+                              Text(
+                                payment.status == PaymentStatus.paid
+                                    ? DateFormat(
+                                      'MMM',
+                                      context
+                                          .read<GeneralCubit>()
+                                          .currentLocale
+                                          .languageCode,
+                                    ).format(payment.paidDate)
+                                    : DateFormat(
+                                      'MMM',
+                                      context
+                                          .read<GeneralCubit>()
+                                          .currentLocale
+                                          .languageCode,
+                                    ).format(
+                                      DateTime.tryParse(payment.dueDate) ??
+                                          DateTime.now(),
+                                    ),
+                                style: AppTextStyles.fontInter7WhiteRegular,
+                              ),
+                            ],
+                          ),
                         ),
-                        decoration: BoxDecoration(
-                          gradient: AppColors.dateBackground,
-                          borderRadius: BorderRadius.circular(10.r),
-                        ),
-                        child: Column(
+                        SizedBox(width: 10.w),
+                        Row(
                           children: [
                             Text(
-                              payment.paidDate.day.toString(),
-                              style: AppTextStyles.fontInter7WhiteRegular,
-                            ),
-                            Text(
                               payment.status == PaymentStatus.paid
-                                  ? DateFormat(
-                                    'MMM',
-                                    context
-                                        .read<GeneralCubit>()
-                                        .currentLocale
-                                        .languageCode,
-                                  ).format(payment.paidDate)
-                                  : DateFormat(
-                                    'MMM',
-                                    context
-                                        .read<GeneralCubit>()
-                                        .currentLocale
-                                        .languageCode,
-                                  ).format(
-                                    DateTime.tryParse(payment.dueDate) ??
-                                        DateTime.now(),
-                                  ),
-                              style: AppTextStyles.fontInter7WhiteRegular,
+                                  ? payment.paidAmount.toStringAsFixed(1)
+                                  : payment.paymentAmount.toStringAsFixed(1),
+                              style: AppTextStyles.fontUbuntu14LightTealRegular,
+                            ),
+                            SizedBox(width: 4.w),
+                            SvgPicture.asset(
+                              AppIcons.sar,
+                              width: 18.w,
+                              height: 18.h,
                             ),
                           ],
                         ),
-                      ),
-                      SizedBox(width: 10.w),
-                      Row(
-                        children: [
-                          Text(
-                            payment.status == PaymentStatus.paid
-                                ? payment.paidAmount.toStringAsFixed(1)
-                                : payment.paymentAmount.toStringAsFixed(1),
-                            style: AppTextStyles.fontUbuntu14LightTealRegular,
-                          ),
-                          SizedBox(width: 4.w),
-                          SvgPicture.asset(
-                            AppIcons.sar,
-                            width: 18.w,
-                            height: 18.h,
-                          ),
-                        ],
+                      ],
+                    ),
+                    SizedBox(height: 10.h),
+                    Text(
+                      "${AppStrings.instance.paymentType} : ${payment.paymentOption.toString()}",
+                      style: AppTextStyles.fontCairo12TextGreyRegular,
+                    ),
+                    if (payment.status != PaymentStatus.paid && isOverdue) ...[
+                      SizedBox(height: 5.h),
+                      Builder(
+                        builder: (context) {
+                          return Text(
+                            "${AppStrings.instance.dueDate} : ${payment.dueDate} ${isOverdue ? AppStrings.instance.overdue : ""}",
+                            style: AppTextStyles.fontCairo12TextGreyRegular
+                                .copyWith(
+                                  color:
+                                      isOverdue
+                                          ? AppColors.gradientOrangeDark
+                                          : AppColors.textGrey,
+                                  fontWeight:
+                                      isOverdue ? FontWeight.bold : null,
+                                ),
+                          );
+                        },
                       ),
                     ],
-                  ),
-                  SizedBox(height: 10.h),
-                  Text(
-                    "${AppStrings.instance.paymentType} : ${payment.paymentOption.toString()}",
-                    style: AppTextStyles.fontCairo12TextGreyRegular,
-                  ),
-                  if (payment.status != PaymentStatus.paid && isOverdue) ...[
-                    SizedBox(height: 5.h),
-                    Builder(
-                      builder: (context) {
-                        return Text(
-                          "${AppStrings.instance.dueDate} : ${payment.dueDate} ${isOverdue ? AppStrings.instance.overdue : ""}",
-                          style: AppTextStyles.fontCairo12TextGreyRegular
-                              .copyWith(
-                                color:
-                                    isOverdue
-                                        ? AppColors.gradientOrangeDark
-                                        : AppColors.textGrey,
-                                fontWeight: isOverdue ? FontWeight.bold : null,
-                              ),
-                        );
-                      },
-                    ),
                   ],
-                ],
+                ),
               ),
-              if (!(payment.status == PaymentStatus.paid))
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.orange2,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(50.r),
-                    ),
-                  ),
+              if (!(payment.status == PaymentStatus.paid)) ...[
+                SizedBox(width: 10.w),
+                CustomButton(
+                  text: AppStrings.instance.payNow,
+                  width: 110.w,
+                  height: 36.h,
                   onPressed: () {
+                    final paymentsCubit = context.read<PaymentsCubit>();
+                    final generalCubit = context.read<GeneralCubit>();
+                    final token = generalCubit.state.token;
+                    final langCode = generalCubit.currentLocale.languageCode;
+
                     context
                         .pushNamed(
                           AppRoutes.paymentWebView,
                           arguments: payment.id,
                         )
                         .then((wasPaid) {
-                          if (wasPaid == true) {
-                            context.read<PaymentsCubit>().getPayments(
-                              context.read<GeneralCubit>().state.token!,
-                              context
-                                  .read<GeneralCubit>()
-                                  .currentLocale
-                                  .languageCode,
-                            );
+                          if (wasPaid == true && token != null) {
+                            paymentsCubit.getPayments(token, langCode);
                           }
                         });
                   },
-                  child: Text(
-                    AppStrings.instance.payNow,
-                    style: AppTextStyles.fontCairo14WhiteRegular,
-                  ),
+                  gradientColors: AppColors.primaryGradient,
+                  borderRadius: BorderRadius.circular(50.r),
                 ),
+              ],
             ],
           ),
         ),

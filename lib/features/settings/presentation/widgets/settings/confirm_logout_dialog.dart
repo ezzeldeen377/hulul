@@ -6,6 +6,7 @@ import 'package:hulul/core/constants/app_strings.dart';
 import 'package:hulul/core/helper/navigator.dart';
 import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
+import 'package:hulul/core/widgets/custom_button.dart';
 
 class ConfirmLogoutDialog extends StatelessWidget {
   final VoidCallback onConfirm;
@@ -43,49 +44,27 @@ class ConfirmLogoutDialog extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      elevation: 0,
-                      backgroundColor: AppColors.white,
-                      padding: EdgeInsets.symmetric(vertical: 10.h),
-                      side: BorderSide(
-                        color: AppColors.gradientOrangeDark,
-                        width: 1,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10.r),
-                      ),
-                    ),
+                  child: CustomButton(
+                    text: AppStrings.instance.cancel,
                     onPressed: () {
                       context.pop();
                     },
-                    child: Text(
-                      AppStrings.instance.cancel,
-                      style: AppTextStyles.fontCairo14GreyRegular.copyWith(
-                        color: AppColors.gradientOrangeDark,
-                      ),
-                    ),
+                    isActive: false,
+                    height: 42.h,
+                    borderRadius: BorderRadius.circular(10.r),
                   ),
                 ),
                 SizedBox(width: 15.w),
                 Expanded(
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      elevation: 0,
-                      backgroundColor: AppColors.gradientOrangeDark,
-                      padding: EdgeInsets.symmetric(vertical: 10.h),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10.r),
-                      ),
-                    ),
+                  child: CustomButton(
+                    text: AppStrings.instance.logout,
                     onPressed: () {
                       context.pop();
                       onConfirm();
                     },
-                    child: Text(
-                      AppStrings.instance.logout,
-                      style: AppTextStyles.fontCairo12WhiteRegular,
-                    ),
+                    gradientColors: AppColors.primaryGradient,
+                    height: 42.h,
+                    borderRadius: BorderRadius.circular(10.r),
                   ),
                 ),
               ],

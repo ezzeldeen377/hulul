@@ -37,7 +37,7 @@ Widget build(BuildContext context) {
           Container(
             width: double.infinity,
             decoration: BoxDecoration(
-              color: const Color(0xffFFF4D3),
+              color: AppColors.warningLight,
               borderRadius: BorderRadius.circular(12.r),
             ),
             padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 16.h),

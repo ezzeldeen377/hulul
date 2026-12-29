@@ -13,7 +13,7 @@ class ServiceImage extends StatefulWidget {
     this.parentName,
     this.width,
     this.height,
-    this.fit = BoxFit.cover,
+    this.fit = BoxFit.fill,
   });
 
   final ServiceModel service;

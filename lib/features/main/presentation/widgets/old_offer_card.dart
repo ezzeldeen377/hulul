@@ -6,6 +6,7 @@ import 'package:hulul/core/constants/app_images.dart';
 import 'package:hulul/core/constants/app_strings.dart';
 import 'package:hulul/core/theme/app_colors.dart';
 import 'package:hulul/core/theme/app_text_styles.dart';
+import 'package:hulul/core/widgets/custom_button.dart';
 
 class OldOfferCard extends StatelessWidget {
   const OldOfferCard({super.key});
@@ -99,30 +100,12 @@ class OldOfferCard extends StatelessWidget {
           Spacer(),
           SizedBox(
             width: double.infinity,
-            child: Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    AppColors.gradientOrangeLight,
-                    AppColors.gradientOrangeDark,
-                  ],
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                ),
-                borderRadius: BorderRadius.circular(50.r),
-              ),
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.transparent,
-                  shadowColor: Colors.transparent,
-                  padding: EdgeInsets.symmetric(vertical: 15.h),
-                ),
-                onPressed: () {},
-                child: Text(
-                  AppStrings.instance.showDetails,
-                  style: AppTextStyles.fontCairo16WhiteSemiBold,
-                ),
-              ),
+            child: CustomButton(
+              text: AppStrings.instance.showDetails,
+              onPressed: () {},
+              gradientColors: AppColors.primaryGradient,
+              height: 50.h,
+              borderRadius: BorderRadius.circular(50.r),
             ),
           ),
         ],

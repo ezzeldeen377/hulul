@@ -40,7 +40,7 @@ class OrdersCustomTabBar extends StatelessWidget {
         ),
         Tab(child: FittedBox(fit: BoxFit.scaleDown, child: Text(AppStrings.instance.complete))),
       ],
-      unselectedLabelColor: Colors.grey,
+      unselectedLabelColor: AppColors.grey,
     );
   }
 }

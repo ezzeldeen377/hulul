@@ -11,6 +11,7 @@ import 'package:hulul/core/config/global_cubit/general_cubit.dart';
 import 'package:hulul/core/config/global_cubit/general_state.dart';
 import 'package:hulul/core/utils/custom_toast.dart';
 import 'package:hulul/core/routes/app_routes.dart';
+import 'package:hulul/core/widgets/custom_button.dart';
 
 class ConfirmDeleteAccountDialog extends StatelessWidget {
   const ConfirmDeleteAccountDialog({super.key});
@@ -43,24 +44,13 @@ class ConfirmDeleteAccountDialog extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      elevation: 0,
-                      backgroundColor: AppColors.white,
-                      side: BorderSide(
-                        color: AppColors.gradientOrangeDark,
-                        width: 1,
-                      ),
-                    ),
+                  child: CustomButton(
+                    text: AppStrings.instance.cancel,
                     onPressed: () {
                       context.pop();
                     },
-                    child: Text(
-                      AppStrings.instance.cancel,
-                      style: AppTextStyles.fontCairo14GreyRegular.copyWith(
-                        color: AppColors.gradientOrangeDark,
-                      ),
-                    ),
+                    isActive: false,
+                    height: 42.h,
                   ),
                 ),
                 SizedBox(width: 24.w),
@@ -80,11 +70,8 @@ class ConfirmDeleteAccountDialog extends StatelessWidget {
                       }
                     },
                     builder: (context, state) {
-                      return ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          elevation: 0,
-                          backgroundColor: AppColors.gradientOrangeDark,
-                        ),
+                      return CustomButton(
+                        text: AppStrings.instance.contiune,
                         onPressed: state.status == GeneralStatus.loading
                             ? null
                             : () {
@@ -94,19 +81,9 @@ class ConfirmDeleteAccountDialog extends StatelessWidget {
                                     generalCubit.isArabic ? 'ar' : 'en';
                                 generalCubit.deactivateAccount(token, langCode);
                               },
-                        child: state.status == GeneralStatus.loading
-                            ? SizedBox(
-                                width: 16.w,
-                                height: 16.w,
-                                child: CircularProgressIndicator(
-                                  color: AppColors.white,
-                                  strokeWidth: 2,
-                                ),
-                              )
-                            : Text(
-                                AppStrings.instance.contiune,
-                                style: AppTextStyles.fontCairo12WhiteRegular,
-                              ),
+                        gradientColors: AppColors.primaryGradient,
+                        isLoading: state.status == GeneralStatus.loading,
+                        height: 42.h,
                       );
                     },
                   ),

@@ -7,9 +7,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1056901454241:android:6ac1b6f361fcd93d54d3e0",
+        "mobilesdk_app_id": "1:1056901454241:android:beb4e33d06766b0154d3e0",
         "android_client_info": {
-          "package_name": "com.example.hulul"
+          "package_name": "com.hululksa.user"
         }
       },
       "oauth_client": [],

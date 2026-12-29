@@ -77,9 +77,9 @@ class _OnboardingState extends State<Onboarding> {
 
   @override
   Widget build(BuildContext context) {
-    final pages = _getPages(); 
-    final cubit=context.read<GeneralCubit>();
-    
+    final pages = _getPages();
+    final cubit = context.read<GeneralCubit>();
+
     return Scaffold(
       backgroundColor: AppColors.white,
 
@@ -100,7 +100,7 @@ class _OnboardingState extends State<Onboarding> {
           child: Container(
             padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
             decoration: BoxDecoration(
-              color: Colors.white,
+                  color: AppColors.white,
               borderRadius: BorderRadius.circular(8.r),
               border: Border.all(color: AppColors.primaryOrange),
             ),
@@ -108,7 +108,9 @@ class _OnboardingState extends State<Onboarding> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 SvgPicture.asset(
-                  cubit.isArabic ? 'assets/icons/ar.svg' : 'assets/icons/en_icon.svg',
+                  cubit.isArabic
+                      ? 'assets/icons/ar.svg'
+                      : 'assets/icons/en_icon.svg',
                   width: 24.w,
                   height: 24.h,
                 ),
@@ -161,6 +163,7 @@ class _OnboardingState extends State<Onboarding> {
                             AppImages.logoRed,
                             height: 100.h,
                             width: 150.w,
+                            color: AppColors.primaryOrange,
                           ),
                           SvgPicture.asset(page.image),
                           SizedBox(height: 40.h),
@@ -216,7 +219,7 @@ class _OnboardingState extends State<Onboarding> {
                     );
                   } else {
                     // Navigate to login or home
-                  await  cubit.setFirstInstallState();
+                    await cubit.setFirstInstallState();
                     context.pushNamed(AppRoutes.activeAccount);
                   }
                 },

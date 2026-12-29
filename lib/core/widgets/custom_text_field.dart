@@ -103,7 +103,7 @@ class CustomTextField extends StatelessWidget {
           ),
           errorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(borderRadius ?? 10.r),
-            borderSide: const BorderSide(color: Colors.red, width: 1.0),
+            borderSide: const BorderSide(color: AppColors.error, width: 1.0),
           ),
           contentPadding: EdgeInsets.symmetric(
             horizontal: verticalPadding?.w ?? 16.0.w,

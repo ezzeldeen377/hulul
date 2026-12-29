@@ -44,9 +44,9 @@ class ServiceDetailsScreen extends StatelessWidget {
             child: Icon(Icons.arrow_back_ios_new, size: 20.r),
           ),
         ),
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.white,
         elevation: 0,
-        foregroundColor: Colors.black,
+        foregroundColor: AppColors.black,
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
